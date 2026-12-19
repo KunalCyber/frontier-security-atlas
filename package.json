@@ -1,7 +1,7 @@
 {
   "name": "frontier-security-atlas",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Local checks for the static Frontier Security Atlas",
   "scripts": {
     "test": "node tests/access.cjs && node tests/catalog.cjs",

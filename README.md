@@ -4,9 +4,24 @@
 
 Compare prices and benchmarks, see how to apply, and explore open-source security tools.
 
-**[Open the Atlas ↗](https://frontiersecurityatlas.pages.dev/)** &nbsp; · &nbsp; [Download offline](https://github.com/KunalCyber/frontier-security-atlas/releases/latest/download/Frontier-Security-Atlas.html) &nbsp; · &nbsp; [Methodology](#methodology)
+**[Open the Atlas ↗](https://frontiersecurityatlas.pages.dev/)** &nbsp; · &nbsp; [Autonomous testing](#autonomous-penetration-testing) &nbsp; · &nbsp; [Program Finder](https://frontiersecurityatlas.pages.dev/#finder) &nbsp; · &nbsp; [Download offline](https://github.com/KunalCyber/frontier-security-atlas/releases/latest/download/Frontier-Security-Atlas.html) &nbsp; · &nbsp; [Methodology](#methodology)
 
 ![61 models, 47 benchmark views, 17 program guides and 38 security tools](docs/assets/index.png)
+
+## Autonomous Penetration Testing
+
+These projects range from AI assistants to systems that run parts of a security assessment independently. Agree in writing on the scope of each test, who can stop it and who will verify the findings.
+
+| Project | What it does | What to ask before approval |
+| --- | --- | --- |
+| **[Strix](https://github.com/usestrix/strix)** | Reviews web applications and reports findings to the owner. | Who can see the evidence, and how long is it kept? |
+| **Shannon** | Checks an application alongside its source code. | Which edition and license cover your use? |
+| **PentAGI** | Coordinates AI agents and brings their findings together. | Who can pause the assessment and audit activity? |
+| **PentestGPT** | Helps a tester track checks and summarize evidence. | How much human oversight did the published evaluation require? |
+| **CAI** · Archived | Compares how AI agents handle security tasks. | Who maintains the version under consideration? |
+| **Cyber-AutoAgent** · Archived | Records the evidence behind security checks. | Who is responsible for security updates? |
+
+[Review terms and approval questions](docs/toolkit.md#autonomous-assessment) · [Browse the full Security Toolkit](https://frontiersecurityatlas.pages.dev/#repos)
 
 ---
 

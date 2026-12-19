@@ -69,7 +69,12 @@ const metadata = [
   ['saved', 'Saved models', 'bookmark', 'Your shortlist is saved on this device.'],
   ['methodology', 'Methodology', 'book-open', 'What the index measures and where the evidence comes from.'],
 ]
-const pages = Object.fromEntries(metadata.map(([id, n, ic, p]) => [id, [n, ic, n, p]]))
+const pages = Object.fromEntries(
+  metadata.map(([id, name, icon, summary]) => [
+    id,
+    [name, icon, id === 'models' ? 'Frontier AI for Cybersecurity' : name, summary],
+  ]),
+)
 const main = $('#main'),
   panel = $('#panel'),
   find = $('#find')
@@ -282,7 +287,7 @@ function enter() {
     section === 'models' ? 'Search models, providers, platforms and projects' : find.placeholder,
   )
   $('.search').hidden = section === 'methodology'
-  document.title = pages[section][0] + ' · Frontier Security Atlas'
+  document.title = pages[section][2] + ' · Frontier Security Atlas'
   if (activeGuide()) goProgram(activeGuide())
   else {
     draw()
@@ -1242,12 +1247,12 @@ function draw({ searchOnly = false } = {}) {
     section === 'access'
       ? 'Check what each program offers, who can apply and where to start.'
       : section === 'models'
-        ? 'Compare security models by task, price and access requirements.'
+        ? `Compare ${catalog.length} models on performance and price. Check eligibility for <a href="#access">${decisionList.length} access programs</a> and explore <a href="#repos">open-source security tools</a>.`
         : ['repos', 'platforms', 'risk'].includes(section)
-          ? pages[section][3]
+          ? esc(pages[section][3])
           : ''
   $('#pageTitle').innerHTML =
-    `<h1>${pages[section][0]}</h1>${tool}${intro ? '<p class="indexIntro">' + esc(intro) + '</p>' : ''}`
+    `<h1>${esc(pages[section][2])}</h1>${tool}${intro ? '<p class="indexIntro">' + intro + '</p>' : ''}`
   main.innerHTML = model
     ? records(list, other)
     : section === 'access'

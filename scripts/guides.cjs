@@ -96,7 +96,7 @@ guide('toolkit', 'Security Toolkit',
   table(['Project', 'Focus', 'Operating costs'], aiTestProjects.map(p => [link(p.name, p.url), p.task, p.cost])),
   '## Autonomous assessment',
   'Require written authorization, scope, stop conditions, evidence handling and an independent review of results.',
-  table(['Project', 'Review question', 'Terms'], testingProjects.map(p => [p.name, p.review, p.summary])),
+  table(['Project', 'Review question', 'Terms'], testingProjects.map(p => [link(p.name, p.url), p.review, p.summary])),
 )
 guide('testing', 'AI security testing',
   'Decide who runs the evaluation, what data leaves your environment and who will verify the findings.',

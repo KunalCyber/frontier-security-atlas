@@ -27,7 +27,7 @@ const { launch, portable } = require('./session.cjs')
         await p.evaluate(() =>
           [
             ...document.querySelectorAll(
-              'main,.workspace,.results,.catalog,.board,dialog[open],#inspect:not([hidden]),body',
+              '#pageTitle,#pageTitle h1,main,.workspace,.results,.catalog,.board,dialog[open],#inspect:not([hidden]),body',
             ),
           ]
             .filter((e) => e.scrollWidth > e.clientWidth + 2)
@@ -37,6 +37,9 @@ const { launch, portable } = require('./session.cjs')
       )
     await p.goto(start)
     await p.evaluate(() => document.fonts.ready)
+    assert.equal(await $('#pageTitle h1').textContent(), 'Frontier AI for Cybersecurity')
+    assert.equal(await $('.indexIntro a[href="#access"]').textContent(), (await p.evaluate(() => decisionList.length)) + ' access programs')
+    assert.equal(await $('.indexIntro a[href="#repos"]').textContent(), 'open-source security tools')
     await count(await p.evaluate(() => catalog.length))
     const first = () => p.locator('[data-row]').first().getAttribute('data-row')
     const select = async (el, key) => $(el).selectOption(String(key))

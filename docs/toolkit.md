@@ -54,11 +54,11 @@ Require written authorization, scope, stop conditions, evidence handling and an 
 
 | Project | Review question | Terms |
 | --- | --- | --- |
-| Strix | Who authorizes each assessment, and which service terms govern retention of findings? | Separate the code license from the terms for the hosted service. |
-| Shannon | Which edition is in scope? Have the service team and counsel reviewed the network-use provisions and the vendor’s safety limitations? | Check the edition and its license before approving a commercial integration. |
-| PentAGI | Which obligations cover internal use and which cover services delivered to clients? Record who can stop a review and where activity is logged. | The project publishes a separate end-user agreement alongside its MIT license. |
-| PentestGPT | Does the evaluation cover the release under review and disclose how much human supervision it required? | The USENIX study evaluated an earlier version. Check the version behind any performance claim. |
-| CAI | Has counsel verified usage rights for each component? Identify a maintenance owner before considering an archived project. | The archived framework combines MIT components and research-only additions. |
-| Cyber-AutoAgent | Which organization accepts responsibility for security updates and verifies the provenance of any successor release? | The owner archived this repository. Any maintained fork needs its own review. |
+| [Strix](<https://github.com/usestrix/strix>) | Who authorizes each assessment, and which service terms govern retention of findings? | Separate the code license from the terms for the hosted service. |
+| [Shannon](<https://github.com/KeygraphHQ/shannon>) | Which edition is in scope? Have the service team and counsel reviewed the network-use provisions and the vendor’s safety limitations? | Check the edition and its license before approving a commercial integration. |
+| [PentAGI](<https://github.com/vxcontrol/pentagi>) | Which obligations cover internal use and which cover services delivered to clients? Record who can stop a review and where activity is logged. | The project publishes a separate end-user agreement alongside its MIT license. |
+| [PentestGPT](<https://github.com/GreyDGL/PentestGPT>) | Does the evaluation cover the release under review and disclose how much human supervision it required? | The USENIX study evaluated an earlier version. Check the version behind any performance claim. |
+| [CAI](<https://github.com/aliasrobotics/cai>) | Has counsel verified usage rights for each component? Identify a maintenance owner before considering an archived project. | The archived framework combines MIT components and research-only additions. |
+| [Cyber-AutoAgent](<https://github.com/westonbrown/Cyber-AutoAgent>) | Which organization accepts responsibility for security updates and verifies the provenance of any successor release? | The owner archived this repository. Any maintained fork needs its own review. |
 
 [Back to the Atlas](../README.md)

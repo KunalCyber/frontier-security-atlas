@@ -478,6 +478,20 @@ kbd {
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 7px 12px;
 }
+#pageTitle:has(.indexIntro a) h1,
+.indexIntro:has(a) {
+  text-wrap: balance;
+}
+.indexIntro a {
+  display: inline-block;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.16em;
+}
+.indexIntro a:hover {
+  text-decoration-color: currentColor;
+}
 .indexIntro {
   grid-column: 1/-1;
   max-width: 88ch;
