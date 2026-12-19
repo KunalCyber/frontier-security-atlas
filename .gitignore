@@ -1,0 +1,27 @@
+# Start from the release sources. Design studies and local exports stay private.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/CONTRIBUTING.md
+!/LICENSE
+!/package.json
+!/package-lock.json
+!/public/
+!/tests/
+!/scripts/
+!/docs/
+
+# Also exclude generated files nested inside source folders.
+node_modules/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+*.log
+.env*
+*.pem
+*.key
+*.zip
+*.pdf
+*.bak

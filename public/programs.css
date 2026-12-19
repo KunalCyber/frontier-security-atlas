@@ -1,0 +1,768 @@
+/* Access programs share the Atlas typography, theme and workspace breakpoints. */
+.programTools,
+.programActions,
+.programCompareTools,
+.programSlots label,
+.programNote,
+.programResult > div:last-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.programTools,
+.programActions,
+.programNote,
+.programCompareTools,
+.programResult > div:last-child {
+  flex-wrap: wrap;
+}
+.programTabs,
+.programCompareTools,
+.programResult > div:last-child {
+  justify-content: space-between;
+}
+.programTabs {
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+#programLab {
+  font-size: 13px;
+  width: auto;
+  max-width: 100%;
+  min-height: 35px;
+}
+.programNote {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 17px;
+  gap: 4px 12px;
+}
+.programNote span {
+  font-weight: 570;
+  color: var(--ink);
+}
+.programPermalink {
+  color: inherit;
+  text-decoration: none;
+}
+.programPermalink:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.guideBack {
+  scroll-margin-top: 78px;
+}
+.programCard,
+.programTabs button {
+  scroll-margin-top: 90px;
+}
+.programCard:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.programCard .recordHead {
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.programCard .recordHead .programActions {
+  gap: 9px;
+}
+.programActions .primary,
+.programActions .secondary {
+  font-size: 13px;
+  min-height: 36px;
+  padding: 8px 13px;
+  margin: 0;
+}
+.programCard p.programOffer {
+  font-size: 16px;
+  line-height: 1.53;
+  max-width: 88ch;
+  margin: 14px 0 0;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.programCard .guideGrid {
+  gap: 17px 36px;
+  margin: 16px 0 18px;
+}
+.programCard .guideGrid p {
+  margin: 4px 0 0;
+  max-width: 66ch;
+}
+.programRate a {
+  margin-right: 5px;
+  display: inline-flex;
+}
+.programRate span {
+  font-weight: 540;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.programVerdict {
+  background: var(--sel);
+  border-radius: 7px;
+  font-size: 14px;
+  line-height: 1.55;
+  padding: 14px 17px;
+  margin: 15px 0 17px;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.programVerdict strong {
+  color: var(--accent);
+  font-weight: 620;
+  margin-right: 6px;
+}
+.programVerdict > div + div {
+  color: var(--muted);
+  margin-top: 4px;
+}
+.progLink {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent);
+  font-weight: 550;
+  gap: 4px;
+  vertical-align: baseline;
+  text-align: left;
+}
+.programVerdict .progLink {
+  margin-left: 3px;
+}
+.progLink svg {
+  align-self: center;
+  flex-shrink: 0;
+}
+.progLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.programSwitch {
+  text-align: center;
+}
+.sourceKind {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 520;
+  margin: 8px 0 4px;
+}
+.selectionNote .sourceKind {
+  color: var(--accent);
+  margin: 0 0 4px;
+}
+#inspect .progLink {
+  font-size: 14px;
+  margin: 10px 0 0;
+}
+
+/* Program comparison and recommendation cards */
+dialog.programCompare {
+  width: min(calc(100vw - 26px), 1190px);
+}
+.programCompareTools > span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.programResult {
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.programResult .recordHead > div {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.programResult .labmark {
+  width: 27px;
+  height: 27px;
+}
+.programResult h2 {
+  font-size: 18px;
+  line-height: 1.25;
+}
+.programResult p {
+  margin: 9px 0;
+}
+.resultGate {
+  color: var(--muted);
+}
+.resultGate strong {
+  font-weight: 550;
+  color: var(--ink);
+}
+.programResult > div:last-child {
+  margin-top: 12px;
+  gap: 8px 20px;
+}
+.programSlots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 14px 0 18px;
+}
+.programSlots label {
+  gap: 8px;
+  min-width: 0;
+}
+.programSlots .labmark,
+.programSlots label > svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+.programSlots label > svg {
+  color: var(--muted);
+}
+.programSlots select {
+  width: 100%;
+  text-overflow: ellipsis;
+  min-width: 0;
+  font-size: 14px;
+  height: 39px;
+}
+.programMatrix {
+  --cols: 2;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.53;
+  overflow-wrap: anywhere;
+}
+.programMatrix.cols3 {
+  --cols: 3;
+}
+.programRow {
+  display: grid;
+  grid-template-columns: 150px repeat(var(--cols), minmax(0, 1fr));
+}
+.programRow + .programRow {
+  border-top: 1px solid var(--line);
+}
+.programRow > * {
+  padding: 13px 15px;
+  min-width: 0;
+}
+.programRow > * + * {
+  border-left: 1px solid var(--line);
+}
+.programNames,
+.programRow strong {
+  font-size: 13px;
+  font-weight: 570;
+  background: var(--head);
+}
+.programNames {
+  position: sticky;
+  top: 72px;
+  z-index: 1;
+  border-radius: 7px 7px 0 0;
+  box-shadow: 0 1px var(--line);
+}
+.programNames div {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+.programNames small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 450;
+  letter-spacing: normal;
+}
+.assessmentRow,
+.assessmentRow strong {
+  background: var(--sel);
+}
+.assessmentRow strong {
+  color: var(--accent);
+}
+.referenceRow a {
+  display: flex;
+  width: fit-content;
+  margin-block: 4px;
+}
+.programMatrix .progLink {
+  margin-top: 8px;
+  font-size: 13px;
+}
+.compactProgram {
+  display: none;
+}
+.programDisclaimer {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 14px 0 0;
+}
+@container workspace (max-width:780px) {
+  #pageTitle:has(.programTools) {
+    grid-template-columns: 1fr;
+  }
+  .programTools {
+    grid-row: 3;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .programTools button {
+    font-size: 13px;
+    padding: 9px 13px;
+  }
+  .programCard p.programOffer {
+    font-size: 15px;
+  }
+  .programCard .guideGrid {
+    gap: 13px 20px;
+  }
+  .programTabs {
+    align-items: flex-start;
+  }
+  .programActions .primary,
+  .programActions .secondary {
+    align-self: auto;
+  }
+  .programCard .recordHead .programActions {
+    flex-direction: row;
+    align-items: center;
+    margin: 0;
+  }
+}
+@container workspace (max-width:480px) {
+  .programTools button,
+  .programActions .primary,
+  .programActions .secondary {
+    padding: 8px 10px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .programCard .recordHead .programActions {
+    order: 2;
+    gap: 7px;
+  }
+  .programTabs .tabgroup {
+    width: 100%;
+    max-width: 100%;
+  }
+  .programTabs .tabgroup button {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3;
+    padding-inline: 6px;
+  }
+  .programVerdict {
+    padding: 12px 13px;
+    font-size: 13px;
+  }
+  .programTools button svg {
+    display: none;
+  }
+  .programNote {
+    display: block;
+  }
+  .programNote span {
+    display: block;
+    margin-bottom: 3px;
+  }
+}
+@media (max-width: 850px) {
+  .programSlots,
+  .programRow {
+    grid-template-columns: 1fr;
+  }
+  .programRow {
+    gap: 0;
+  }
+  .programSlots {
+    gap: 8px;
+  }
+  .programNames {
+    display: none;
+  }
+  .programRow > * + * {
+    border: 0;
+  }
+  .programRow > * {
+    padding: 10px 13px;
+  }
+  .programRow > div + div {
+    padding-top: 0;
+  }
+  .compactProgram {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+  .programRow strong {
+    font-size: 14px;
+  }
+  .assessmentRow strong {
+    border-bottom: 1px solid var(--key);
+  }
+  .programCompareTools > span {
+    font-size: 13px;
+  }
+}
+@media (max-width: 620px) {
+  .programCompare .modalBody,
+  .programCompare .modalHead,
+  .finderDialog .modalHead {
+    padding: 13px;
+  }
+  .programCompare .modalHead h2,
+  .finderDialog .modalHead h2 {
+    font-size: 18px;
+  }
+  .programCompareTools,
+  .programCompareTools .secondary {
+    font-size: 13px;
+  }
+  .programResult .recordHead > div {
+    gap: 9px;
+  }
+}
+
+/* Program Finder */
+dialog.finderDialog.finderFlow {
+  width: min(738px, calc(100vw - 26px));
+}
+.finderFlow .modalBody {
+  padding: 21px 25px 22px;
+}
+.stepNav {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.stepNav button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-bottom: 2px solid var(--line);
+  flex: 1;
+  padding: 2px 0 12px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 520;
+  color: var(--muted);
+}
+.stepNav button:disabled {
+  opacity: 1;
+  color: var(--muted);
+  cursor: default;
+}
+.stepNav button span {
+  font-size: 12px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  height: 21px;
+  width: 21px;
+  background: var(--head);
+}
+.stepNav button[aria-current],
+.stepNav button:not(:disabled):hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.stepNav button:not(:disabled) span {
+  background: var(--pale);
+  color: var(--accent);
+}
+.stepNav button[aria-current] span {
+  color: var(--page);
+  background: var(--accent);
+}
+#stepQuestion,
+#finderOutcome {
+  font-size: 24px;
+  line-height: 1.22;
+  letter-spacing: -0.035em;
+  font-weight: 610;
+  margin: 24px 0 6px;
+  outline: none;
+}
+#stepHint {
+  color: var(--muted);
+  line-height: 1.5;
+  font-size: 14px;
+  margin: 0;
+}
+.choiceGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 21px;
+}
+.choiceRow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 14px;
+  min-height: 55px;
+  cursor: pointer;
+  border: 1px solid var(--key);
+  border-radius: 8px;
+  line-height: 1.38;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+}
+.choiceRow:hover {
+  background: var(--hover);
+  border-color: var(--dim);
+}
+.choiceRow:has(input:checked) {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--sel);
+}
+.choiceRow input {
+  appearance: none;
+  width: 16px;
+  min-width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  background: var(--field);
+  border: 1px solid var(--dim);
+  border-radius: 50%;
+}
+.choiceRow input:checked {
+  border: 5px solid var(--accent);
+}
+.choiceRow:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.choiceRow input:focus-visible {
+  outline: none;
+}
+.questionFoot,
+.finderExit,
+.finderActions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.questionFoot,
+.finderExit {
+  margin-top: 21px;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+  justify-content: space-between;
+  font-size: 14px;
+}
+.questionFoot span,
+.finderFine {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.questionFoot .primary:disabled {
+  background: var(--head);
+  color: var(--muted);
+  opacity: 1;
+}
+.finderSelection {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 9px;
+}
+.finderSelection button {
+  text-align: left;
+  line-height: 1.35;
+  border-radius: 6px;
+  background: var(--head);
+  padding: 7px 11px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.finderSelection button span {
+  display: block;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 450;
+  margin-bottom: 2px;
+}
+.finderSelection button:hover,
+.finderSelection button:focus-visible {
+  background: var(--sel);
+  color: var(--accent);
+}
+.finderIntro {
+  margin: 22px 0 14px;
+}
+.recommendBy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 580;
+  font-size: 13px;
+  color: var(--accent);
+}
+.finderIntro .recommendBy span {
+  color: var(--muted);
+  font-weight: 450;
+  font-size: 12px;
+}
+#finderOutcome {
+  margin-top: 5px;
+  margin-bottom: 8px;
+}
+.finderIntro p {
+  margin: 0;
+  line-height: 1.5;
+  font-size: 15px;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.finderActions {
+  margin-bottom: 2px;
+}
+.finderActions .secondary,
+.finderActions .primary {
+  min-height: 37px;
+}
+.finderActions .secondary {
+  font-size: 13.5px;
+}
+.finderActions .textLink,
+.finderActions .primary {
+  font-size: 13px;
+}
+.finderActions .secondary:first-child {
+  color: var(--accent);
+  border-color: var(--key);
+}
+.finderChecks {
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.finderChecks summary {
+  font-weight: 550;
+  color: var(--ink);
+}
+.finderChecks ul {
+  margin: 10px 0;
+  padding-left: 20px;
+}
+.finderChecks li + li {
+  margin-top: 7px;
+}
+.finderExit .progLink {
+  font-size: 13px;
+}
+.finderFine {
+  line-height: 1.5;
+  margin: 12px 0 0;
+}
+@media (max-width: 620px) {
+  .finderFlow .modalBody {
+    padding: 14px;
+  }
+  .stepNav {
+    gap: 5px;
+  }
+  .stepNav button {
+    font-size: 12px;
+    justify-content: center;
+    padding-bottom: 9px;
+  }
+  .stepNav button span {
+    display: none;
+  }
+  #stepQuestion,
+  #finderOutcome {
+    font-size: 21px;
+    margin-top: 17px;
+  }
+  #finderOutcome {
+    margin-top: 4px;
+  }
+  #stepHint,
+  .finderIntro p {
+    font-size: 13.5px;
+  }
+  .choiceGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    margin-top: 15px;
+  }
+  .choiceRow {
+    min-height: 43px;
+    padding: 10px;
+    font-size: 13.5px;
+  }
+  .finderFlow .modalBody:has(#programQuestions) {
+    padding-bottom: 0;
+  }
+  .finderFlow {
+    scroll-padding-block: 68px 74px;
+  }
+  .questionFoot {
+    position: sticky;
+    bottom: 0;
+    background: var(--panel);
+    margin-top: 14px;
+    padding: 12px 0;
+    gap: 7px;
+  }
+  .questionFoot .primary {
+    min-height: 39px;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .questionFoot span {
+    font-size: 11.5px;
+  }
+  .questionFoot:has(.progLink) span {
+    display: none;
+  }
+  .finderActions {
+    gap: 7px;
+  }
+  .finderActions .primary,
+  .finderActions .secondary {
+    padding: 8px 10px;
+  }
+  .finderActions .secondary {
+    font-size: 12.5px;
+  }
+  .finderSelection {
+    gap: 5px;
+  }
+  .finderSelection button {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+  .finderIntro {
+    margin-top: 15px;
+  }
+  .finderFine {
+    font-size: 12px;
+  }
+}
+@media (max-width: 374px) {
+  .stepNav button {
+    font-size: 11px;
+  }
+  .questionFoot span {
+    display: none;
+  }
+  .questionFoot .primary {
+    margin-left: auto;
+  }
+}
+@media (forced-colors: active) {
+  .choiceRow input {
+    appearance: auto;
+  }
+}

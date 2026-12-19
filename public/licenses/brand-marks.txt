@@ -1,0 +1,24 @@
+The Cisco mark comes from Simple Icons (https://simpleicons.org/).
+The DeepSeek and Mistral marks come from Lobe Icons (https://github.com/lobehub/lobe-icons). See lobe-icons.txt.
+Product names and marks belong to their respective owners. Their inclusion identifies the relevant provider and does not imply affiliation or endorsement.
+
+Lab logos in brand/labs
+
+AWS, Meta and Qwen come from Lobe Icons. See lobe-icons.txt.
+IBM uses the IBM eight-bar mark from Wikimedia Commons (https://commons.wikimedia.org/wiki/File:IBM_logo.svg).
+DeepTempo uses its site icon from https://www.deeptempo.ai/.
+Other images are the corresponding organization profile images on Hugging Face.
+ris.jpeg   https://huggingface.co/RISys-Lab
+dream.png   https://huggingface.co/dreamgroup
+beyond.png   https://huggingface.co/BeyondMemory
+lily.png   https://huggingface.co/segolilylabs
+trend.png   https://huggingface.co/trend-cybertron
+protect.png   https://huggingface.co/protectai
+zai.png   https://huggingface.co/zai-org
+
+GitHub and LinkedIn icons in the creator links
+Font Awesome Free 6.7.2 by @fontawesome, copyright 2024 Fonticons, Inc.
+https://github.com/FortAwesome/Font-Awesome/tree/6.7.2/svgs/brands
+Icons licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+The icons use local sizing and colors. The LinkedIn mark has a white backing and a cropped viewBox.
