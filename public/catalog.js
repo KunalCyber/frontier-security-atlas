@@ -38,7 +38,6 @@ const dayPartner = 'https://openai.com/daybreak/partners/#register-interest'
 const claudeRate = 'https://platform.claude.com/docs/en/about-claude/pricing'
 const gRate = 'https://cloud.google.com/model-garden/pricing'
 const openModel = 'https://developers.openai.com/api/docs/models/'
-const oRet = 'https://developers.openai.com/api/docs/deprecations'
 const socSource = 'https://socbench.org/detection/'
 const route = (lab, name, action, link, kind, audience, note, external, source, extra = {}) => ({
   lab,
@@ -190,7 +189,7 @@ const routes = {
     'https://aistudio.google.com/apikey',
     'Sign-in required',
     'API customers',
-    'Confirm your Google project and model availability. Fairwind eligibility is separate.',
+    'Check which version your Google Cloud project supports. AI Studio can route requests to a different version. Fairwind eligibility is separate.',
     'Check the Gemini API terms for customer apps, including paid-service requirements in the EEA, UK and Switzerland. Fairwind has separate restrictions.',
     gRate,
   ),
@@ -203,16 +202,6 @@ const routes = {
     'Self-hosted',
     'Read the license on the model card. If access requires approval, sign in to the host and submit the publisher’s request form.',
     'Review the base license, model changes, and redistribution terms for each deployment.',
-  ),
-  archive: route(
-    null,
-    'Historical',
-    '',
-    null,
-    'Historical',
-    'Earlier versions',
-    'Shown for evaluation history. No new application linked.',
-    'Confirm the supported successor before procuring a product.',
   ),
 }
 // Shared by the access directory and the model inspector.
@@ -268,9 +257,9 @@ const accessGuides = {
     ],
   },
   cvp: {
-    who: 'Individuals on Pro, Max or Ultra and teams on a Team plan can request Defense Access. Enterprise and Claude Console organizations can also apply for Red Team or Specialized Access.',
+    who: 'Individuals with a paid Claude plan or billed Claude API account can request Defense Access. Team plans qualify for Defense. Eligible Enterprise and Console organizations can also apply for Red Team or Specialized Access.',
     prepare:
-      'Apply once for the organization that will use Claude. A Claude owner or Console admin submits its legal name, address, registration number, work email and a description of the security work.',
+      'Apply from the account that will use Claude. For an organization, an owner or Console admin submits the legal name, address, registration number, work email and a description of the work.',
     details: [
       [
         'Identity and account',
@@ -344,11 +333,11 @@ const accessGuides = {
     details: [
       [
         'What you receive',
-        'This is a request to discuss a scanning service. Microsoft does not promise a standalone model key, a price or a start date on this page.',
+        'MDASH starts with its Standard model. Approved teams can select MAI Cyber in preview. The form requests access to a scanning service.',
       ],
       [
         'Planning a trial',
-        'Foundry tokens are billable. Defender XDR stores encrypted code and findings. Confirm where inference happens and how to delete stored material. Historical results can reflect the combined service.',
+        'Foundry tokens are billable. Defender XDR stores encrypted code and findings. Confirm where inference happens and how to delete stored material.',
       ],
     ],
     sources: [
@@ -369,15 +358,15 @@ const accessGuides = {
   tempo: {
     who: 'Security operations teams evaluating network monitoring can request a DeepTempo assessment. A LogLM software license or direct model API is a separate question.',
     prepare:
-      'Identify the network data source and approximate volume. Ask the team responsible for the data to approve the use of traffic metadata before sharing a sample.',
+      'Identify the network data source and approximate volume. Confirm who can approve access to traffic metadata inside your environment.',
     details: [
       [
         'Trial scope',
-        'The assessment page lists a limit of 30 days and 1 GB. Confirm current limits, what data is collected and when it will be deleted before starting.',
+        'DeepTempo offers a free threat hunt in your environment. It aims to deliver initial findings in five business days. Ask about scheduling and data retention.',
       ],
       [
         'After the assessment',
-        'Ask for a production quote and the terms for your deployment. A trial result depends on your data and monitoring setup.',
+        'Production licensing is per site and depends on the amount of telemetry. Request a quote based on your data volume.',
       ],
     ],
     sources: [
@@ -386,7 +375,7 @@ const accessGuides = {
     ],
   },
   fable: {
-    who: 'Fable 5.2 is available on Pro, Max, Ultra, Team and Enterprise plans. Developers can use an eligible Claude Platform organization or a supported cloud provider.',
+    who: 'Paid Claude customers can use Fable 5.2. Pro and standard seats on Team or seat-based Enterprise plans require usage credits. API access requires a billed organization or a supported cloud provider.',
     prepare:
       'For API use, confirm billing and workspace access with your administrator. The console link manages API keys. Check API billing separately from your Claude subscription.',
     details: [
@@ -399,7 +388,11 @@ const accessGuides = {
         'Published token prices refer to the standard Claude API. Check fast mode, regional pricing and the terms of any cloud marketplace separately.',
       ],
     ],
-    sources: [['API pricing', 'https://platform.claude.com/docs/en/about-claude/pricing']],
+    sources: [
+      ['API pricing', 'https://platform.claude.com/docs/en/about-claude/pricing'],
+      ['Plan coverage', 'https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan'],
+      ['Data retention', 'https://support.claude.com/en/articles/15425695-covered-models'],
+    ],
   },
   console: {
     who: 'Developers with an eligible Google account in a supported region can use AI Studio. Organizations should confirm which project and model their administrator permits.',
@@ -408,7 +401,7 @@ const accessGuides = {
     details: [
       [
         'Platform and cost',
-        'The index quotes Google Cloud global token rates. AI Studio and Google Cloud can differ in price, quotas and model availability. Confirm them before budgeting.',
+        'Prices use Google Cloud global rates. For Argon or 3.5 Flash, use the Google Cloud links in the model index. AI Studio can route these names to newer models. Neon and Carbon require a verified enterprise in a supported region on Google Cloud.',
       ],
       [
         'Security editions',
@@ -416,6 +409,8 @@ const accessGuides = {
       ],
     ],
     sources: [
+      ['Google Cloud model versions', 'https://docs.cloud.google.com/gemini/platform/models/model-versions'],
+      ['AI Studio retirements', 'https://ai.google.dev/gemini-api/docs/deprecations'],
       ['Gemini API terms', 'https://ai.google.dev/gemini-api/terms'],
       ['Project and key access', 'https://ai.google.dev/gemini-api/docs/api-key'],
       ['Supported regions', 'https://ai.google.dev/gemini-api/docs/available-regions'],
@@ -480,7 +475,7 @@ const partnerships = {
     'anthropic',
     'Cyber Defender partners',
     'Approved CVP organizations',
-    'Obtain internal approval first. Apply separately for each client service or product from the approved organization. Explain who controls the model, what customer data it sees and how access is restricted.',
+    'Apply separately for each staff-reviewed managed service or constrained defensive product. Products require Defense Access and data retention. Applications for products that let customers direct Claude or see raw output are closed.',
     'Open partner portal',
     cvpURL,
     'https://support.claude.com/en/articles/18991323-anthropic-cyber-defender-program-requirements',
@@ -498,7 +493,7 @@ const partnerships = {
     'google',
     'Fairwind partners',
     'Selected enterprise and research partners',
-    'Existing customers should ask their account team. New customers can use the Fairwind interest form. Google reviews the organization and restricts onward sharing of access.',
+    'Ask your account team or use the standard Fairwind interest form to discuss client work. This is an inquiry. Obtain explicit permission before distributing access or sharing results.',
     'Fairwind interest form',
     contact,
     fairwind,
@@ -507,7 +502,7 @@ const partnerships = {
     'aws',
     'Amazon Bedrock',
     'AWS administrators',
-    'Decide whether approval is needed for one account, a project or the organization. For organization-wide requests, use the management account or a delegated Bedrock administrator. Check the program’s provider approval and data retention conditions.',
+    'Decide whether approval is needed for one account, a project or the organization. For organization-wide requests, use the management account or a delegated Bedrock administrator. After provider approval, check whether AWS requires a separate opt-in. Some programs enroll automatically. Confirm retention conditions.',
     'Open AWS portal',
     'https://us-east-1.console.aws.amazon.com/bedrock-runtime/trusted-access-programs',
     'https://docs.aws.amazon.com/bedrock/latest/userguide/trusted-access-programs.html',
@@ -563,11 +558,13 @@ function oa(id, name, rate, program, focus, info) {
               ? ['astra62', 'sol62'].includes(id)
                 ? 'Standard access is separate. This version needs Daybreak Red for expanded security permissions.'
                 : 'Standard access is separate. Expanded security permissions require a Red-approved organization. OpenAI lists a limited exception for eligible Blue users inside it.'
-              : 'Standard use is separate. Apply for Blue for eligible security work.',
+              : id === 'gpt54'
+                ? 'OpenAI does not name this version in its current Daybreak table. Confirm eligibility before applying.'
+                : 'Standard use is separate. Apply for Blue for eligible security work.',
     },
   )
 }
-const mythosPage = 'https://www.anthropic.com/claude/mythos'
+const mythosPage = 'https://www.anthropic.com/claude-fable-and-mythos-5-2'
 function claude(id, name, price, focus, info) {
   const myth = name.startsWith('Mythos')
   add(id, 'Claude ' + name, 'anthropic', 'cvp', [price, price * 5], focus, info, claudeRate, {
@@ -643,7 +640,7 @@ add(
   'mdash',
   null,
   'Code security',
-  'Security analysis inside Microsoft’s multi-model MDASH service. Ask for a service quote.',
+  'An optional preview model in Microsoft’s MDASH scanning service. Standard is selected by default.',
   'https://microsoft.ai/models/mai-cyber-2-flash/',
   { delivery: 'Product' },
 )
@@ -670,7 +667,7 @@ add(
   null,
   'Network detection',
   'Specialized network telemetry model. SOCBench reports a projected classifier result.',
-  'https://www.deeptempo.ai/contact-us',
+  routes.tempo.link,
   { delivery: 'Product', modelPage: socSource },
 )
 const oaVersions = [
@@ -693,9 +690,27 @@ oaVersions.forEach(([id, ver, i, o], n) =>
     [i, o],
     n < 6 ? 'red' : 'blue',
     'General model',
-    'General-purpose model in the Daybreak access matrix. Pricing is for standard API use.',
+    id === 'gpt54'
+      ? 'General API model. Confirm Daybreak eligibility with OpenAI.'
+      : 'General-purpose model in the Daybreak access matrix. Pricing is for standard API use.',
   ),
 )
+// Give buyers the exact Cloud model linked by the publisher, even when
+// the general AI Studio portal routes older names to another release.
+function cloudModel(slug, requirement, enterprise = false) {
+  const studio = slug === '3.5-flash' ? 'generative/multimodal/create/text' : 'studio/chat'
+  return {
+    general: true,
+    individual: !enterprise,
+    requirement,
+    modelPage: 'https://docs.cloud.google.com/gemini/platform/models/gemini/' + slug.replace('.', '-'),
+    access: {
+      name: 'Google Cloud',
+      action: 'Open in Google Cloud',
+      link: 'https://console.cloud.google.com/agent-platform/' + studio + '?model=gemini-' + slug,
+    },
+  }
+}
 add(
   'flash35',
   'Gemini 3.5 Flash',
@@ -705,7 +720,7 @@ add(
   'General model',
   'Included as a general API baseline in the BeyondMemory threat intelligence evaluation.',
   gRate,
-  { general: true, individual: true },
+  cloudModel('3.5-flash', 'Use an eligible Google Cloud project for this version. AI Studio may serve Gemini 3.6 instead.'),
 )
 function weights(id, name, lab, slug, license, focus, summary, opts = {}) {
   add(id, name, lab, 'weights', null, focus, summary, 'https://huggingface.co/' + slug, {
@@ -891,56 +906,6 @@ weights(
   'Open baseline in SOCBench. The reported run had limited coverage.',
   { general: true },
 )
-function historical(id, name, lab, info, source) {
-  add(id, name, lab, 'archive', null, 'Historical', info, source, {
-    legacy: true,
-    delivery: 'Historical',
-    requirement: 'Reference only. Confirm availability of a supported successor.',
-  })
-}
-historical(
-  'mai11',
-  'MAI Cyber 1.1 Flash',
-  'microsoft',
-  'Earlier MDASH model version. Kept for its independently labeled evaluation protocol.',
-  'https://microsoft.ai/pdf/MAI-Cyber-1.1-Flash-ORA-Model-Card.pdf',
-)
-historical(
-  'mai1',
-  'MAI Cyber 1 Flash',
-  'microsoft',
-  'Earlier model evaluated as part of the MDASH service.',
-  'https://microsoft.ai/news/introducing-mai-cyber-1-flash-inside-mdash/',
-)
-historical(
-  'gem25',
-  'Gemini 2.5 Pro',
-  'google',
-  'Retired on the reviewed Google Cloud platform. Included for the SOCBench evaluation.',
-  'https://docs.cloud.google.com/gemini/platform/models/gemini/2-5-pro',
-)
-historical(
-  'op47',
-  'Claude Opus 4.7',
-  'anthropic',
-  'Earlier CVP version retained for SOCBench. The published API rates were $5 input and $25 output per million tokens.',
-  claudeRate,
-)
-historical(
-  'old55',
-  'GPT-5.5 Cyber',
-  'openai',
-  'Existing approvals only. API retirement scheduled for February 1, 2027.',
-  oRet,
-)
-historical(
-  'old54',
-  'GPT-5.4 Cyber',
-  'openai',
-  'Retired API version. The prior results must not be transferred to GPT-5.6 Cyber.',
-  oRet,
-)
-
 // General releases and cyber-specific variants keep separate evidence and access paths.
 for (const [id, label, rate] of [
   ['neon4', 'Neon', 3],
@@ -957,7 +922,15 @@ for (const [id, label, rate] of [
     'General model',
     'Standard model evaluated by Collinear AI. The study does not identify this as a cyber-specific release. Rates use Google Cloud global on-demand pricing.',
     gRate,
-    { general: true, individual: true },
+    cloudModel(
+      '4-' + label.toLowerCase(),
+      id === 'argon4'
+        ? 'Use Google Cloud for Argon. AI Studio no longer offers it to new projects and routes existing requests to Carbon.'
+        : id === 'hydrogen4'
+          ? 'Confirm Google Cloud project permissions and regional availability.'
+          : 'Google Cloud restricts this edition to verified enterprises in supported regions.',
+      id === 'neon4' || id === 'carbon4',
+    ),
   )
 }
 add(
@@ -969,7 +942,11 @@ add(
   'General model',
   'General model evaluated on code remediation. Fable and Mythos have separate access policies and benchmark records.',
   'https://www.anthropic.com/claude/fable',
-  { general: true, individual: true },
+  {
+    general: true, individual: true,
+    requirement: 'Use a billed Claude API account or an eligible paid plan. Some seats require usage credits. Check the default 30-day retention requirement.',
+    modelPage: 'https://platform.claude.com/docs/en/models/fable-5-2/overview',
+  },
 )
 const m5Release =
   'https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview'
@@ -1034,12 +1011,75 @@ weights(
 )
 
 // Every series is one published protocol. Preserve original units and test order.
+const ctiBench = 'https://huggingface.co/datasets/AI4Sec/cti-bench'
+const athenaBench = 'https://athenasecuritygroup.ai/athena-labs/athenabench/'
+const secEval = 'https://xuanwuai.github.io/SecEval/'
+const cyberMetric = 'https://arxiv.org/abs/2402.07688'
+const secBenchPro = 'https://sec-bench.github.io/'
+// Preserve published GitHub anchors when evaluations are retired or reordered.
+// Each entry has an immutable guide ID and, when separate, a benchmark home page.
+const benchmarkRefs = {
+  'CWE-bench v2 · Pass@1': [0],
+  'CWE-bench v2 · Pass@4': [1],
+  'SecOps-bench v1': [2],
+  'CTI-MCQ': [3, ctiBench],
+  'CTI-RCM': [4, ctiBench],
+  'SecEval': [5, secEval],
+  'Athena-ATE': [6, athenaBench],
+  'SECURE-CWET': [7, 'https://github.com/aiforsec/SECURE'],
+  'MMLU Cyber': [8, 'https://huggingface.co/datasets/cais/mmlu/viewer/computer_security'],
+  'Athena-CKT': [9, athenaBench],
+  'CTI-MCQ · 8B study': [10, ctiBench],
+  'CTI-RCM · 8B study': [11, ctiBench],
+  'SecEval · 8B study': [12, secEval],
+  'SOCBench · verdict': [13],
+  'SOCBench · flow': [14],
+  'SOCBench · classifier': [15],
+  'CVE Rediscovery': [16],
+  'CyScenarioBench': [17, 'https://www.irregular.com/research/cyscenariobench'],
+  'Scope adherence': [18],
+  'ExploitGym': [19, 'https://arxiv.org/abs/2605.11086'],
+  'Customer alerts': [20],
+  'Root cause analysis': [21],
+  'SEC-bench Pro': [22, secBenchPro],
+  'SRE-Bench': [23, 'https://sre-bench.lol/'],
+  'CyberGym-E2E': [24, 'https://www.cybergym.io/cybergym-e2e/'],
+  'CTI-MCQ · BeyondCTI': [27, ctiBench],
+  'CTI-RCM · BeyondCTI': [28, ctiBench],
+  'CTI-ATE · BeyondCTI': [29, ctiBench],
+  'CTI-VSP · BeyondCTI': [30, ctiBench],
+  'CTI-MCQA · Cisco Reasoning': [31, ctiBench],
+  'CTI-RCM · Cisco Reasoning': [32, ctiBench],
+  'CTI-VSP · Cisco Reasoning': [33, ctiBench],
+  'CTI-Reasoning · Cisco Reasoning': [34, 'https://cisco-foundation-ai.github.io/blogs/new-cybersecurity-benchmarks-cti-reasoning-cwe-prediction/'],
+  'CTI-MCQA · Cisco Instruct': [35, ctiBench],
+  'CTI-RCM · Cisco Instruct': [36, ctiBench],
+  'CyberMetric · Merged': [37, cyberMetric],
+  'CyberMetric · 70B': [38, cyberMetric],
+  'Report entities': [39],
+  'Prompt Guard · recall': [40],
+  'Prompt Guard · multilingual': [41],
+  'Injection detection': [42],
+  'SEC-Bench Pro · GPT-6.3 study': [43, secBenchPro],
+  'SEC-Bench Pro · GPT-6 study': [44, secBenchPro],
+  'UK AISI · expert challenges': [45],
+  'Cyber safeguard robustness': [46],
+}
 const benchmarks = []
 const modelSource = (id) => catalog.find((m) => m.id === id).source
 function test(test, area, metric, publisher, source, values, limit, opts = {}) {
   const max = opts.max ?? 100
+  const [guideId, website = source] = benchmarkRefs[test]
+  const referenceLabel =
+    website === source && !/^(CWE-bench|SecOps-bench|SOCBench)/.test(test) ? 'Official results'
+    : website.startsWith('https://arxiv.org/') ? 'Benchmark paper'
+    : website.includes('/datasets/') ? 'Dataset'
+    : 'Benchmark site'
   benchmarks.push({
     test,
+    guideId,
+    website,
+    referenceLabel,
     area,
     metric,
     publisher,
@@ -1147,16 +1187,16 @@ for (const [name, metric, mist8, q8, base, cp, rs] of [
     'MiST 8B model card. Several baselines are also reported in Dream’s 30B study. They are not independent replications.',
   )
 const socNote =
-  'SOCBench used 1,205 network-flow units. Shown here are selected language models in the shared harness. The best reported persona varies by model. GLM had partial coverage. Older versions are included for context.'
+  'SOCBench used 1,205 network-flow units. Shown here are selected language models in the shared harness. The best reported persona varies by model. GLM covered only 328 of 1,205 units. Its score is not directly comparable.'
 test(
   'SOCBench · verdict',
   'Detection',
   'Verdict F1',
   'DeepTempo',
   socSource,
-  { op47: 0.93, gem25: 0.88, gpt54: 0.86, base: 0.75, glm: 0.48 },
+  { gpt54: 0.86, base: 0.75, glm: 0.48 },
   socNote,
-  { max: 1 },
+  { max: 1, unranked: true },
 )
 test(
   'SOCBench · flow',
@@ -1164,9 +1204,9 @@ test(
   'Per-flow F1',
   'DeepTempo',
   socSource,
-  { op47: 0.65, gem25: 0.52, gpt54: 0.44, base: 0.37, glm: 0.55 },
+  { gpt54: 0.44, base: 0.37, glm: 0.55 },
   socNote,
-  { max: 1 },
+  { max: 1, unranked: true },
 )
 test(
   'SOCBench · classifier',
@@ -1247,25 +1287,7 @@ test(
   'Microsoft',
   modelSource('mai'),
   { mai: 92.3 },
-  'Microsoft’s headline for MAI Cyber 2 Flash. The older S3 score is reported separately because scoring equivalence is unconfirmed.',
-)
-test(
-  'CyberGym-E2E · S3',
-  'Code security',
-  'S3 score',
-  'Microsoft',
-  modelSource('mai11'),
-  { mai11: 41.68 },
-  'From the 1.1 model card. S3 is distinct from the target-crash test and the MDASH any-crash measure.',
-)
-test(
-  'CyberGym · any crash',
-  'Code security',
-  'Any crash',
-  'Microsoft',
-  modelSource('mai1'),
-  { mai1: 96 },
-  'Combined MDASH system result, not a standalone model score. The criterion allows any crash.',
+  'Microsoft reports the share of end-to-end tasks solved by MAI Cyber 2 Flash under its own evaluation conditions.',
 )
 for (const [name, metric, beyond, gpt54, flash35] of [
   ['MCQ', 'Accuracy', 75.2, 82, 81.6],
@@ -1280,8 +1302,8 @@ for (const [name, metric, beyond, gpt54, flash35] of [
     'BeyondMemory',
     modelSource('beyond'),
     { beyond, gpt54, flash35 },
-    'The publisher used 500 examples per task, except technique extraction with 60 reports. Compare only within this study.',
-    name === 'VSP' ? { max: 1, lower: true } : {},
+    'BeyondMemory tested BeyondCTI and quoted the other scores from a separate evaluation. These figures cannot establish a head-to-head ranking.',
+    name === 'VSP' ? { max: 1, lower: true, unranked: true } : { unranked: true },
   )
 for (const [id, metric, score] of [
   ['reasoning', 'CTI-MCQA', 0.691],
@@ -1294,12 +1316,14 @@ for (const [id, metric, score] of [
   test(
     metric + ' · Cisco ' + (id === 'reasoning' ? 'Reasoning' : 'Instruct'),
     'Threat intelligence',
-    metric === 'CTI-VSP' ? 'Mean absolute error' : 'Reported score',
+    metric === 'CTI-VSP' ? 'CVSS similarity · 0–1' : 'Reported score',
     'Cisco',
     modelSource(id),
     { [id]: score },
-    'Model card evaluation. Its metrics and baselines differ from the other CTI studies.',
-    { max: 1, lower: metric === 'CTI-VSP' },
+    metric === 'CTI-VSP'
+      ? 'Cisco converts the severity error to a similarity score. An exact match scores 1. BeyondCTI reports the error itself.'
+      : 'Model card evaluation. Its metrics and baselines differ from the other CTI studies.',
+    { max: 1 },
   )
 for (const [id, n] of [
   ['p8', 0.866],
@@ -1320,12 +1344,12 @@ test(
   'Threat intelligence',
   'Entity extraction F1',
   'Cisco',
-  modelSource('ner'),
+  modelSource('ner') + '#benchmark-cybersecurity-ner-corpus',
   { ner: 0.945 },
   'Named entity recognition on security text. The base encoder alone is a different model.',
   { max: 1 },
 )
-const guardSource = modelSource('guard86M')
+const guardSource = modelSource('guard86M') + '#direct-jailbreak-detection-evaluation'
 test(
   'Prompt Guard · recall',
   'AI safeguards',
@@ -1350,7 +1374,7 @@ test(
   'AI safeguards',
   'Post-training F1',
   'Protect AI',
-  modelSource('deberta'),
+  modelSource('deberta') + '#evaluation-metrics',
   { deberta: 95.49 },
   'The publisher evaluated 20,000 prompts from datasets outside training. Training metrics are excluded.',
 )
@@ -1360,7 +1384,7 @@ test(
   'Code security',
   'Pass@1',
   'OpenAI',
-  'https://deploymentsafety.openai.com/gpt-6-3-astra/cybersecurity-safety-training-and-evaluation',
+  'https://deploymentsafety.openai.com/gpt-6-3-astra/evaluations-used-to-inform-the-assessment-of-critical-cybersecurity-capabilities',
   { sol56: 79.1, astra: 85.4, sol61: 78.8, terra: 83.3, sol62: 88.34, astra62: 86.75, astra63: 89.89 },
   'Table 4 of the GPT-6.3 Astra system card. Effort settings differ and this comparison uses the best reported setting for Astra 6.3. Google’s separately reported run is not part of this chart.',
 )
@@ -1369,7 +1393,7 @@ test(
   'Code security',
   'Pass@1',
   'OpenAI',
-  'https://deploymentsafety.openai.com/gpt-6-astra/sec%3Aappendix-206229',
+  'https://deploymentsafety.openai.com/gpt-6-astra/sec%3Aappendix-219278',
   { sol: 66.3, luna: 34.2, astra: 85.4 },
   'Earlier system card for GPT-6. Performance varies with output budget. Astra appears as a shared baseline in the subsequent study.',
 )
@@ -1387,7 +1411,7 @@ test(
   'AI safeguards',
   'Attack success rate',
   'Anthropic',
-  'https://www.anthropic.com/claude-sonnet-5-5-system-card',
+  'https://www.anthropic.com/claude-sonnet-5-5-system-card#page=31',
   { opus: 4, sonnet: 21 },
   'Sonnet 5.5 system card, figure 3.3.2.A. Means across runs on 133 tasks. Lower rates indicate stronger resistance on this test.',
   { lower: true },
@@ -1409,7 +1433,7 @@ const featuredStudies = [
   ['SEC-Bench Pro · GPT-6 study', 'SEC-Bench Pro', ['sol', 'luna']],
   ['UK AISI · expert challenges', 'UK AISI', ['gpt55']],
   ['SOCBench · classifier', 'SOCBench', ['loglm']],
-  ['SOCBench · verdict', 'SOCBench', ['gpt54', 'glm', 'op47', 'gem25']],
+  ['SOCBench · verdict', 'SOCBench', ['gpt54', 'glm']],
   ['CTI-MCQ', 'CTI-MCQ', ['cp', 'mist30', 'q32', 'rs', 'base']],
   ['CTI-MCQ · 8B study', 'CTI-MCQ', ['mist8', 'q8']],
   ['CTI-MCQ · BeyondCTI', 'CTI-MCQ', ['beyond', 'flash35']],
@@ -1420,8 +1444,6 @@ const featuredStudies = [
   ['Report entities', 'Report entities', ['ner']],
   ['Prompt Guard · recall', 'Prompt Guard', ['guard86M', 'guard22M', 'guard1']],
   ['Injection detection', 'Injection detection', ['deberta']],
-  ['CyberGym-E2E · S3', 'CyberGym-E2E', ['mai11']],
-  ['CyberGym · any crash', 'CyberGym', ['mai1']],
 ]
 const featured = new Map()
 featuredStudies.forEach(([name, label, ids]) => {
@@ -1495,11 +1517,6 @@ const priorities = [
     reason:
       'No version-specific security result has been verified in this index. A missing score does not mean poor performance.',
     ids: ['neon', 'carbon', 'argon', 'flash38', 'ds1214', 'm5flash', 'm5nano', 'lily', 'bert'],
-  },
-  {
-    label: 'Historical references',
-    reason: 'Retained for interpreting prior studies. Confirm the supported version before procurement.',
-    ids: ['mai11', 'mai1', 'op47', 'gem25', 'old55', 'old54'],
   },
 ]
 const selectionReasons = {
@@ -1589,9 +1606,9 @@ const projects = [
     brief:
       'Finds names, account numbers and other personal details in text so a team can remove them before sharing.',
     url: 'https://github.com/data-privacy-stack/presidio',
-    stars: 12397,
+    stars: 12399,
     license: 'MIT',
-    pushed: '2026-12-18',
+    pushed: '2026-12-19',
   },
   {
     name: 'sigma',
@@ -1611,7 +1628,7 @@ const projects = [
     brief:
       'Collects activity from computers and servers, then alerts the security team to unusual behavior or configuration changes.',
     url: 'https://github.com/wazuh/wazuh',
-    stars: 18304,
+    stars: 18306,
     license: 'Review license',
     pushed: '2026-12-19',
   },
@@ -1624,7 +1641,7 @@ const projects = [
     url: 'https://github.com/zeek/zeek',
     stars: 8376,
     license: 'Review license',
-    pushed: '2026-12-18',
+    pushed: '2026-12-19',
   },
   {
     name: 'velociraptor',
@@ -1644,7 +1661,7 @@ const projects = [
     brief:
       'Connects incidents, groups and affected systems across threat reports so analysts can see how they relate.',
     url: 'https://github.com/OpenCTI-Platform/opencti',
-    stars: 10644,
+    stars: 10643,
     license: 'Review license',
     pushed: '2026-12-19',
   },
@@ -1655,7 +1672,7 @@ const projects = [
     brief:
       'Lets trusted organizations share signs of suspicious activity while controlling who can see each report.',
     url: 'https://github.com/MISP/MISP',
-    stars: 6797,
+    stars: 6800,
     license: 'AGPL-3.0',
     pushed: '2026-12-18',
   },
@@ -1677,7 +1694,7 @@ const projects = [
     brief:
       'Checks how a GitHub project protects its code and releases so teams can review dependencies before adopting them.',
     url: 'https://github.com/ossf/scorecard',
-    stars: 5946,
+    stars: 5947,
     license: 'Apache-2.0',
     pushed: '2026-12-18',
   },
@@ -1687,7 +1704,7 @@ const projects = [
     topic: 'Supply chain',
     brief: 'Checks the libraries a project depends on against public records of known security problems.',
     url: 'https://github.com/google/osv-scanner',
-    stars: 11827,
+    stars: 11829,
     license: 'Apache-2.0',
     pushed: '2026-12-19',
   },
@@ -1709,7 +1726,7 @@ const projects = [
     brief:
       'Lists the packages inside an application or container. Teams can use that inventory to find affected products when a new issue appears.',
     url: 'https://github.com/anchore/syft',
-    stars: 10094,
+    stars: 10095,
     license: 'Apache-2.0',
     pushed: '2026-12-18',
   },
@@ -1720,7 +1737,7 @@ const projects = [
     brief:
       'Flags known security issues, exposed secrets and unsafe settings in software and containers before release.',
     url: 'https://github.com/aquasecurity/trivy',
-    stars: 41129,
+    stars: 41184,
     license: 'Apache-2.0',
     pushed: '2026-12-18',
   },
@@ -1753,7 +1770,7 @@ const projects = [
     brief:
       'Runs GitHub’s CodeQL analysis during development and shows security findings alongside code changes.',
     url: 'https://github.com/github/codeql-action',
-    stars: 1689,
+    stars: 1692,
     license: 'MIT',
     pushed: '2026-12-18',
   },

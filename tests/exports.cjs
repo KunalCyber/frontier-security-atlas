@@ -129,13 +129,13 @@ async function batch({ mode, offset, size }) {
       if (id.index != null) check(b === benchmarks[id.index], 'Pinned benchmark')
       if (b) {
         text.push(b.test, b.metric, b.lower ? 'Lower is better' : 'Higher is better')
-        urls.push(b.source)
+        urls.push(b.source, b.website)
       }
       for (const key of id.ids) {
         const m = byId(key)
         text.push(m.name)
         if (b) text.push(score(b, key))
-        urls.push(m.source)
+        urls.push(m.source, routeUrl(m))
       }
       exportComparison()
     }

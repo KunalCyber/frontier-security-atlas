@@ -49,10 +49,17 @@ for (const m of catalog) {
     if (pair) assert(pair.length === 2 && pair.every((n) => Number.isFinite(n) && n > 0))
   url(m.source)
   if (m.modelPage) url(m.modelPage)
+  if (m.access) {
+    url(m.access.link)
+    assert(m.access.name && m.access.action)
+  }
 }
 for (const b of benchmarks) {
+  assert(Object.keys(b.values).length > 0, b.test)
   assert(Object.keys(b.values).every((id) => ids.has(id)))
   url(b.source)
+  url(b.website)
+  assert(Number.isInteger(b.guideId) && b.referenceLabel)
   assert(b.metric && b.limit && b.max > 0, b.test)
   assert(Object.values(b.values).every((n) => Number.isFinite(n) && n >= 0 && n <= b.max), b.test)
 }
@@ -101,10 +108,10 @@ for (const [section, entries] of Object.entries({
   for (const p of entries) assert(rowFor(section, p.name).includes('](<' + p.url + '>)'), p.name)
 }
 for (const m of catalog) {
-  const route = routes[m.route]
+  const route = m.access || routes[m.route]
   if (route.link) assert(rowFor('hosted', m.name).includes('](<' + route.link + '>)'), m.name)
   if (m.license) assert(rowFor('weights', m.name).includes('](<' + (m.modelPage || m.source) + '>)'), m.name)
-  if (m.legacy) assert(rowFor('archive', m.name).includes('](<' + m.source + '>)'), m.name)
+  assert(!m.legacy && m.route !== 'archive')
 }
 assert(!readme.includes('docs/assets/program-finder.png'))
 assert(readme.includes('https://frontiersecurityatlas.pages.dev/#finder'))
@@ -120,10 +127,16 @@ const sections = Array.from(readme.matchAll(/^## (.+)$/gm), match => match[1].tr
 assert.deepEqual(sections.slice(0, 4), ['Directory', 'Model Index', 'Access programs', 'Security toolkit'])
 const accessSection = readme.split('## Access programs')[1].split('## Security toolkit')[0]
 assert.match(accessSection, /### Program Finder[\s\S]+### Applications[\s\S]+### Partnerships and cloud access/)
-for (const [i, b] of benchmarks.entries()) {
+const cisco = benchmarks.find(b => b.test === 'CTI-VSP · Cisco Reasoning')
+assert(!cisco.lower && cisco.max === 1 && cisco.metric.includes('similarity'))
+assert(benchmarks.find(b => b.test === 'CTI-VSP · BeyondCTI').lower)
+assert(benchmarks.filter(b => b.test.includes('BeyondCTI')).every(b => b.unranked))
+assert.equal(new Set(benchmarks.map(b => b.guideId)).size, benchmarks.length)
+for (const b of benchmarks) {
   const row = rowFor('benchmarks', b.test)
   const count = Object.keys(b.values).length
-  assert(row.includes('](<docs/benchmarks.md#test-' + i + '>) · ' + count + ' model'), b.test)
+  assert(row.includes('](<' + b.website + '>)'), b.test)
+  assert(row.includes('](<docs/benchmarks.md#test-' + b.guideId + '>) · ' + count + ' model'), b.test)
   assert.equal(row.includes('Lower is better'), !!b.lower, b.test)
   assert.equal(row.includes('No ranking'), !!b.unranked, b.test)
 }

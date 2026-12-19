@@ -20,7 +20,7 @@ Google gives approved security teams specialized Gemini models to review code, i
 | Cost | The interest form does not establish a contract price. |
 | Next step | Ask your Google Cloud team for the specific cyber edition. New customers can register interest. |
 
-[Fairwind interest form](<https://cloud.google.com/resources/fairwind-program>)
+[Fairwind interest form](<https://cloud.google.com/resources/fairwind-program>) · [Official program details](<https://deepmind.google/fairwind-program/>)
 
 <a name="beacon"></a>
 
@@ -36,7 +36,7 @@ Beacon gives selected teams access to Gemini Titanium, Google’s model for find
 | Cost | Model usage and approval are separate. Confirm any contractual charges with Google. |
 | Next step | Ask your Google Cloud team for a Beacon review. New customers use the general Fairwind form to start a conversation. |
 
-[Fairwind interest form](<https://cloud.google.com/resources/fairwind-program>)
+[Fairwind interest form](<https://cloud.google.com/resources/fairwind-program>) · [Official program details](<https://deepmind.google/fairwind-program/>)
 
 <a name="blue"></a>
 
@@ -52,7 +52,7 @@ Daybreak Blue lets verified people and organizations use supported OpenAI models
 | Cost | The API price applies to organizational use. Personal plans are billed separately. |
 | Next step | Use the application for the relevant account. An organization owner submits for a company. Governments have a separate form. |
 
-[API admin portal](<https://platform.openai.com/settings/organization/status-and-access>) · [Workspace application](<https://chatgpt.com/admin/status-and-access>) · [Individual application](<https://chatgpt.com/cyber>) · [Government form](<https://openai.com/form/enterprise-trusted-access-for-cyber/>)
+[API admin portal](<https://platform.openai.com/settings/organization/status-and-access>) · [Official program details](<https://help.openai.com/en/articles/20001258-openai-daybreak-trusted-access>) · [Workspace application](<https://chatgpt.com/admin/status-and-access>) · [Individual application](<https://chatgpt.com/cyber>) · [Government form](<https://openai.com/form/enterprise-trusted-access-for-cyber/>)
 
 <a name="red"></a>
 
@@ -68,7 +68,7 @@ Daybreak Red extends Blue for organizations that need additional access for spec
 | Cost | The listed model needs separate approval. Sales contact is not a price quote. |
 | Next step | Ask your OpenAI account director for a review. Use Cyber Sales only if you do not have a director. |
 
-[Contact Cyber Sales](<https://openai.com/daybreak/contact-cyber-sales/>)
+[Contact Cyber Sales](<https://openai.com/daybreak/contact-cyber-sales/>) · [Official program details](<https://help.openai.com/en/articles/20001258-openai-daybreak-trusted-access>)
 
 <a name="cvp"></a>
 
@@ -78,61 +78,61 @@ Anthropic’s Cyber Verification Program lets eligible users request Claude for 
 
 | Decision | What to check |
 | --- | --- |
-| Who can apply | Eligible individuals and Team accounts can request Defense Access. Enterprise and Claude Console organizations can request higher tiers. |
+| Who can apply | Individuals with a paid Claude plan or a billed API account can request Defense Access. Team is also limited to Defense Access. Enterprise and Console organizations can apply for all tiers. |
 | Approval | Approval is tied to the account and tier. Access to a specific Mythos version must be confirmed. |
-| Client work | Obtain internal verification first, then separate approval for each product or managed service. |
-| Cost | Standard API example. Plan fees, cloud pricing and fast mode may differ. |
+| Client work | Get internal verification first. Apply separately for each managed service or restricted defensive product. |
+| Cost | On Pro, Mythos requires usage credits. On Max and Ultra, Mythos and Fable share up to half the weekly allowance. API usage is billed separately. |
 | Next step | Apply through the verification portal. A Claude owner or Console administrator submits for an organization. |
 
-[Open verification portal](<https://portal.anthropic.com/programs>)
+[Open verification portal](<https://portal.anthropic.com/programs>) · [Official program details](<https://support.claude.com/en/articles/14604842-cyber-verification-program>)
 
 <a name="mdash"></a>
 
 ### Codename MDASH · Microsoft AI
 
-Microsoft’s Defender service reviews code in connected repositories and reports security findings. The preview uses MAI Cyber models inside the product.
+Microsoft Defender reviews source code and reports security issues. MDASH uses Standard scans by default. Teams can select the MAI Cyber preview.
 
 | Decision | What to check |
 | --- | --- |
 | Who can apply | Organizations with a plan that includes Microsoft Defender XDR and separate Microsoft approval. |
-| Approval | A qualifying Defender subscription alone does not enable the preview. |
+| Approval | A qualifying Defender subscription alone does not enable the private preview. |
 | Client work | Confirm customer repository permissions and permitted tenant boundaries in writing. |
-| Cost | Foundry usage is billed by token. Total cost undisclosed. Confirm licensing and Azure charges. |
+| Cost | Foundry tracks usage by model and token. Check the selected models, Defender licensing and Azure charges before budgeting. |
 | Next step | Register interest, then confirm your Azure subscription, administrator and the repositories in scope. |
 
-[Register interest](<https://forms.cloud.microsoft/pages/responsepage.aspx?id=v4j5cvGGr0GRqy180BHbR5n91RGSMY5MoMjm9pNflCtUODBFQ0NKTllWTkRWRTY3TU0zQkg5S1JXSiQlQCN0PWcu&route=shorturl>)
+[Register interest](<https://forms.cloud.microsoft/pages/responsepage.aspx?id=v4j5cvGGr0GRqy180BHbR5n91RGSMY5MoMjm9pNflCtUODBFQ0NKTllWTkRWRTY3TU0zQkg5S1JXSiQlQCN0PWcu&route=shorturl>) · [Official program details](<https://microsoft.ai/models/mai-cyber-2-flash/>)
 
 <a name="tempo"></a>
 
 ### Detection assessment · DeepTempo
 
-DeepTempo reviews your network records and returns a findings report you can check against your existing alerts.
+DeepTempo runs LogLM and Vigil in your environment and compares what they find with your existing security alerts.
 
 | Decision | What to check |
 | --- | --- |
 | Who can apply | Security operations teams with authority to use the network data involved in the assessment. |
-| Approval | The assessment is scoped separately from a production deployment or model license. |
+| Approval | DeepTempo schedules reviews as capacity allows. It expects first findings within five business days of setup. |
 | Client work | Managed providers and integrators should use the partner inquiry. |
-| Cost | Free assessment of up to 30 days of records and 1 GB. Production runs in your environment and requires a quote. |
-| Next step | Confirm the data sample, review agreement and preferred deployment with DeepTempo before transferring records. |
+| Cost | The threat hunt is free. Production licensing is per site, based on the volume of security data. Ask for a quote. |
+| Next step | Request a time with DeepTempo. Confirm which records the team can read and who will review the findings. |
 
-[Request assessment](<https://www.deeptempo.ai/assessment-request>)
+[Request assessment](<https://www.deeptempo.ai/assessment-request>) · [Official program details](<https://www.deeptempo.ai/contact-us>)
 
 <a name="console"></a>
 
 ### Gemini API · Google DeepMind
 
-Google AI Studio lets developers obtain a Gemini API key for applications and everyday coding tasks. It does not grant access to the dedicated cyber editions.
+Developers can use Gemini for routine coding and analysis through Google Cloud or the Gemini API. Dedicated cyber editions require separate approval.
 
 | Decision | What to check |
 | --- | --- |
-| Who can apply | Developers with an eligible Google account and a supported project and region. |
-| Approval | Project permissions, billing, quotas and model availability vary. |
+| Who can apply | AI Studio requires users to be at least 18 and in a supported region. Check Google Cloud project permissions and any enterprise restrictions separately. |
+| Approval | Use Google Cloud to select Gemini 4 Argon or Gemini 3.5 Flash by version. An AI Studio key alone does not guarantee either version. |
 | Client work | Check the Gemini API service terms before deploying a customer product. Fairwind rights are separate. |
 | Cost | Google Cloud reference price. AI Studio pricing and free quotas may differ. |
-| Next step | Select the project in AI Studio and confirm which model version and billing terms apply. |
+| Next step | Use the model index to open a specific version in Google Cloud. For AI Studio, check which version your project will actually use. |
 
-[Open AI Studio](<https://aistudio.google.com/apikey>)
+[Open AI Studio](<https://aistudio.google.com/apikey>) · [Official program details](<https://cloud.google.com/model-garden/pricing>)
 
 <a name="fable"></a>
 
@@ -148,7 +148,7 @@ Use general Claude models through a billed developer account for code review, an
 | Cost | Standard hosted API price. Fast mode and cloud pricing can differ. |
 | Next step | Ask the organization administrator to confirm billing and model access, then open the Console. |
 
-[Open Console](<https://platform.claude.com/settings/keys>)
+[Open Console](<https://platform.claude.com/settings/keys>) · [Official program details](<https://www.anthropic.com/claude/fable>)
 
 <a name="mistral"></a>
 
@@ -164,7 +164,7 @@ Mistral offers a managed API and selected downloadable models. Teams can evaluat
 | Cost | Hosted API rate only. Local infrastructure and support have separate costs. |
 | Next step | For the API, confirm the billing workspace. For local deployment, review the model card and license. |
 
-[Open admin key page](<https://admin.mistral.ai/organization/api-keys>)
+[Open admin key page](<https://admin.mistral.ai/organization/api-keys>) · [Official program details](<https://docs.mistral.ai/admin/identity-access/api-keys>)
 
 <a name="deepseek"></a>
 
@@ -177,10 +177,10 @@ DeepSeek provides a hosted API and downloadable model versions for teams evaluat
 | Who can apply | DeepSeek Platform customers with eligible accounts. Self-hosting follows the selected model’s license. |
 | Approval | A model name can point to a newer version than the one in a published test. |
 | Client work | App developers must address user consent, data rights and required notices. Review the model license separately. |
-| Cost | Peak hosted rate. Check the current time schedule and model version. |
+| Cost | Peak hosted rate. DeepSeek charges half as much off-peak. Check the current UTC schedule and model version. |
 | Next step | Verify billing, processing region and the exact model version before deploying. |
 
-[Manage API keys](<https://platform.deepseek.com/api_keys>)
+[Manage API keys](<https://platform.deepseek.com/api_keys>) · [Official program details](<https://api-docs.deepseek.com/quick_start/pricing/>)
 
 ## Partnerships and cloud access
 
@@ -198,23 +198,23 @@ Ask OpenAI to review a product integration or managed security service for custo
 | Cost | Undisclosed · confirm commercial terms with the provider. |
 | Next step | Describe the offering, customers and controls. Register interest with the partner team. |
 
-[Partner interest form](<https://openai.com/daybreak/partners/#register-interest>)
+[Partner interest form](<https://openai.com/daybreak/partners/#register-interest>) · [Official program details](<https://openai.com/daybreak/partners/>)
 
 <a name="claudepartners"></a>
 
 ### Cyber Defender partners · Anthropic
 
-Request approval to use verified Claude capabilities in a specific service or product for customers.
+Apply for a staff-reviewed service or a defensive product. Customers cannot prompt Claude or see its raw output.
 
 | Decision | What to check |
 | --- | --- |
 | Who can apply | Approved CVP organizations |
-| Approval | Obtain internal verification first. Explain how your staff or product limits what customers can see and do. |
-| Client work | Obtain internal approval first. Apply separately for each client service or product from the approved organization. Explain who controls the model, what customer data it sees and how access is restricted. |
+| Approval | Obtain internal verification first. Product applications are open only for Defense Access with data retention. Customers cannot direct Claude or see raw output. |
+| Client work | Apply separately for each staff-reviewed managed service or constrained defensive product. Products require Defense Access and data retention. Applications for products that let customers direct Claude or see raw output are closed. |
 | Cost | Undisclosed · confirm commercial terms with the provider. |
 | Next step | Apply separately for each offering from the verified organization. |
 
-[Open partner portal](<https://portal.anthropic.com/programs>)
+[Open partner portal](<https://portal.anthropic.com/programs>) · [Official program details](<https://support.claude.com/en/articles/18991323-anthropic-cyber-defender-program-requirements>)
 
 <a name="glasswing"></a>
 
@@ -230,7 +230,7 @@ Existing Project Glasswing members transition to the Specialized tier of Cyber V
 | Cost | Undisclosed · confirm commercial terms with the provider. |
 | Next step | Use the verification portal for the receiving organization. |
 
-[Open CVP portal](<https://portal.anthropic.com/programs>)
+[Open CVP portal](<https://portal.anthropic.com/programs>) · [Official program details](<https://www.anthropic.com/glasswing>)
 
 <a name="googlepartners"></a>
 
@@ -242,11 +242,11 @@ Ask Google whether the intended work and customer arrangement are permitted unde
 | --- | --- |
 | Who can apply | Selected enterprise and research partners |
 | Approval | Google has no separate public resale application here. Confirm customer rights directly with Google Cloud. |
-| Client work | Existing customers should ask their account team. New customers can use the Fairwind interest form. Google reviews the organization and restricts onward sharing of access. |
+| Client work | Ask your account team or use the standard Fairwind interest form to discuss client work. This is an inquiry. Obtain explicit permission before distributing access or sharing results. |
 | Cost | Undisclosed · confirm commercial terms with the provider. |
 | Next step | Ask your Google Cloud team. New customers can register interest. |
 
-[Fairwind interest form](<https://cloud.google.com/resources/fairwind-program>)
+[Fairwind interest form](<https://cloud.google.com/resources/fairwind-program>) · [Official program details](<https://deepmind.google/fairwind-program/>)
 
 <a name="bedrock"></a>
 
@@ -257,12 +257,12 @@ Manage requests for supported restricted models through an AWS account or organi
 | Decision | What to check |
 | --- | --- |
 | Who can apply | AWS administrators |
-| Approval | Check model availability for your region and account. Provider verification may be required separately. |
-| Client work | Decide whether approval is needed for one account, a project or the organization. For organization-wide requests, use the management account or a delegated Bedrock administrator. Check the program’s provider approval and data retention conditions. |
+| Approval | Confirm approval for the right account, organization or project. Some programs require a separate opt-in after approval. |
+| Client work | Decide whether approval is needed for one account, a project or the organization. For organization-wide requests, use the management account or a delegated Bedrock administrator. After provider approval, check whether AWS requires a separate opt-in. Some programs enroll automatically. Confirm retention conditions. |
 | Cost | Undisclosed · confirm commercial terms with the provider. |
 | Next step | Confirm the account and region. Use the management account or a delegated administrator for organization-wide requests. |
 
-[Open AWS portal](<https://us-east-1.console.aws.amazon.com/bedrock-runtime/trusted-access-programs>)
+[Open AWS portal](<https://us-east-1.console.aws.amazon.com/bedrock-runtime/trusted-access-programs>) · [Official program details](<https://docs.aws.amazon.com/bedrock/latest/userguide/trusted-access-programs.html>)
 
 <a name="tempopartners"></a>
 
@@ -278,6 +278,6 @@ Explore integration or managed detection services with DeepTempo.
 | Cost | Undisclosed · confirm commercial terms with the provider. |
 | Next step | Describe the service and intended deployment in the partner form. |
 
-[Partner form](<https://www.deeptempo.ai/become-partner>)
+[Partner form](<https://www.deeptempo.ai/become-partner>) · [Official program details](<https://www.deeptempo.ai/contact-us>)
 
 [Back to the Atlas](../README.md)

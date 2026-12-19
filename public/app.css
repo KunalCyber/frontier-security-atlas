@@ -1140,6 +1140,19 @@ details {
 .recordHead > div {
   gap: 14px;
 }
+.benchmarkLinks {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+.benchmarkLinks .textLink {
+  white-space: nowrap;
+}
+.board .recordHead {
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
 .record p {
   max-width: 84ch;
 }

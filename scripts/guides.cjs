@@ -51,22 +51,27 @@ const program = id => decisionList.find(d => d.id === id)
 function modelResult(m, prefix = '') {
   const match = featured.get(m.id)
   if (!match) return ''
-  return link(match.label, prefix + 'benchmarks.md#test-' + benchmarks.indexOf(match.test)) +
+  return link(match.label, prefix + 'benchmarks.md#test-' + match.test.guideId) +
     ' · ' + score(match.test, m.id)
 }
 function accessLinks(m) {
   const d = program(m.route)
   const links = []
-  if (d) links.push(link(d.name, 'access.md#' + d.id.toLowerCase()), link(d.action, d.link))
+  if (d) {
+    const target = m.access || d
+    links.push(link(target.name, 'access.md#' + d.id.toLowerCase()), link(target.action, target.link))
+  }
   if (m.license) links.push(link(m.gated ? 'Request weights' : 'Open weights', m.modelPage || m.source))
   return links.join(' · ') || m.delivery
 }
 
 guide('models', 'Model Index',
   'Prices are USD per million uncached text tokens. A dash means the Atlas has no verified figure. Check each model’s source for service tiers and long-context rates.',
+  'Google prices use global Google Cloud rates. DeepSeek V4.1 Flash 1214 shows peak rates. Peak hours are 01:00–04:00 and 06:00–10:00 UTC on weekdays outside Chinese public holidays. [Off-peak prices](https://api-docs.deepseek.com/quick_start/pricing/) are $0.15 input and $0.60 output per million tokens. Self-hosting has separate infrastructure and license costs.',
   'Order reflects editorial judgment about usefulness for security work. Compare results only within the [same evaluation](benchmarks.md).',
   table(['Model', 'Lab', 'Input', 'Output', 'Selected result', 'Access'], models.map(m => {
-    return [link(m.name, m.source), labs[m.lab], rate(m.rates?.[0]), rate(m.rates?.[1]),
+    const token = i => m.delivery === 'Product' ? 'Quote' : rate(m.rates?.[i])
+    return [link(m.name, m.source), labs[m.lab], token(0), token(1),
       modelResult(m) || '—', accessLinks(m)]
   })),
 )
@@ -78,17 +83,20 @@ guide('weights', 'Open-weight models',
 )
 guide('benchmarks', 'Benchmarks',
   'One study may publish several measurements. Check the task, version and scoring method before using a score in a decision.',
-  ...benchmarks.map((b, i) => {
+  ...benchmarks.map(b => {
     const entries = Object.entries(b.values)
     if (!b.unranked) entries.sort((a, c) => (b.lower ? 1 : -1) * (a[1] - c[1]))
-    const order = b.unranked ? 'Publisher order' : b.lower ? 'Lower is better' : 'Higher is better'
-    return ['<a name="test-' + i + '"></a>', '## ' + b.test, b.metric + ' · ' + order,
+    const order = (b.unranked ? 'Unranked · ' : '') + (b.lower ? 'Lower is better' : 'Higher is better')
+    const refs = [link(b.referenceLabel + ' ↗', b.website)]
+    if (b.source !== b.website) refs.push(link(b.publisher + ' report ↗', b.source))
+    return ['<a name="test-' + b.guideId + '"></a>', '## ' + b.test, b.metric + ' · ' + order,
       table(['Model', 'Score'], entries.map(([id]) => [names.get(id), score(b, id)])),
-      b.limit + ' ' + link(b.publisher + ' report ↗', b.source)].join('\n\n')
+      b.limit, refs.join(' · ')].join('\n\n')
   }),
 )
 function describe(d) {
   const actions = [link(d.action, d.link)]
+  if (d.source && d.source !== d.link) actions.push(link('Official program details', d.source))
   if (d.id === 'blue') {
     for (const [label, url] of Object.values(blueApplications)) actions.push(link(label, url))
   }

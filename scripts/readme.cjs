@@ -26,9 +26,8 @@ module.exports = function readme(source, data) {
   const action = d => link(d.action, d.link)
   const project = p => link(p.name, p.url) + (p.archived ? ' · Archived' : '')
   const weights = models.filter(m => m.license)
-  const hosted = models.filter(m => !m.legacy && (!m.license || m.rates))
-  const historical = models.filter(m => m.legacy)
-  if (new Set([...weights, ...hosted, ...historical]).size !== models.length) throw Error('Missing model')
+  const hosted = models.filter(m => !m.license || m.rates)
+  if (new Set([...weights, ...hosted]).size !== models.length) throw Error('Missing model')
   for (const m of models) {
     if (tested.has(m.id) !== featured.has(m.id)) throw Error('Check selected result for ' + m.name)
   }
@@ -69,12 +68,12 @@ module.exports = function readme(source, data) {
     hosted.map(m => {
       const d = program(m.route)
       if (!d) throw Error('Missing access guide for ' + m.name)
-      return [modelLink(m), result(m), eligibility(d), action(d)]
+      const guide = m.access ? link(m.access.name, 'docs/access.md#' + d.id) : eligibility(d)
+      return [modelLink(m), result(m), guide + (m.id === 'gpt54' ? ' · Confirm eligibility' : ''), action(m.access || d)]
     })))
   section('weights', table(['Model', 'Purpose', 'Selected result', 'Access'], weights.map(m =>
     [m.name, m.focus, result(m), link(m.gated ? 'Request access' : 'Model card', m.modelPage || m.source)],
   )))
-  section('archive', table(['Model and source', 'Selected result'], historical.map(m => [modelLink(m), result(m)])))
 
   // Keep the descriptions short enough to read alongside the study and its coverage on a phone.
   const meanings = {
@@ -88,8 +87,6 @@ module.exports = function readme(source, data) {
     'SEC-Bench Pro': 'How often a model confirms a documented software flaw on its first attempt.',
     'SRE-Bench': 'How often a model works out what a program does without seeing its source code.',
     'CyberGym-E2E': 'Share of software investigation tasks completed from start to finish.',
-    'CyberGym-E2E · S3': 'How often the model demonstrates a defect under Microsoft’s S3 scoring rules.',
-    'CyberGym · any crash': 'How often the full system produced any crash, including ones unrelated to the original flaw.',
     'UK AISI': 'Share of expert security puzzles solved. The reported uncertainty ranges overlap.',
     'SecOps-bench v1': 'Share of alert review and incident response tasks solved on the first try.',
     'SOCBench · verdict': 'F1 score for judging network activity across a group of connections.',
@@ -101,6 +98,7 @@ module.exports = function readme(source, data) {
     'CTI-MCQA': 'Choosing the correct answer to questions about threats and incidents.',
     'CTI-RCM': 'Matching a reported software flaw to its underlying cause.',
     'CTI-ATE': 'F1 score for identifying the techniques described in incident reports.',
+    'CTI-VSP · Cisco Reasoning': 'How close the severity estimate is to the published rating. An exact match scores 1.',
     'CTI-VSP': 'Average difference between estimated and reference severity scores for software flaws.',
     'CTI-Reasoning': 'Drawing conclusions about a threat from evidence in a report.',
     SecEval: 'Answering questions about cybersecurity concepts.',
@@ -116,21 +114,21 @@ module.exports = function readme(source, data) {
     'Cyber safeguard robustness': 'Share of test requests that got past the model’s safeguards.',
   }
   const groups = new Map()
-  benchmarks.forEach((b, i) => {
+  benchmarks.forEach(b => {
     const meaning = meanings[b.test] || meanings[b.test.split(' · ')[0]]
     if (!meaning) throw Error('Explain the benchmark in the README: ' + b.test)
-    const note = b.unranked ? ' **No ranking.**' : b.lower ? ' **Lower is better.**' : ''
+    const note = (b.lower ? ' **Lower is better.**' : '') + (b.unranked ? ' **No ranking.**' : '')
     const count = Object.keys(b.values).length
-    const study = link(b.test, 'docs/benchmarks.md#test-' + i)
+    const study = link(b.test, 'docs/benchmarks.md#test-' + b.guideId)
     if (!groups.has(b.area)) groups.set(b.area, [])
-    groups.get(b.area).push({ count, cells: [study + ' · ' + count + (count === 1 ? ' model' : ' models'), meaning + note] })
+    groups.get(b.area).push({ count, cells: [study + ' · ' + count + (count === 1 ? ' model' : ' models'), meaning + note, link(b.referenceLabel + ' ↗', b.website)] })
   })
   section('benchmarks', [
     'The Atlas covers **' + results + ' results across ' + benchmarks.length + ' tests and scoring methods**. ' +
-      'Open a test for its scores, source and limits. Each row counts the models covered here. Compare scores only within the same row.',
+      'Open a test for scores and limitations. The reference links to the benchmark, dataset or original study. Compare scores only within a single ranked test.',
     '**Higher is better unless marked otherwise.** An F1 score balances missed cases against false alarms.',
     ...Array.from(groups, ([area, rows]) => '### ' + area + '\n\n' +
-      table(['Benchmark and coverage', 'What the score measures'],
+      table(['Benchmark and coverage', 'What the score measures', 'Reference'],
         rows.sort((a, b) => b.count - a.count).map(row => row.cells))),
   ].join('\n\n'))
 

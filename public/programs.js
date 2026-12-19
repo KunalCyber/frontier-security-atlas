@@ -79,56 +79,56 @@ const programNotes = {
       'Ordinary Claude access may cover routine reviews. For client work, request separate approval for each offering.',
     alt: 'fable',
     compare: ['blue', 'fairwind'],
-    who: 'Eligible individuals and Team accounts can request Defense Access. Enterprise and Claude Console organizations can request higher tiers.',
+    who: 'Individuals with a paid Claude plan or a billed API account can request Defense Access. Team is also limited to Defense Access. Enterprise and Console organizations can apply for all tiers.',
     gate: 'Approval is tied to the account and tier. Access to a specific Mythos version must be confirmed.',
     next: 'Apply through the verification portal. A Claude owner or Console administrator submits for an organization.',
     data: 'Safety monitoring records are required by default. Confirm the applicable retention period and any exemption, especially for Bedrock.',
-    client: 'Obtain internal verification first, then separate approval for each product or managed service.',
-    cost: 'Standard API example. Plan fees, cloud pricing and fast mode may differ.',
+    client: 'Get internal verification first. Apply separately for each managed service or restricted defensive product.',
+    cost: 'On Pro, Mythos requires usage credits. On Max and Ultra, Mythos and Fable share up to half the weekly allowance. API usage is billed separately.',
   },
   mdash: {
-    type: 'Product preview',
+    type: 'Private preview',
     offer:
-      'Microsoft’s Defender service reviews code in connected repositories and reports security findings. The preview uses MAI Cyber models inside the product.',
+      'Microsoft Defender reviews source code and reports security issues. MDASH uses Standard scans by default. Teams can select the MAI Cyber preview.',
     fit: 'Consider it if you already use Defender and want a managed code review workflow.',
     alternative:
       'If you need a model API for your own application, consider a verified access program instead.',
     alt: 'cvp',
     compare: ['cvp'],
     who: 'Organizations with a plan that includes Microsoft Defender XDR and separate Microsoft approval.',
-    gate: 'A qualifying Defender subscription alone does not enable the preview.',
+    gate: 'A qualifying Defender subscription alone does not enable the private preview.',
     next: 'Register interest, then confirm your Azure subscription, administrator and the repositories in scope.',
     data: 'Defender XDR stores encrypted code and findings. Confirm processing region, access and deletion terms.',
     client: 'Confirm customer repository permissions and permitted tenant boundaries in writing.',
-    cost: 'Foundry usage is billed by token. Total cost undisclosed. Confirm licensing and Azure charges.',
+    cost: 'Foundry tracks usage by model and token. Check the selected models, Defender licensing and Azure charges before budgeting.',
   },
   tempo: {
-    type: 'Product assessment',
+    type: 'Free threat hunt',
     offer:
-      'DeepTempo reviews your network records and returns a findings report you can check against your existing alerts.',
-    fit: 'Use this route to evaluate detection coverage on your own data with a defined trial scope.',
+      'DeepTempo runs LogLM and Vigil in your environment and compares what they find with your existing security alerts.',
+    fit: 'Use this review to check which signs of an attack your current tools may have missed.',
     alternative: 'For a service that reviews software code, consider Microsoft’s MDASH preview.',
     alt: 'mdash',
     compare: ['mdash'],
     who: 'Security operations teams with authority to use the network data involved in the assessment.',
-    gate: 'The assessment is scoped separately from a production deployment or model license.',
-    next: 'Confirm the data sample, review agreement and preferred deployment with DeepTempo before transferring records.',
-    data: 'Ask about an on-site review if records must stay in your environment. Agree on deletion and retention first.',
+    gate: 'DeepTempo schedules reviews as capacity allows. It expects first findings within five business days of setup.',
+    next: 'Request a time with DeepTempo. Confirm which records the team can read and who will review the findings.',
+    data: 'DeepTempo says the security records, model and findings stay in your environment, on premises or in your cloud.',
     client: 'Managed providers and integrators should use the partner inquiry.',
-    cost: 'Free assessment of up to 30 days of records and 1 GB. Production runs in your environment and requires a quote.',
+    cost: 'The threat hunt is free. Production licensing is per site, based on the volume of security data. Ask for a quote.',
   },
   console: {
     type: 'General API',
     rate: 'neon4',
     offer:
-      'Google AI Studio lets developers obtain a Gemini API key for applications and everyday coding tasks. It does not grant access to the dedicated cyber editions.',
+      'Developers can use Gemini for routine coding and analysis through Google Cloud or the Gemini API. Dedicated cyber editions require separate approval.',
     fit: 'Start here to evaluate general Gemini models for ordinary coding and analysis.',
     alternative: 'Use Fairwind if you need an approved cyber edition or dedicated defensive workflows.',
     alt: 'fairwind',
     compare: ['fairwind', 'beacon'],
-    who: 'Developers with an eligible Google account and a supported project and region.',
-    gate: 'Project permissions, billing, quotas and model availability vary.',
-    next: 'Select the project in AI Studio and confirm which model version and billing terms apply.',
+    who: 'AI Studio requires users to be at least 18 and in a supported region. Check Google Cloud project permissions and any enterprise restrictions separately.',
+    gate: 'Use Google Cloud to select Gemini 4 Argon or Gemini 3.5 Flash by version. An AI Studio key alone does not guarantee either version.',
+    next: 'Use the model index to open a specific version in Google Cloud. For AI Studio, check which version your project will actually use.',
     data: 'Unpaid content may be reviewed or used to improve products, subject to regional exceptions. Paid terms exclude training but allow safety monitoring.',
     client:
       'Check the Gemini API service terms before deploying a customer product. Fairwind rights are separate.',
@@ -163,7 +163,7 @@ const programNotes = {
     who: 'Authorized workspace administrators or developers. Downloadable versions have separate license terms.',
     gate: 'Check preview stability, support and production rights for the exact version.',
     next: 'For the API, confirm the billing workspace. For local deployment, review the model card and license.',
-    data: 'Zero retention requires an eligible account and explicit activation. It excludes stored conversations and files.',
+    data: 'Zero retention is available only for stateless API calls on pay-as-you-go accounts. It excludes stored conversations and files.',
     client: 'Review the applicable license before distribution or commercial hosting.',
     cost: 'Hosted API rate only. Local infrastructure and support have separate costs.',
   },
@@ -182,7 +182,7 @@ const programNotes = {
     data: 'Confirm where the provider processes requests, who can access logs and how long they are retained.',
     client:
       'App developers must address user consent, data rights and required notices. Review the model license separately.',
-    cost: 'Peak hosted rate. Check the current time schedule and model version.',
+    cost: 'Peak hosted rate. DeepSeek charges half as much off-peak. Check the current UTC schedule and model version.',
   },
 }
 const channelNotes = {
@@ -197,12 +197,12 @@ const channelNotes = {
   ],
   claudePartners: [
     'Product or service review',
-    'Request approval to use verified Claude capabilities in a specific service or product for customers.',
+    'Apply for a staff-reviewed service or a defensive product. Customers cannot prompt Claude or see its raw output.',
     'For organizations already approved for internal Cyber Verification.',
     'If internal verification is pending, start there.',
     'cvp',
     'Apply separately for each offering from the verified organization.',
-    'Managed services require staff to review outputs before delivery. Approved customer products must retain attributable usage logs for at least 90 days.',
+    'Customers of a managed service receive only finished work reviewed by staff. Products require data retention and usage logs tied to each user for at least 90 days.',
   ],
   glasswing: [
     'Existing membership',
@@ -293,12 +293,12 @@ Object.keys(channelNotes).forEach((id) => {
       dayPartners:
         'Describe each product or service and the controls that limit it to approved work. Registration only starts a review.',
       claudePartners:
-        'Obtain internal verification first. Explain how your staff or product limits what customers can see and do.',
+        'Obtain internal verification first. Product applications are open only for Defense Access with data retention. Customers cannot direct Claude or see raw output.',
       glasswing: 'Confirm membership and the receiving organization with Anthropic.',
       googlePartners:
         'Google has no separate public resale application here. Confirm customer rights directly with Google Cloud.',
       bedrock:
-        'Check model availability for your region and account. Provider verification may be required separately.',
+        'Confirm approval for the right account, organization or project. Some programs require a separate opt-in after approval.',
       tempoPartners: 'An assessment request does not establish a commercial partnership.',
     }[id],
     compare: [alt],
@@ -347,7 +347,7 @@ function routeConditions(d, answers = {}) {
   if (!organization && !applicationKey(d, answers)) return d.gate
   if (goal === 'pentest' && answers.deployment !== 'review') {
     if (d.id === 'cvp')
-      return 'An Enterprise or Console administrator can request an assessment review. Personal and Team plans only qualify for Defense Access.'
+      return 'An Enterprise owner or Console administrator can request a review. Individuals and Team accounts qualify for Defense Access only.'
     if (d.id === 'red')
       return 'Invitation only. Confirm existing Daybreak Blue approval with the organization owner. Contact sales only if you have no account director.'
     if (d.id === 'beacon')
@@ -355,24 +355,26 @@ function routeConditions(d, answers = {}) {
   }
   if (d.id === 'blue') {
     if (organization === 'individual')
-      return 'You must be 18 or older, on an eligible paid plan in a supported region, with hardware security keys. Personal approval excludes the API.'
+      return 'You must be 18 or older with an eligible paid plan in a supported region. You need a physical security key and a second key or passkey. Personal access excludes the API.'
     if (organization === 'government')
       return 'Use the government form. Confirm the organization and projects covered before planning rollout.'
     if (answers.deployment === 'app')
       return 'A ChatGPT workspace owner applies for the organization. Confirm which staff will have access.'
-    return 'A workspace or API organization owner verifies the company. An administrator selects approved users and projects.'
+    return 'An owner verifies the company. Workspace owners or admins enable staff access. An API organization owner enables eligible projects.'
   }
   if (d.id === 'cvp') {
     if (organization === 'individual')
-      return 'Pro, Max and Ultra subscribers can request Defense Access. Verify the personal account that will use Claude.'
+      return answers.deployment === 'api'
+        ? 'Apply through the verification portal with billing set up in Claude Console. Individuals can request Defense Access only.'
+        : 'Individuals can request Defense Access only. Verify the account that will use Claude. The app requires an eligible paid plan.'
     return goal === 'special'
       ? 'Start with Defense Access. A specialized review depends on the work and the organization’s eligibility.'
       : 'Start with Defense Access. Verify the Team, Enterprise or Console account where your staff will work.'
   }
   if (d.id === 'claudePartners')
     return purpose === 'product'
-      ? 'Get internal approval first. Your product must restrict customer control and retain attributable usage logs for at least 90 days.'
-      : 'Get internal approval first. Your staff must review results before sharing them with clients.'
+      ? 'Defense Access only, with data retention and at least 90 days of user logs. Customers cannot direct Claude or see raw output.'
+      : 'Get internal approval first. Clients can receive only staff-reviewed, finished work. They cannot direct Claude or see raw output.'
   if (['service', 'product'].includes(purpose) && ['console', 'fable', 'mistral'].includes(d.id))
     return d.client
   return d.gate
@@ -553,9 +555,15 @@ function resolvePrograms(answers) {
           'partner',
           'Review partner programs',
         )
+      if (purpose === 'product')
+        return assessment(
+          ['dayPartners'],
+          'Confirm whether the product qualifies',
+          'OpenAI accepts partner inquiries. This does not guarantee product approval. Anthropic accepts product applications only for Defense Access with data retention.',
+        )
       return assessment(
         ['claudePartners', 'dayPartners'],
-        purpose === 'product' ? 'Request a product review' : 'Request approval for client work',
+        'Request approval for client work',
         'Start with the partner program for the provider you use. Confirm who reviews the findings and whether the agreement covers delivery to customers. Internal approval alone does not cover this work.',
       )
     }
@@ -638,7 +646,7 @@ function resolvePrograms(answers) {
     if (goal === 'monitor' && !individual && !clients)
       return routesFor(
         ['tempo'],
-        'DeepTempo describes local production deployment. Confirm the assessment can also stay in your environment.',
+        'DeepTempo runs the free threat hunt in your environment. Confirm which records it can read and who will review the findings.',
       )
     if (goalIsService)
       return unmatched(
@@ -712,7 +720,7 @@ function resolvePrograms(answers) {
         )
       : routesFor(
           ['tempo'],
-          'Ask for a scoped review of network records. Check sample limits, the final report and deletion terms.',
+          'Request a free threat hunt in your own environment. Confirm timing, access to records and what the final report covers.',
         )
   }
   if (managed)
@@ -722,7 +730,7 @@ function resolvePrograms(answers) {
   if (deployment === 'aws') {
     if (individual)
       return unmatched(
-        'The listed Bedrock route requires account administration. Confirm whether you have an eligible organization and region.',
+        'Check whether you administer an eligible AWS account or project and whether the model is available in your region.',
       )
     return routesFor(
       ['bedrock'],
@@ -753,13 +761,14 @@ function resolvePrograms(answers) {
     )
   }
   if (individual) {
-    if (deployment === 'api')
-      return unmatched(
-        'Personal security approval does not establish restricted API rights. Confirm organizational eligibility or switch to a hosted assistant.',
-      )
     if (goal === 'special')
       return unmatched(
         'Confirm the responsible institution and system owner before requesting a review for critical infrastructure.',
+      )
+    if (deployment === 'api')
+      return routesFor(
+        ['cvp'],
+        'Individuals with billing enabled in Claude Console can apply for Defense Access. Personal Daybreak Blue approval excludes API use.',
       )
     return routesFor(
       ['blue', 'cvp'],
@@ -841,7 +850,7 @@ function finderRationale(d, a) {
       beacon:
         'An additional Google review may apply to selected infrastructure operators, public agencies and research organizations.',
       claudePartners:
-        'For an organization seeking permission to use Claude in a defined customer service or product.',
+        'For a verified organization seeking approval to deliver staff-reviewed work to a client.',
       dayPartners:
         'OpenAI accepts expressions of interest from security vendors and managed service providers.',
     }

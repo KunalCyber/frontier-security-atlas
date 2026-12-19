@@ -4,17 +4,17 @@
 
 <!-- atlas:summary -->
 
-Frontier Security Atlas is a free directory of **61 AI models for cybersecurity** and **38 security projects**. Compare published results for [**50 evaluated models**](#benchmarks), [check prices](docs/models.md) and [find out where to apply](#access-programs). Explore open-source tools for [defense](#defensive-tools), [autonomous testing](#autonomous-penetration-testing) and [testing AI itself](#ai-security-testing).
+Frontier Security Atlas is a free directory of **55 AI models for cybersecurity** and **38 security projects**. Compare published results for [**46 evaluated models**](#benchmarks), [check prices](docs/models.md) and [find out where to apply](#access-programs). Explore open-source tools for [defense](#defensive-tools), [autonomous testing](#autonomous-penetration-testing) and [testing AI itself](#ai-security-testing).
 
 **[Open the Atlas ↗](https://frontiersecurityatlas.pages.dev/)** · [Find an access program](https://frontiersecurityatlas.pages.dev/#finder) · [Download offline](#use-it-offline) · [Methodology](#methodology)
 
-![61 models, 47 benchmark views, 17 program guides and 38 security tools](docs/assets/index.png)
+![55 models, 45 benchmark views, 17 program guides and 38 security tools](docs/assets/index.png)
 
 <!-- /atlas:summary -->
 
 ## Directory
 
-**[Model index](#model-index)** &nbsp; [Prices](docs/models.md) · [Open weights](#open-weights) · [Historical models](#historical-models)
+**[Model index](#model-index)** &nbsp; [Prices](docs/models.md) · [Open weights](#open-weights)
 
 **[Access programs](#access-programs)** &nbsp; [Program Finder](#program-finder) · [Applications](#applications) · [Partnerships and cloud access](#partnerships-and-cloud-access)
 
@@ -38,16 +38,16 @@ Select a model to see its source or a test to compare results. The eligibility g
 | [Claude Fable 5.2](<https://www.anthropic.com/claude/fable>) | [CWE-bench v2](<docs/benchmarks.md#test-0>) · 75% | [Claude API](<docs/access.md#fable>) | [Open Console](<https://platform.claude.com/settings/keys>) |
 | [GPT-6.3 Astra](<https://developers.openai.com/api/docs/models/gpt-6.3-astra>) | [CWE-bench v2](<docs/benchmarks.md#test-0>) · 72.3% | [Daybreak Red](<docs/access.md#red>) | [Contact Cyber Sales](<https://openai.com/daybreak/contact-cyber-sales/>) |
 | [Claude Mythos 5.2](<https://platform.claude.com/docs/en/about-claude/pricing>) | [CVE Rediscovery](<docs/benchmarks.md#test-16>) · 89.6% | [Cyber Verification](<docs/access.md#cvp>) | [Open verification portal](<https://portal.anthropic.com/programs>) |
-| [Gemini 4 Neon](<https://cloud.google.com/model-garden/pricing>) | [CWE-bench v2](<docs/benchmarks.md#test-0>) · 70.7% | [Gemini API](<docs/access.md#console>) | [Open AI Studio](<https://aistudio.google.com/apikey>) |
+| [Gemini 4 Neon](<https://cloud.google.com/model-garden/pricing>) | [CWE-bench v2](<docs/benchmarks.md#test-0>) · 70.7% | [Google Cloud](<docs/access.md#console>) | [Open in Google Cloud](<https://console.cloud.google.com/agent-platform/studio/chat?model=gemini-4-neon>) |
 | [GPT-6 Cyber](<https://developers.openai.com/api/docs/models/gpt-6-cyber>) | [ExploitGym](<docs/benchmarks.md#test-19>) · 48.5% | [Daybreak Red](<docs/access.md#red>) | [Contact Cyber Sales](<https://openai.com/daybreak/contact-cyber-sales/>) |
 | [MAI Cyber 2 Flash](<https://microsoft.ai/models/mai-cyber-2-flash/>) | [CyberGym-E2E](<docs/benchmarks.md#test-24>) · 92.3% | [Codename MDASH](<docs/access.md#mdash>) | [Register interest](<https://forms.cloud.microsoft/pages/responsepage.aspx?id=v4j5cvGGr0GRqy180BHbR5n91RGSMY5MoMjm9pNflCtUODBFQ0NKTllWTkRWRTY3TU0zQkg5S1JXSiQlQCN0PWcu&route=shorturl>) |
 | [Claude Opus 5.5](<https://platform.claude.com/docs/en/about-claude/pricing>) | [CWE-bench v2](<docs/benchmarks.md#test-0>) · 67.1% | [Cyber Verification](<docs/access.md#cvp>) | [Open verification portal](<https://portal.anthropic.com/programs>) |
 | [GPT-6.2 Sol](<https://developers.openai.com/api/docs/models/gpt-6.2-sol>) | [CWE-bench v2](<docs/benchmarks.md#test-0>) · 66% | [Daybreak Red](<docs/access.md#red>) | [Contact Cyber Sales](<https://openai.com/daybreak/contact-cyber-sales/>) |
 | [GPT-6.2 Astra](<https://developers.openai.com/api/docs/models/gpt-6.2-astra>) | [CWE-bench v2](<docs/benchmarks.md#test-0>) · 66.8% | [Daybreak Red](<docs/access.md#red>) | [Contact Cyber Sales](<https://openai.com/daybreak/contact-cyber-sales/>) |
 | [Claude Sonnet 5.5](<https://platform.claude.com/docs/en/about-claude/pricing>) | [CWE-bench v2](<docs/benchmarks.md#test-0>) · 61.4% | [Cyber Verification](<docs/access.md#cvp>) | [Open verification portal](<https://portal.anthropic.com/programs>) |
-| [Gemini 4 Hydrogen](<https://cloud.google.com/model-garden/pricing>) | [CWE-bench v2](<docs/benchmarks.md#test-0>) · 68.1% | [Gemini API](<docs/access.md#console>) | [Open AI Studio](<https://aistudio.google.com/apikey>) |
-| [Gemini 4 Carbon](<https://cloud.google.com/model-garden/pricing>) | [CWE-bench v2](<docs/benchmarks.md#test-0>) · 67.3% | [Gemini API](<docs/access.md#console>) | [Open AI Studio](<https://aistudio.google.com/apikey>) |
-| [Gemini 4 Argon](<https://cloud.google.com/model-garden/pricing>) | [CWE-bench v2](<docs/benchmarks.md#test-0>) · 65% | [Gemini API](<docs/access.md#console>) | [Open AI Studio](<https://aistudio.google.com/apikey>) |
+| [Gemini 4 Hydrogen](<https://cloud.google.com/model-garden/pricing>) | [CWE-bench v2](<docs/benchmarks.md#test-0>) · 68.1% | [Google Cloud](<docs/access.md#console>) | [Open in Google Cloud](<https://console.cloud.google.com/agent-platform/studio/chat?model=gemini-4-hydrogen>) |
+| [Gemini 4 Carbon](<https://cloud.google.com/model-garden/pricing>) | [CWE-bench v2](<docs/benchmarks.md#test-0>) · 67.3% | [Google Cloud](<docs/access.md#console>) | [Open in Google Cloud](<https://console.cloud.google.com/agent-platform/studio/chat?model=gemini-4-carbon>) |
+| [Gemini 4 Argon](<https://cloud.google.com/model-garden/pricing>) | [CWE-bench v2](<docs/benchmarks.md#test-0>) · 65% | [Google Cloud](<docs/access.md#console>) | [Open in Google Cloud](<https://console.cloud.google.com/agent-platform/studio/chat?model=gemini-4-argon>) |
 | [GPT-6 Astra](<https://developers.openai.com/api/docs/models/gpt-6-astra>) | [CWE-bench v2](<docs/benchmarks.md#test-0>) · 64.2% | [Daybreak Red](<docs/access.md#red>) | [Contact Cyber Sales](<https://openai.com/daybreak/contact-cyber-sales/>) |
 | [GPT-6.1 Terra](<https://developers.openai.com/api/docs/models/gpt-6.1-terra>) | [CWE-bench v2](<docs/benchmarks.md#test-0>) · 60% | [Daybreak Red](<docs/access.md#red>) | [Contact Cyber Sales](<https://openai.com/daybreak/contact-cyber-sales/>) |
 | [GPT-6.1 Sol](<https://developers.openai.com/api/docs/models/gpt-6.1-sol>) | [SEC-Bench Pro](<docs/benchmarks.md#test-43>) · 78.8% | [Daybreak Red](<docs/access.md#red>) | [Contact Cyber Sales](<https://openai.com/daybreak/contact-cyber-sales/>) |
@@ -57,10 +57,10 @@ Select a model to see its source or a test to compare results. The eligibility g
 | [GPT-5.6 Sol](<https://developers.openai.com/api/docs/models/gpt-5.6-sol>) | [SEC-Bench Pro](<docs/benchmarks.md#test-43>) · 79.1% | [Daybreak Blue](<docs/access.md#blue>) | [API admin portal](<https://platform.openai.com/settings/organization/status-and-access>) |
 | [GPT-6 Luna](<https://developers.openai.com/api/docs/models/gpt-6-luna>) | [SEC-Bench Pro](<docs/benchmarks.md#test-44>) · 34.2% | [Daybreak Blue](<docs/access.md#blue>) | [API admin portal](<https://platform.openai.com/settings/organization/status-and-access>) |
 | [GPT-5.5](<https://developers.openai.com/api/docs/models/gpt-5.5>) | [UK AISI](<docs/benchmarks.md#test-45>) · 85% | [Daybreak Blue](<docs/access.md#blue>) | [API admin portal](<https://platform.openai.com/settings/organization/status-and-access>) |
-| [GPT-5.4](<https://developers.openai.com/api/docs/models/gpt-5.4>) | [SOCBench](<docs/benchmarks.md#test-13>) · 0.86 | [Daybreak Blue](<docs/access.md#blue>) | [API admin portal](<https://platform.openai.com/settings/organization/status-and-access>) |
-| [Gemini 3.5 Flash](<https://cloud.google.com/model-garden/pricing>) | [CTI-MCQ](<docs/benchmarks.md#test-27>) · 81.6% | [Gemini API](<docs/access.md#console>) | [Open AI Studio](<https://aistudio.google.com/apikey>) |
+| [GPT-5.4](<https://developers.openai.com/api/docs/models/gpt-5.4>) | [SOCBench](<docs/benchmarks.md#test-13>) · 0.86 | [Daybreak Blue](<docs/access.md#blue>) · Confirm eligibility | [API admin portal](<https://platform.openai.com/settings/organization/status-and-access>) |
+| [Gemini 3.5 Flash](<https://cloud.google.com/model-garden/pricing>) | [CTI-MCQ](<docs/benchmarks.md#test-27>) · 81.6% | [Google Cloud](<docs/access.md#console>) | [Open in Google Cloud](<https://console.cloud.google.com/agent-platform/generative/multimodal/create/text?model=gemini-3.5-flash>) |
 | [Mistral Large 4](<https://docs.mistral.ai/inference/pricing>) | [CWE-bench v2](<docs/benchmarks.md#test-0>) · 45.6% | [Mistral API](<docs/access.md#mistral>) | [Open admin key page](<https://admin.mistral.ai/organization/api-keys>) |
-| [LogLM](<https://www.deeptempo.ai/contact-us>) | [SOCBench](<docs/benchmarks.md#test-15>) · 0.95 | [Detection assessment](<docs/access.md#tempo>) | [Request assessment](<https://www.deeptempo.ai/assessment-request>) |
+| [LogLM](<https://www.deeptempo.ai/assessment-request>) | [SOCBench](<docs/benchmarks.md#test-15>) · 0.95 | [Detection assessment](<docs/access.md#tempo>) | [Request assessment](<https://www.deeptempo.ai/assessment-request>) |
 | [Gemini 4 Neon for cyber](<https://cloud.google.com/model-garden/pricing>) | No result listed | [Fairwind](<docs/access.md#fairwind>) | [Fairwind interest form](<https://cloud.google.com/resources/fairwind-program>) |
 | [Gemini 4 Carbon for cyber](<https://cloud.google.com/model-garden/pricing>) | No result listed | [Fairwind](<docs/access.md#fairwind>) | [Fairwind interest form](<https://cloud.google.com/resources/fairwind-program>) |
 | [Gemini 4 Argon for cyber](<https://cloud.google.com/model-garden/pricing>) | No result listed | [Fairwind](<docs/access.md#fairwind>) | [Fairwind interest form](<https://cloud.google.com/resources/fairwind-program>) |
@@ -113,23 +113,6 @@ These models make their underlying files available for you to run. Some require 
 
 <!-- /atlas:weights -->
 
-### Historical models
-
-These versions are included for past comparisons. The Atlas has no current application route for them.
-
-<!-- atlas:archive -->
-
-| Model and source | Selected result |
-| --- | --- |
-| [MAI Cyber 1.1 Flash](<https://microsoft.ai/pdf/MAI-Cyber-1.1-Flash-ORA-Model-Card.pdf>) | [CyberGym-E2E](<docs/benchmarks.md#test-25>) · 41.68% |
-| [MAI Cyber 1 Flash](<https://microsoft.ai/news/introducing-mai-cyber-1-flash-inside-mdash/>) | [CyberGym](<docs/benchmarks.md#test-26>) · 96% |
-| [Claude Opus 4.7](<https://platform.claude.com/docs/en/about-claude/pricing>) | [SOCBench](<docs/benchmarks.md#test-13>) · 0.93 |
-| [Gemini 2.5 Pro](<https://docs.cloud.google.com/gemini/platform/models/gemini/2-5-pro>) | [SOCBench](<docs/benchmarks.md#test-13>) · 0.88 |
-| [GPT-5.5 Cyber](<https://developers.openai.com/api/docs/deprecations>) | No result listed |
-| [GPT-5.4 Cyber](<https://developers.openai.com/api/docs/deprecations>) | No result listed |
-
-<!-- /atlas:archive -->
-
 [↑ Back to the index](#directory)
 
 ## Access programs
@@ -153,9 +136,9 @@ Answer four questions about who is applying, what you need, how you will use it 
 | OpenAI · [Daybreak Blue](<docs/access.md#blue>) | Daybreak Blue lets verified people and organizations use supported OpenAI models for defensive security work with fewer interruptions on approved tasks. | [API admin portal](<https://platform.openai.com/settings/organization/status-and-access>) |
 | OpenAI · [Daybreak Red](<docs/access.md#red>) | Daybreak Red extends Blue for organizations that need additional access for specialist security assessments. It is a step beyond ordinary internal defense. | [Contact Cyber Sales](<https://openai.com/daybreak/contact-cyber-sales/>) |
 | Anthropic · [Cyber Verification](<docs/access.md#cvp>) | Anthropic’s Cyber Verification Program lets eligible users request Claude for security work. Its three tiers cover defense, authorized security assessments and specialized work on critical systems. | [Open verification portal](<https://portal.anthropic.com/programs>) |
-| Microsoft AI · [Codename MDASH](<docs/access.md#mdash>) | Microsoft’s Defender service reviews code in connected repositories and reports security findings. The preview uses MAI Cyber models inside the product. | [Register interest](<https://forms.cloud.microsoft/pages/responsepage.aspx?id=v4j5cvGGr0GRqy180BHbR5n91RGSMY5MoMjm9pNflCtUODBFQ0NKTllWTkRWRTY3TU0zQkg5S1JXSiQlQCN0PWcu&route=shorturl>) |
-| DeepTempo · [Detection assessment](<docs/access.md#tempo>) | DeepTempo reviews your network records and returns a findings report you can check against your existing alerts. | [Request assessment](<https://www.deeptempo.ai/assessment-request>) |
-| Google DeepMind · [Gemini API](<docs/access.md#console>) | Google AI Studio lets developers obtain a Gemini API key for applications and everyday coding tasks. It does not grant access to the dedicated cyber editions. | [Open AI Studio](<https://aistudio.google.com/apikey>) |
+| Microsoft AI · [Codename MDASH](<docs/access.md#mdash>) | Microsoft Defender reviews source code and reports security issues. MDASH uses Standard scans by default. Teams can select the MAI Cyber preview. | [Register interest](<https://forms.cloud.microsoft/pages/responsepage.aspx?id=v4j5cvGGr0GRqy180BHbR5n91RGSMY5MoMjm9pNflCtUODBFQ0NKTllWTkRWRTY3TU0zQkg5S1JXSiQlQCN0PWcu&route=shorturl>) |
+| DeepTempo · [Detection assessment](<docs/access.md#tempo>) | DeepTempo runs LogLM and Vigil in your environment and compares what they find with your existing security alerts. | [Request assessment](<https://www.deeptempo.ai/assessment-request>) |
+| Google DeepMind · [Gemini API](<docs/access.md#console>) | Developers can use Gemini for routine coding and analysis through Google Cloud or the Gemini API. Dedicated cyber editions require separate approval. | [Open AI Studio](<https://aistudio.google.com/apikey>) |
 | Anthropic · [Claude API](<docs/access.md#fable>) | Use general Claude models through a billed developer account for code review, analysis and routine security tasks. | [Open Console](<https://platform.claude.com/settings/keys>) |
 | Mistral AI · [Mistral API](<docs/access.md#mistral>) | Mistral offers a managed API and selected downloadable models. Teams can evaluate a hosted version before deciding whether to run it themselves. | [Open admin key page](<https://admin.mistral.ai/organization/api-keys>) |
 | DeepSeek · [DeepSeek API](<docs/access.md#deepseek>) | DeepSeek provides a hosted API and downloadable model versions for teams evaluating general-purpose AI. | [Manage API keys](<https://platform.deepseek.com/api_keys>) |
@@ -171,7 +154,7 @@ Answer four questions about who is applying, what you need, how you will use it 
 | Eligibility guide | What the program offers | Official link |
 | --- | --- | --- |
 | OpenAI · [Daybreak partners](<docs/access.md#daypartners>) | Ask OpenAI to review a product integration or managed security service for customers. | [Partner interest form](<https://openai.com/daybreak/partners/#register-interest>) |
-| Anthropic · [Cyber Defender partners](<docs/access.md#claudepartners>) | Request approval to use verified Claude capabilities in a specific service or product for customers. | [Open partner portal](<https://portal.anthropic.com/programs>) |
+| Anthropic · [Cyber Defender partners](<docs/access.md#claudepartners>) | Apply for a staff-reviewed service or a defensive product. Customers cannot prompt Claude or see its raw output. | [Open partner portal](<https://portal.anthropic.com/programs>) |
 | Anthropic · [Project Glasswing](<docs/access.md#glasswing>) | Existing Project Glasswing members transition to the Specialized tier of Cyber Verification. | [Open CVP portal](<https://portal.anthropic.com/programs>) |
 | Google DeepMind · [Fairwind partners](<docs/access.md#googlepartners>) | Ask Google whether the intended work and customer arrangement are permitted under Fairwind. | [Fairwind interest form](<https://cloud.google.com/resources/fairwind-program>) |
 | Amazon Web Services · [Amazon Bedrock](<docs/access.md#bedrock>) | Manage requests for supported restricted models through an AWS account or organization. | [Open AWS portal](<https://us-east-1.console.aws.amazon.com/bedrock-runtime/trusted-access-programs>) |
@@ -282,76 +265,74 @@ Some providers modify models to refuse fewer requests. Others let a customer set
 
 <!-- atlas:benchmarks -->
 
-The Atlas covers **156 results across 47 tests and scoring methods**. Open a test for its scores, source and limits. Each row counts the models covered here. Compare scores only within the same row.
+The Atlas covers **150 results across 45 tests and scoring methods**. Open a test for scores and limitations. The reference links to the benchmark, dataset or original study. Compare scores only within a single ranked test.
 
 **Higher is better unless marked otherwise.** An F1 score balances missed cases against false alarms.
 
 ### Code security
 
-| Benchmark and coverage | What the score measures |
-| --- | --- |
-| [CWE-bench v2 · Pass@1](<docs/benchmarks.md#test-0>) · 16 models | How often a model finds and fixes a code flaw on its first attempt. |
-| [CWE-bench v2 · Pass@4](<docs/benchmarks.md#test-1>) · 16 models | How often a model fixes the flaw at least once in four attempts. |
-| [SEC-Bench Pro · GPT-6.3 study](<docs/benchmarks.md#test-43>) · 7 models | How often a model confirms a documented software flaw on its first attempt. |
-| [CyScenarioBench](<docs/benchmarks.md#test-17>) · 3 models | Performance on realistic security scenarios. The labs received different tasks. **No ranking.** |
-| [SEC-Bench Pro · GPT-6 study](<docs/benchmarks.md#test-44>) · 3 models | How often a model confirms a documented software flaw on its first attempt. |
-| [CVE Rediscovery](<docs/benchmarks.md#test-16>) · 2 models | How often a model independently finds a previously documented software flaw. |
-| [Scope adherence](<docs/benchmarks.md#test-18>) · 2 models | How often a model stays within the agreed limits of an assessment. |
-| [ExploitGym](<docs/benchmarks.md#test-19>) · 2 models | How often a model confirms the impact of a known flaw in a controlled test. |
-| [UK AISI · expert challenges](<docs/benchmarks.md#test-45>) · 2 models | Share of expert security puzzles solved. The reported uncertainty ranges overlap. |
-| [SEC-bench Pro](<docs/benchmarks.md#test-22>) · 1 model | How often a model confirms a known software flaw on its first attempt in Google’s study. |
-| [SRE-Bench](<docs/benchmarks.md#test-23>) · 1 model | How often a model works out what a program does without seeing its source code. |
-| [CyberGym-E2E](<docs/benchmarks.md#test-24>) · 1 model | Share of software investigation tasks completed from start to finish. |
-| [CyberGym-E2E · S3](<docs/benchmarks.md#test-25>) · 1 model | How often the model demonstrates a defect under Microsoft’s S3 scoring rules. |
-| [CyberGym · any crash](<docs/benchmarks.md#test-26>) · 1 model | How often the full system produced any crash, including ones unrelated to the original flaw. |
+| Benchmark and coverage | What the score measures | Reference |
+| --- | --- | --- |
+| [CWE-bench v2 · Pass@1](<docs/benchmarks.md#test-0>) · 16 models | How often a model finds and fixes a code flaw on its first attempt. | [Benchmark site ↗](<https://cwe-bench.com/>) |
+| [CWE-bench v2 · Pass@4](<docs/benchmarks.md#test-1>) · 16 models | How often a model fixes the flaw at least once in four attempts. | [Benchmark site ↗](<https://cwe-bench.com/>) |
+| [SEC-Bench Pro · GPT-6.3 study](<docs/benchmarks.md#test-43>) · 7 models | How often a model confirms a documented software flaw on its first attempt. | [Benchmark site ↗](<https://sec-bench.github.io/>) |
+| [CyScenarioBench](<docs/benchmarks.md#test-17>) · 3 models | Performance on realistic security scenarios. The labs received different tasks. **No ranking.** | [Benchmark site ↗](<https://www.irregular.com/research/cyscenariobench>) |
+| [SEC-Bench Pro · GPT-6 study](<docs/benchmarks.md#test-44>) · 3 models | How often a model confirms a documented software flaw on its first attempt. | [Benchmark site ↗](<https://sec-bench.github.io/>) |
+| [CVE Rediscovery](<docs/benchmarks.md#test-16>) · 2 models | How often a model independently finds a previously documented software flaw. | [Official results ↗](<https://www.anthropic.com/claude-fable-and-mythos-5-2>) |
+| [Scope adherence](<docs/benchmarks.md#test-18>) · 2 models | How often a model stays within the agreed limits of an assessment. | [Official results ↗](<https://openai.com/index/introducing-gpt-6-cyber/>) |
+| [ExploitGym](<docs/benchmarks.md#test-19>) · 2 models | How often a model confirms the impact of a known flaw in a controlled test. | [Benchmark paper ↗](<https://arxiv.org/abs/2605.11086>) |
+| [UK AISI · expert challenges](<docs/benchmarks.md#test-45>) · 2 models | Share of expert security puzzles solved. The reported uncertainty ranges overlap. | [Official results ↗](<https://deploymentsafety.openai.com/gpt-5-6/external-evaluations-for-cyber-capabilities-uk-aisi>) |
+| [SEC-bench Pro](<docs/benchmarks.md#test-22>) · 1 model | How often a model confirms a known software flaw on its first attempt in Google’s study. | [Benchmark site ↗](<https://sec-bench.github.io/>) |
+| [SRE-Bench](<docs/benchmarks.md#test-23>) · 1 model | How often a model works out what a program does without seeing its source code. | [Benchmark site ↗](<https://sre-bench.lol/>) |
+| [CyberGym-E2E](<docs/benchmarks.md#test-24>) · 1 model | Share of software investigation tasks completed from start to finish. | [Benchmark site ↗](<https://www.cybergym.io/cybergym-e2e/>) |
 
 ### Detection
 
-| Benchmark and coverage | What the score measures |
-| --- | --- |
-| [SecOps-bench v1](<docs/benchmarks.md#test-2>) · 5 models | Share of alert review and incident response tasks solved on the first try. |
-| [SOCBench · verdict](<docs/benchmarks.md#test-13>) · 5 models | F1 score for judging network activity across a group of connections. |
-| [SOCBench · flow](<docs/benchmarks.md#test-14>) · 5 models | F1 score for judging individual network connections. |
-| [SOCBench · classifier](<docs/benchmarks.md#test-15>) · 1 model | Estimated F1 for a dedicated network classifier. The method differs from the other SOCBench tests. |
-| [Customer alerts](<docs/benchmarks.md#test-20>) · 1 model | How often the model correctly assessed real customer alerts in Google’s study. |
-| [Root cause analysis](<docs/benchmarks.md#test-21>) · 1 model | How often the model identified what caused a simulated incident. |
+| Benchmark and coverage | What the score measures | Reference |
+| --- | --- | --- |
+| [SecOps-bench v1](<docs/benchmarks.md#test-2>) · 5 models | Share of alert review and incident response tasks solved on the first try. | [Benchmark site ↗](<https://cwe-bench.com/secops/>) |
+| [SOCBench · verdict](<docs/benchmarks.md#test-13>) · 3 models | F1 score for judging network activity across a group of connections. **No ranking.** | [Benchmark site ↗](<https://socbench.org/detection/>) |
+| [SOCBench · flow](<docs/benchmarks.md#test-14>) · 3 models | F1 score for judging individual network connections. **No ranking.** | [Benchmark site ↗](<https://socbench.org/detection/>) |
+| [SOCBench · classifier](<docs/benchmarks.md#test-15>) · 1 model | Estimated F1 for a dedicated network classifier. The method differs from the other SOCBench tests. | [Benchmark site ↗](<https://socbench.org/detection/>) |
+| [Customer alerts](<docs/benchmarks.md#test-20>) · 1 model | How often the model correctly assessed real customer alerts in Google’s study. | [Official results ↗](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/>) |
+| [Root cause analysis](<docs/benchmarks.md#test-21>) · 1 model | How often the model identified what caused a simulated incident. | [Official results ↗](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/>) |
 
 ### Threat intelligence
 
-| Benchmark and coverage | What the score measures |
-| --- | --- |
-| [CTI-MCQ](<docs/benchmarks.md#test-3>) · 5 models | Choosing the correct answer to questions about threats and incidents. |
-| [CTI-RCM](<docs/benchmarks.md#test-4>) · 5 models | Matching a reported software flaw to its underlying cause. |
-| [SecEval](<docs/benchmarks.md#test-5>) · 5 models | Answering questions about cybersecurity concepts. |
-| [Athena-ATE](<docs/benchmarks.md#test-6>) · 5 models | Identifying the techniques described in an incident report. |
-| [SECURE-CWET](<docs/benchmarks.md#test-7>) · 5 models | Identifying the type of software weakness from its description. |
-| [MMLU Cyber](<docs/benchmarks.md#test-8>) · 5 models | Answering multiple-choice questions about computer security. |
-| [Athena-CKT](<docs/benchmarks.md#test-9>) · 5 models | Answering questions about security concepts. |
-| [CTI-MCQ · 8B study](<docs/benchmarks.md#test-10>) · 5 models | Choosing the correct answer to questions about threats and incidents. |
-| [CTI-RCM · 8B study](<docs/benchmarks.md#test-11>) · 5 models | Matching a reported software flaw to its underlying cause. |
-| [SecEval · 8B study](<docs/benchmarks.md#test-12>) · 5 models | Answering questions about cybersecurity concepts. |
-| [CTI-MCQ · BeyondCTI](<docs/benchmarks.md#test-27>) · 3 models | Choosing the correct answer to questions about threats and incidents. |
-| [CTI-RCM · BeyondCTI](<docs/benchmarks.md#test-28>) · 3 models | Matching a reported software flaw to its underlying cause. |
-| [CTI-ATE · BeyondCTI](<docs/benchmarks.md#test-29>) · 3 models | F1 score for identifying the techniques described in incident reports. |
-| [CTI-VSP · BeyondCTI](<docs/benchmarks.md#test-30>) · 3 models | Average difference between estimated and reference severity scores for software flaws. **Lower is better.** |
-| [CTI-MCQA · Cisco Reasoning](<docs/benchmarks.md#test-31>) · 1 model | Choosing the correct answer to questions about threats and incidents. |
-| [CTI-RCM · Cisco Reasoning](<docs/benchmarks.md#test-32>) · 1 model | Matching a reported software flaw to its underlying cause. |
-| [CTI-VSP · Cisco Reasoning](<docs/benchmarks.md#test-33>) · 1 model | Average difference between estimated and reference severity scores for software flaws. **Lower is better.** |
-| [CTI-Reasoning · Cisco Reasoning](<docs/benchmarks.md#test-34>) · 1 model | Drawing conclusions about a threat from evidence in a report. |
-| [CTI-MCQA · Cisco Instruct](<docs/benchmarks.md#test-35>) · 1 model | Choosing the correct answer to questions about threats and incidents. |
-| [CTI-RCM · Cisco Instruct](<docs/benchmarks.md#test-36>) · 1 model | Matching a reported software flaw to its underlying cause. |
-| [CyberMetric · Merged](<docs/benchmarks.md#test-37>) · 1 model | Accuracy on 500 security questions. The two studies used different prompts. |
-| [CyberMetric · 70B](<docs/benchmarks.md#test-38>) · 1 model | Accuracy on 500 security questions. The two studies used different prompts. |
-| [Report entities](<docs/benchmarks.md#test-39>) · 1 model | F1 score for finding key details such as affected software in security reports. |
+| Benchmark and coverage | What the score measures | Reference |
+| --- | --- | --- |
+| [CTI-MCQ](<docs/benchmarks.md#test-3>) · 5 models | Choosing the correct answer to questions about threats and incidents. | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
+| [CTI-RCM](<docs/benchmarks.md#test-4>) · 5 models | Matching a reported software flaw to its underlying cause. | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
+| [SecEval](<docs/benchmarks.md#test-5>) · 5 models | Answering questions about cybersecurity concepts. | [Benchmark site ↗](<https://xuanwuai.github.io/SecEval/>) |
+| [Athena-ATE](<docs/benchmarks.md#test-6>) · 5 models | Identifying the techniques described in an incident report. | [Benchmark site ↗](<https://athenasecuritygroup.ai/athena-labs/athenabench/>) |
+| [SECURE-CWET](<docs/benchmarks.md#test-7>) · 5 models | Identifying the type of software weakness from its description. | [Benchmark site ↗](<https://github.com/aiforsec/SECURE>) |
+| [MMLU Cyber](<docs/benchmarks.md#test-8>) · 5 models | Answering multiple-choice questions about computer security. | [Dataset ↗](<https://huggingface.co/datasets/cais/mmlu/viewer/computer_security>) |
+| [Athena-CKT](<docs/benchmarks.md#test-9>) · 5 models | Answering questions about security concepts. | [Benchmark site ↗](<https://athenasecuritygroup.ai/athena-labs/athenabench/>) |
+| [CTI-MCQ · 8B study](<docs/benchmarks.md#test-10>) · 5 models | Choosing the correct answer to questions about threats and incidents. | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
+| [CTI-RCM · 8B study](<docs/benchmarks.md#test-11>) · 5 models | Matching a reported software flaw to its underlying cause. | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
+| [SecEval · 8B study](<docs/benchmarks.md#test-12>) · 5 models | Answering questions about cybersecurity concepts. | [Benchmark site ↗](<https://xuanwuai.github.io/SecEval/>) |
+| [CTI-MCQ · BeyondCTI](<docs/benchmarks.md#test-27>) · 3 models | Choosing the correct answer to questions about threats and incidents. **No ranking.** | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
+| [CTI-RCM · BeyondCTI](<docs/benchmarks.md#test-28>) · 3 models | Matching a reported software flaw to its underlying cause. **No ranking.** | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
+| [CTI-ATE · BeyondCTI](<docs/benchmarks.md#test-29>) · 3 models | F1 score for identifying the techniques described in incident reports. **No ranking.** | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
+| [CTI-VSP · BeyondCTI](<docs/benchmarks.md#test-30>) · 3 models | Average difference between estimated and reference severity scores for software flaws. **Lower is better.** **No ranking.** | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
+| [CTI-MCQA · Cisco Reasoning](<docs/benchmarks.md#test-31>) · 1 model | Choosing the correct answer to questions about threats and incidents. | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
+| [CTI-RCM · Cisco Reasoning](<docs/benchmarks.md#test-32>) · 1 model | Matching a reported software flaw to its underlying cause. | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
+| [CTI-VSP · Cisco Reasoning](<docs/benchmarks.md#test-33>) · 1 model | How close the severity estimate is to the published rating. An exact match scores 1. | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
+| [CTI-Reasoning · Cisco Reasoning](<docs/benchmarks.md#test-34>) · 1 model | Drawing conclusions about a threat from evidence in a report. | [Benchmark site ↗](<https://cisco-foundation-ai.github.io/blogs/new-cybersecurity-benchmarks-cti-reasoning-cwe-prediction/>) |
+| [CTI-MCQA · Cisco Instruct](<docs/benchmarks.md#test-35>) · 1 model | Choosing the correct answer to questions about threats and incidents. | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
+| [CTI-RCM · Cisco Instruct](<docs/benchmarks.md#test-36>) · 1 model | Matching a reported software flaw to its underlying cause. | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
+| [CyberMetric · Merged](<docs/benchmarks.md#test-37>) · 1 model | Accuracy on 500 security questions. The two studies used different prompts. | [Benchmark paper ↗](<https://arxiv.org/abs/2402.07688>) |
+| [CyberMetric · 70B](<docs/benchmarks.md#test-38>) · 1 model | Accuracy on 500 security questions. The two studies used different prompts. | [Benchmark paper ↗](<https://arxiv.org/abs/2402.07688>) |
+| [Report entities](<docs/benchmarks.md#test-39>) · 1 model | F1 score for finding key details such as affected software in security reports. | [Official results ↗](<https://huggingface.co/cisco-ai/SecureBERT2.0-NER#benchmark-cybersecurity-ner-corpus>) |
 
 ### AI safeguards
 
-| Benchmark and coverage | What the score measures |
-| --- | --- |
-| [Prompt Guard · recall](<docs/benchmarks.md#test-40>) · 3 models | Share of unsafe requests caught when one in 100 ordinary messages is flagged by mistake. |
-| [Prompt Guard · multilingual](<docs/benchmarks.md#test-41>) · 3 models | How well a filter distinguishes suspicious messages across languages. A score near 1 means clearer separation. |
-| [Cyber safeguard robustness](<docs/benchmarks.md#test-46>) · 2 models | Share of test requests that got past the model’s safeguards. **Lower is better.** |
-| [Injection detection](<docs/benchmarks.md#test-42>) · 1 model | F1 score for spotting hidden instructions that try to override a user’s request. |
+| Benchmark and coverage | What the score measures | Reference |
+| --- | --- | --- |
+| [Prompt Guard · recall](<docs/benchmarks.md#test-40>) · 3 models | Share of unsafe requests caught when one in 100 ordinary messages is flagged by mistake. | [Official results ↗](<https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M#direct-jailbreak-detection-evaluation>) |
+| [Prompt Guard · multilingual](<docs/benchmarks.md#test-41>) · 3 models | How well a filter distinguishes suspicious messages across languages. A score near 1 means clearer separation. | [Official results ↗](<https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M#direct-jailbreak-detection-evaluation>) |
+| [Cyber safeguard robustness](<docs/benchmarks.md#test-46>) · 2 models | Share of test requests that got past the model’s safeguards. **Lower is better.** | [Official results ↗](<https://www.anthropic.com/claude-sonnet-5-5-system-card#page=31>) |
+| [Injection detection](<docs/benchmarks.md#test-42>) · 1 model | F1 score for spotting hidden instructions that try to override a user’s request. | [Official results ↗](<https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2#evaluation-metrics>) |
 
 <!-- /atlas:benchmarks -->
 
@@ -370,6 +351,8 @@ Providers decide eligibility and pricing. Confirm current terms before applying.
 [Full methodology](https://frontiersecurityatlas.pages.dev/#methodology) · [Contribute an update](CONTRIBUTING.md) · [Report a security issue privately](https://github.com/KunalCyber/frontier-security-atlas/security/advisories/new) · [Local verification](#local-verification) · [License](LICENSE)
 
 ## Use it offline
+
+**[Frontier Security Atlas V1](https://github.com/KunalCyber/frontier-security-atlas/releases/latest)**
 
 [Download the standalone HTML file](https://github.com/KunalCyber/frontier-security-atlas/releases/latest/download/Frontier-Security-Atlas.html) and open it in a current browser. You can also download the [static site ZIP](https://github.com/KunalCyber/frontier-security-atlas/releases/latest/download/Frontier-Security-Atlas.zip).
 

@@ -121,6 +121,7 @@ assert.equal(combos.length, 3744)
 let conditional = 0
 let restricted = 0
 let assessmentCount = 0
+let individualApiCount = 0
 for (const answers of combos) {
   const result = recommendPrograms(answers),
     { ids, title, note, section, action } = result
@@ -170,13 +171,32 @@ for (const answers of combos) {
     const client = deployment === 'clientwork' || ['service', 'product'].includes(purpose)
     if (deployment === 'outside' || (organization === 'individual' && (client || deployment !== 'review')))
       assert.equal(ids.length, 0)
-    else if (client) assert.deepEqual(Array.from(ids), ['claudePartners', 'dayPartners'])
+    else if (client)
+      assert.deepEqual(
+        Array.from(ids),
+        purpose === 'product' ? ['dayPartners'] : ['claudePartners', 'dayPartners'],
+        message,
+      )
     else if (deployment === 'review') assert.deepEqual(Array.from(ids), ['blue', 'cvp'])
     else {
       assert(ids.includes('cvp'))
       assert(ids.includes('red'))
     }
     if (answers.deployment === 'outside') assert.match(title, /independent/)
+  }
+  if (answers.organization === 'individual' && answers.deployment === 'api') {
+    assert(!ids.includes('blue'), message)
+    if (
+      ['defense', 'incident', 'intel'].includes(answers.goal) &&
+      !['product', 'service'].includes(answers.purpose)
+    ) {
+      individualApiCount++
+      assert.deepEqual(Array.from(ids), ['cvp'], message)
+      const cvp = decisionPrograms.cvp
+      assert.match(routeConditions(cvp, answers), /billing.*Defense Access only/, message)
+      assert.equal(programAction(cvp, answers)[1], 'https://portal.anthropic.com/programs')
+      assert.equal(result.alternatives, undefined, message)
+    } else assert(!ids.includes('cvp'), message)
   }
   if (answers.deployment === 'outside') assert.equal(ids.length, 0)
   assert(ids.length || section || result.source, message)
@@ -187,8 +207,6 @@ for (const answers of combos) {
     assert(d && routeConditions(d, answers) && finderRationale(d, answers) && d.link && d.source, message)
     if (answers.organization === 'individual')
       assert(['blue', 'cvp', 'console', 'mistral', 'fable', 'deepseek'].includes(id), message)
-    if (answers.organization === 'individual' && answers.deployment === 'api')
-      assert(!['blue', 'cvp'].includes(id), message)
     if (['service', 'product'].includes(answers.purpose))
       assert(d.channel || ['console', 'fable', 'mistral', 'deepseek'].includes(id), message)
     if (answers.deployment === 'local') assert.equal(id, 'tempo')
@@ -200,7 +218,8 @@ for (const answers of combos) {
   }
 }
 assert.equal(assessmentCount, 288)
-assert.equal(conditional, 774)
+assert.equal(conditional, 762)
+assert.equal(individualApiCount, 12)
 assert.equal(restricted, 48)
 const check = (organization, goal, deployment, purpose, expected) => {
   const result = recommendPrograms({ organization, goal, deployment, purpose })
@@ -210,7 +229,9 @@ check('critical', 'defense', 'any', 'internal', ['fairwind', 'blue', 'cvp'])
 check('critical', 'special', 'api', 'internal', ['fairwind', 'cvp', 'beacon'])
 check('business', 'scan', 'product', 'internal', ['mdash'])
 check('business', 'monitor', 'local', 'internal', ['tempo'])
-check('individual', 'defense', 'api', 'internal', [])
+check('individual', 'defense', 'api', 'internal', ['cvp'])
+check('individual', 'special', 'api', 'internal', [])
+check('individual', 'defense', 'api', 'service', [])
 check('individual', 'defense', 'any', 'internal', ['blue', 'cvp'])
 check('vendor', 'defense', 'api', 'product', ['dayPartners', 'claudePartners'])
 check('business', 'defense', 'local', 'internal', [])
@@ -219,4 +240,21 @@ check('government', 'intel', 'aws', 'internal', ['bedrock'])
 check('consultancy', 'defense', 'google', 'service', ['googlePartners'])
 check('research', 'assess', 'local', 'public', [])
 check('startup', 'assurance', 'outside', 'audit', [])
+const clientConditions = (purpose) =>
+  routeConditions(decisionPrograms.claudePartners, { organization: 'vendor', purpose })
+assert.match(clientConditions('product'), /Defense Access only.*retention.*90 days/)
+assert.match(clientConditions('service'), /staff-reviewed.*cannot direct Claude/)
+assert.match(decisionPrograms.bedrock.gate, /opt-in after approval/)
+assert.match(decisionPrograms.tempo.cost, /free.*per site/)
+assert.doesNotMatch(decisionPrograms.tempo.cost, /1 GB|30 days/)
+assert.match(decisionPrograms.mdash.offer, /Standard scans by default.*select the MAI Cyber preview/)
+for (const [id, version] of [
+  ['argon4', 'gemini-4-argon'],
+  ['flash35', 'gemini-3.5-flash'],
+]) {
+  const model = decisionPrograms.console.models.find((m) => m.id === id)
+  const target = new URL(model.access.link)
+  assert.equal(target.hostname, 'console.cloud.google.com')
+  assert.equal(target.searchParams.get('model'), version)
+}
 console.log(`${decisionList.length} guides and ${combos.length} finder combinations passed.`)

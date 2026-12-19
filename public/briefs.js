@@ -427,7 +427,10 @@ const AtlasBrief = (() => {
           const metric = b.metric + (b.unit ? ' (' + b.unit + ')' : '')
           p.block(metric + ' · ' + scoresLabel(b), 11, 1)
           p.gap(3)
-          p.actions([['Evaluation report', b.source]])
+          p.actions([
+            [b.referenceLabel, b.website],
+            ['Evaluation report', b.website === b.source ? '' : b.source],
+          ])
         }
         for (const m of list) {
           p.entry(m.name, labs[m.lab])
@@ -440,7 +443,7 @@ const AtlasBrief = (() => {
           p.gap(6)
           p.actions([
             ['Model source', m.source],
-            [m.license && !m.rates ? 'Model card' : routes[m.route].name, routeUrl(m)],
+            [m.license && !m.rates ? 'Model card' : (m.access || routes[m.route]).name, routeUrl(m)],
             ['Atlas guide', decisionPrograms[m.route] ? atlasUrl('access/' + m.route) : ''],
           ])
         }

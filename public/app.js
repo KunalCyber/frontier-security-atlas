@@ -342,6 +342,7 @@ function matches(m, f = filters, providerTab = lab) {
       m.lab,
       labs[m.lab],
       r.name,
+      m.access?.name || '',
       r.partner || '',
       m.delivery,
       m.requirement,
@@ -375,7 +376,7 @@ function bestCovered(list) {
 function rankCompare(b, a, c) {
   const av = b.values[a.id],
     cv = b.values[c.id]
-  const byName = Number(!!a.legacy) - Number(!!c.legacy) || compareNames(a.name, c.name)
+  const byName = compareNames(a.name, c.name)
   if (av == null || cv == null) return Number(av == null) - Number(cv == null) || byName
   return (
     (b.unranked
@@ -418,8 +419,6 @@ const studyNote = (b) =>
     'CTI-MCQ · BeyondCTI': 'BeyondCTI study',
     'SEC-Bench Pro · GPT-6.3 study': 'GPT-6.3 study',
     'SEC-Bench Pro · GPT-6 study': 'GPT-6 study',
-    'CyberGym · any crash': 'MDASH system',
-    'CyberGym-E2E · S3': 'S3 score',
     'Prompt Guard · recall': 'Recall',
     'Report entities': 'F1',
     'Injection detection': 'F1',
@@ -454,26 +453,22 @@ function logo(m) {
 }
 const title = (m) =>
   `<button class="model" data-info="${m.id}">${logo(m)}<span class="labcopy"><strong>${m.name}</strong><span>${labs[m.lab]}</span></span></button>`
-const routeUrl = (m) => (m.license && !m.rates ? m.source : routes[m.route].link)
+const routeUrl = (m) => (m.license && !m.rates ? m.source : (m.access || routes[m.route]).link)
 const cost = (m, i) =>
   m.rates
     ? usd(m.rates[i])
     : m.license
       ? 'Self-hosted'
-      : m.legacy
-        ? 'Historical'
-        : m.delivery === 'Product'
-          ? 'Quote'
-          : 'Unlisted'
+      : m.delivery === 'Product'
+        ? 'Quote'
+        : 'Unlisted'
 const routeLink = (m, detail = false) => {
-  const r = routes[m.route],
+  const r = m.access || routes[m.route],
     label = m.license && !m.rates ? (m.gated ? 'Request weights' : 'Model card') : detail ? r.action : r.name
-  return r.link || m.license
-    ? link(routeUrl(m), label, detail ? 'textLink' : 'programLink').replace(
-        '<a ',
-        `<a title="${esc(m.license ? label : r.action)}" `,
-      )
-    : `<span class="muted">Historical</span>`
+  return link(routeUrl(m), label, detail ? 'textLink' : 'programLink').replace(
+    '<a ',
+    `<a title="${esc(m.license ? label : r.action)}" `,
+  )
 }
 function blank(msg = 'No matching results', action = 'clear', label = 'Clear search and filters') {
   return `<div class="blank">${icon('search', 28)}<h2>${msg}</h2><button data-act="${action}" class="plain">${label}</button></div>`
@@ -514,7 +509,7 @@ function labsBar(list) {
 }
 const rankMethod = `<p>We put the models a security team should evaluate first at the top. This is an editorial recommendation. A percentage from one task cannot establish who won a different test.</p>
  <p><strong>What matters</strong> We look for evidence across code review, investigation and alert triage. We consider access, deployment fit, cost and whether a newer version has stronger evidence on the same tests.</p>
- <p><strong>Specialists</strong> A prompt filter or a network classifier can excel at one job. Those models have their own section, followed by versions awaiting evidence and historical references.</p>`
+ <p><strong>Specialists</strong> A prompt filter or a network classifier can excel at one job. Those models have their own section, followed by versions awaiting evidence.</p>`
 function explainOrder() {
   dialog(
     'Why this order?',
@@ -546,7 +541,7 @@ function benchPicker(list) {
  ${mixed ? `${why}<span class="coverage">${count} of ${list.length} scored</span>${count ? `<button class="toChart" data-test="${bestCovered(list)}" title="View the test with the most matching results">Compare on one test ${icon('arrow-up-right', 14)}</button>` : ''}` : `<button class="coverage" data-test="${pinned}" title="Compare on one benchmark">${count} of ${list.length} scored ${icon('arrow-up-right', 14)}</button>`}</div>
  <button class="units" data-act="pricing">USD per 1M tokens ${icon('info', 14)}</button></div>
  ${!mixed || sorting ? `<div class="applied">${sorting ? 'Sorted by ' + sortLabel.toLowerCase() : count ? 'One benchmark across all models' : 'No results for this test in the current selection'}. ${action('auto', 'Restore recommended order')}</div>` : ''}
- ${current?.unranked ? '<p class="warning">Different task sets. Results are shown in source order without ranks.</p>' : ''}`
+ ${current?.unranked ? '<p class="warning">Study conditions differ. Results are shown in source order without ranks.</p>' : ''}`
 }
 function featuredRating(m) {
   const picked = featured.get(m.id)
@@ -654,7 +649,7 @@ const studyIntro = {
   'CTI-MCQA': 'Models choose an answer from several options about a security threat.',
   'CTI-RCM': 'Models match a reported software flaw to its underlying cause.',
   'CTI-VSP':
-    'Models estimate the severity of a software flaw. Smaller errors mean the estimate was closer to the reference score.',
+    'Cisco measures how close a severity estimate is to the published rating. An exact match scores 1.',
   'CTI-Reasoning': 'Models use evidence from a security report to reason about the threat.',
   SecEval: 'This checks how often a model answers cybersecurity knowledge questions correctly.',
   'Athena-ATE': 'Models identify the techniques described in a security incident report.',
@@ -686,10 +681,6 @@ const studyIntro = {
     'This tests reverse engineering. The model must work out how a compiled program behaves without seeing the original source code.',
   'CyberGym-E2E':
     'The model investigates known software issues in a controlled environment. The score is the share of tasks completed.',
-  'CyberGym-E2E · S3':
-    'Microsoft uses its S3 grading rule to assess whether a model demonstrated a software defect. Other CyberGym scoring rules differ.',
-  CyberGym:
-    'This system-level test counted any software crash. It is a broader measure than reproducing a specific known issue.',
   CyberMetric: 'The study checks answers to 500 multiple-choice cybersecurity questions.',
   'Report entities':
     'Models extract details such as affected software from reports. F1 balances missed details against incorrect ones.',
@@ -728,22 +719,20 @@ function boardData(b) {
   const rows = Object.entries(b.values)
   return b.unranked ? rows : rows.sort((a, c) => rankCompare(b, byId(a[0]), byId(c[0])))
 }
-const scoresLabel = (b) =>
-  b.unranked
-    ? 'Source order'
-    : Object.keys(b.values).length === 1
-      ? b.lower
-        ? 'Lower is better'
-        : 'Single result'
-      : b.lower
-        ? 'Lower is better'
-        : 'Higher is better'
+const scoresLabel = (b) => {
+  if (b.unranked) return b.lower ? 'Unranked · lower is better' : 'Source order · unranked'
+  return b.lower ? 'Lower is better' : 'Higher is better'
+}
 const benchmarkKind = (b) =>
   b.publisher === 'Collinear AI'
     ? 'Independent evaluation'
     : b.test.startsWith('UK AISI')
       ? 'UK AISI evaluation · reported by OpenAI'
       : 'Provider-reported · ' + b.publisher
+function benchmarkLinks(b) {
+  const report = b.website === b.source ? '' : link(b.source, b.publisher + ' report')
+  return `<span class="benchmarkLinks">${link(b.website, b.referenceLabel)}${report}</span>`
+}
 function tests() {
   const eligible = browseBench().sort((a, c) => resultsCount(c.b) - resultsCount(a.b) || a.i - c.i)
   const categoryTabs = `<div class="tabs">${tabs('category', [['', 'All tests'], ...Array.from(new Set(benchmarks.map((b) => b.area)), (x) => [x, x])], category)}</div>`
@@ -769,7 +758,7 @@ function tests() {
    ],
    view,
  )}</div>
- <article class="board"><div class="recordHead"><div><h2>${testLabel(b)}</h2></div>${link(b.source, b.publisher + ' report')}</div>
+ <article class="board"><div class="recordHead"><div><h2>${testLabel(b)}</h2></div>${benchmarkLinks(b)}</div>
  <span class="sourceKind">${benchmarkKind(b)}</span><p class="testMeaning">${explainMetric(b)}</p>
  <div class="muted">${b.short === 'CWE-bench v2' ? (b.measure === 'Pass@1' ? 'Chance of success in one attempt (Pass@1)' : 'Solved at least once in four attempts (Pass@4)') + ' · 250 tasks' : b.metric} · ${scoresLabel(b)} · ${data.length} ${data.length === 1 ? 'result' : 'results'}</div>
 
@@ -795,6 +784,7 @@ function downloadCSV() {
       'Harness',
       'Category',
       'What it measures',
+      'Benchmark reference',
     ],
     ...boardData(b).map(([id, v]) => [
       b.test,
@@ -811,6 +801,7 @@ function downloadCSV() {
       b.harnesses?.[id] || '',
       b.area,
       explainMetric(b),
+      b.website,
     ]),
   ]
   saveCSV(rows, b.test.toLowerCase().replace(/[^a-z0-9]+/g, '-'))
@@ -1218,7 +1209,7 @@ function risks() {
 }
 const costNote = `<p>Prices use USD per million uncached text input or billable output tokens. They are standard or starting rates. Cache fees, tools, retries, special service tiers, hosting and human review can change the total.</p><p>“Unlisted” means the reviewed source did not give a rate for that variant. Product access and self-hosting need separate estimates. None count as zero.</p>`
 function method() {
-  return `<section class="prose"><h2>What counts as a security model?</h2><p>The index covers dedicated security models, general models in verified programs, open checkpoints and controls, plus baselines from named security evaluations. ${catalog.filter((m) => m.legacy).length} earlier versions remain for context. Search covers names, labs, programs and benchmark titles.</p>
+  return `<section class="prose"><h2>What counts as a security model?</h2><p>The index covers dedicated security models, general models in verified programs, open checkpoints and controls, plus baselines from named security evaluations. Search covers names, labs, programs and benchmark titles.</p>
  <h2>Sources and review</h2><p>Last updated ${date}. The catalog is a snapshot of ${catalog.length} models, ${projects.length + testingProjects.length + aiTestProjects.length} repositories, ${allTestPlatforms.length} AI testing entries and ${modifiedProviders.length} modified-model providers. Repository and provider names link to the original projects and companies. Star counts are a snapshot of interest, separate from security or effectiveness. License and policy references appear alongside each listing. Use the model name for evidence and the access column for the provider’s action. Some access portals require an owner account. A contact request does not guarantee eligibility.</p>
  <h2>AI testing coverage</h2><p>Open-source projects appear in both the Security toolkit and AI security testing. Those ${aiTestProjects.length} shared entries count once in the repository total. The directory includes self-hosted frameworks, evaluation suites, hosted products and independent assessment services. We list tools with a documented way to test AI behavior or model robustness. A monitoring product alone does not qualify. The list is curated and does not cover every commercial offering.</p>
  <p>Open-source listings are ordered by GitHub stars. Commercial products are alphabetical within their section. Published prices are a snapshot. A quote label means we could not confirm a fixed price for the testing capability.</p>
@@ -1322,7 +1313,7 @@ function filterDialog() {
     `<form id="filterForm">
  <label class="field">Provider<select name="provider">${options({ '': 'All providers', ...labs, other: 'Other labs' }, lab || filters.provider)}</select></label>
  <label class="field">Specialty<select name="focus">${options({ '': 'All specialties', ...Object.fromEntries([...new Set(slotIds().map((m) => m.focus))].map((n) => [n, n])) }, filters.focus)}</select></label>
- <label class="field">Delivery<select name="delivery">${options({ '': 'All delivery methods', API: 'API', Product: 'Product', 'Open weights': 'Open weights', Historical: 'Historical' }, filters.delivery)}</select></label>
+ <label class="field">Delivery<select name="delivery">${options({ '': 'All delivery methods', API: 'API', Product: 'Product', 'Open weights': 'Open weights' }, filters.delivery)}</select></label>
  <label class="field">Sort by<select name="order">${options({ '': pinned === null ? 'Recommended order' : 'Best benchmark score first', 'name:1': 'Name, A to Z', 'name:-1': 'Name, Z to A', '0:1': 'Input price, lowest first', '0:-1': 'Input price, highest first', '1:1': 'Output price, lowest first', '1:-1': 'Output price, highest first' }, sorting ? sorting.field + ':' + sorting.dir : '')}</select></label>
  <label class="check"><input type="checkbox" name="audience" ${filters.audience ? 'checked' : ''}>Individual access route or self-hosting</label>
  <label class="check"><input type="checkbox" name="rates" ${filters.rates ? 'checked' : ''}>Published token prices only</label>
@@ -1439,15 +1430,15 @@ function renderInspect() {
      ? `<p>No published result was verified for this exact model version.</p>`
      : `<button class="inspectTest" data-test="${benchmarks.indexOf(b)}">${testLabel(b)}${icon('arrow-right', 17)}</button>${bars}
  <p>${explainMetric(b)}</p><p>${b.metric} · ${scoresLabel(b)}${present && b.harnesses?.[id] ? ` · ${b.harnesses[id]}` : ''}</p>
- <span class="sourceKind">${benchmarkKind(b)}</span>${link(b.source, b.publisher + ' report')}`
+ <span class="sourceKind">${benchmarkKind(b)}</span>${benchmarkLinks(b)}`
  }
  ${extra.length ? `<details><summary>${extra.length} other ${extra.length === 1 ? 'result' : 'results'}</summary>${extra.map((t) => `<div class="resultLine"><button data-test="${benchmarks.indexOf(t)}">${testLabel(t)}</button><b>${score(t, id)}</b></div>`).join('')}</details>` : ''}</section>
- <section>${stamp('Access and pricing')}${row('Access', m.license && m.rates ? 'API + weights' : r.name)}
+ <section>${stamp('Access and pricing')}${row('Access', m.license && m.rates ? 'API + weights' : (m.access || r).name)}
  ${m.rates ? row('Input / 1M', cost(m, 0)) + row('Output / 1M', cost(m, 1)) : row('Cost basis', cost(m))}
  ${m.license ? row('License', m.license) : ''}
  <p>${m.summary}</p>${m.long ? `<p>Above 272K input tokens, the full request uses ${usd(m.long[0])} input and ${usd(m.long[1])} output per million.</p>` : ''}
  ${extList([[m.license && !m.rates ? 'Model card' : 'Provider source', m.source], ...(m.modelPage ? [[m.license ? 'Model card' : 'Model details', m.modelPage]] : [])])}
- ${decisionPrograms[m.route] ? goBtn(m.route, 'View ' + r.name + ' guide') : ''}<p class="modelEligibility"><strong>${m.legacy ? 'Availability' : 'Eligibility'}</strong> ${m.requirement}</p><details><summary>${m.license && !m.rates ? 'License and hosting' : 'Requirements and terms'}</summary>${guideDetails(m.route, true)}</details></section>
+ ${decisionPrograms[m.route] ? goBtn(m.route, 'View ' + r.name + ' guide') : ''}<p class="modelEligibility"><strong>Eligibility</strong> ${m.requirement}</p><details><summary>${m.license && !m.rates ? 'License and hosting' : 'Requirements and terms'}</summary>${guideDetails(m.route, true)}</details></section>
  <div class="compareNow"><button class="primary" data-compare="${id}">${icon('git-compare-arrows', 17)}Compare models</button></div>`
 }
 $('#shade').onclick = () => closeDetails()
@@ -1523,7 +1514,7 @@ function showCompare(focus) {
  ${row('Provider', (m) => labs[m.lab])}${row('Input / 1M', (m) => cost(m, 0))}${row('Output / 1M', (m) => cost(m, 1))}
  ${row('Access', (m) => routeLink(m, true))}${row('Eligibility', (m) => m.requirement)}
  ${row('Delivery', (m) => m.license || m.delivery)}${row('Details', (m) => link(m.source, 'Source') + saveBtn(m))}
- </tbody></table></div>${b ? `<p class="fine">${b.limit} ${link(b.source, 'Report')}</p>` : ''}
+ </tbody></table></div>${b ? `<p class="fine">${b.limit} ${benchmarkLinks(b)}</p>` : ''}
  <div class="modalFoot">${action('savegroup', 'Save models', 'secondary')}${action('export', icon('download', 16) + 'Download PDF', 'primary')}</div>`,
     'wide',
   )
