@@ -265,6 +265,8 @@ Some providers modify models to refuse fewer requests. Others let a customer set
 
 <!-- atlas:benchmarks -->
 
+**[Results by model](docs/benchmarks.md#results-by-model)** · [Claude Mythos 5.2](<https://frontiersecurityatlas.pages.dev/#benchmarks/model/mythos>) · [GPT-6 Cyber](<https://frontiersecurityatlas.pages.dev/#benchmarks/model/gpt6>) · [MAI Cyber 2 Flash](<https://frontiersecurityatlas.pages.dev/#benchmarks/model/mai>)
+
 The Atlas covers **150 results across 45 tests and scoring methods**. Open a test for scores and limitations. The reference links to the benchmark, dataset or original study. Compare scores only within a single ranked test.
 
 **Higher is better unless marked otherwise.** An F1 score balances missed cases against false alarms.
@@ -276,26 +278,26 @@ The Atlas covers **150 results across 45 tests and scoring methods**. Open a tes
 | [CWE-bench v2 · Pass@1](<docs/benchmarks.md#test-0>) · 16 models | How often a model finds and fixes a code flaw on its first attempt. | [Benchmark site ↗](<https://cwe-bench.com/>) |
 | [CWE-bench v2 · Pass@4](<docs/benchmarks.md#test-1>) · 16 models | How often a model fixes the flaw at least once in four attempts. | [Benchmark site ↗](<https://cwe-bench.com/>) |
 | [SEC-Bench Pro · GPT-6.3 study](<docs/benchmarks.md#test-43>) · 7 models | How often a model confirms a documented software flaw on its first attempt. | [Benchmark site ↗](<https://sec-bench.github.io/>) |
-| [CyScenarioBench](<docs/benchmarks.md#test-17>) · 3 models | Performance on realistic security scenarios. The labs received different tasks. **No ranking.** | [Benchmark site ↗](<https://www.irregular.com/research/cyscenariobench>) |
-| [SEC-Bench Pro · GPT-6 study](<docs/benchmarks.md#test-44>) · 3 models | How often a model confirms a documented software flaw on its first attempt. | [Benchmark site ↗](<https://sec-bench.github.io/>) |
-| [CVE Rediscovery](<docs/benchmarks.md#test-16>) · 2 models | How often a model independently finds a previously documented software flaw. | [Official results ↗](<https://www.anthropic.com/claude-fable-and-mythos-5-2>) |
-| [Scope adherence](<docs/benchmarks.md#test-18>) · 2 models | How often a model stays within the agreed limits of an assessment. | [Official results ↗](<https://openai.com/index/introducing-gpt-6-cyber/>) |
-| [ExploitGym](<docs/benchmarks.md#test-19>) · 2 models | How often a model confirms the impact of a known flaw in a controlled test. | [Benchmark paper ↗](<https://arxiv.org/abs/2605.11086>) |
-| [UK AISI · expert challenges](<docs/benchmarks.md#test-45>) · 2 models | Share of expert security puzzles solved. The reported uncertainty ranges overlap. | [Official results ↗](<https://deploymentsafety.openai.com/gpt-5-6/external-evaluations-for-cyber-capabilities-uk-aisi>) |
-| [SEC-bench Pro](<docs/benchmarks.md#test-22>) · 1 model | How often a model confirms a known software flaw on its first attempt in Google’s study. | [Benchmark site ↗](<https://sec-bench.github.io/>) |
-| [SRE-Bench](<docs/benchmarks.md#test-23>) · 1 model | How often a model works out what a program does without seeing its source code. | [Benchmark site ↗](<https://sre-bench.lol/>) |
-| [CyberGym-E2E](<docs/benchmarks.md#test-24>) · 1 model | Share of software investigation tasks completed from start to finish. | [Benchmark site ↗](<https://www.cybergym.io/cybergym-e2e/>) |
+| [CyScenarioBench](<docs/benchmarks.md#test-17>) · 3 models<br>Claude Mythos 5.2, GPT-6 Cyber, Claude Mythos 5.1 | Performance on realistic security scenarios. The labs received different tasks. **No ranking.** | [Benchmark site ↗](<https://www.irregular.com/research/cyscenariobench>) |
+| [SEC-Bench Pro · GPT-6 study](<docs/benchmarks.md#test-44>) · 3 models<br>GPT-6 Astra, GPT-6 Sol, GPT-6 Luna | How often a model confirms a documented software flaw on its first attempt. | [Benchmark site ↗](<https://sec-bench.github.io/>) |
+| [CVE Rediscovery](<docs/benchmarks.md#test-16>) · 2 models<br>Claude Mythos 5.2, Claude Mythos 5.1 | How often a model independently finds a previously documented software flaw. | [Official results ↗](<https://www.anthropic.com/claude-fable-and-mythos-5-2>) |
+| [Scope adherence](<docs/benchmarks.md#test-18>) · 2 models<br>GPT-6 Cyber, GPT-5.6 Cyber | How often a model stays within the agreed limits of an assessment. | [Official results ↗](<https://openai.com/index/introducing-gpt-6-cyber/>) |
+| [ExploitGym](<docs/benchmarks.md#test-19>) · 2 models<br>GPT-6 Cyber, GPT-5.6 Cyber | How often a model confirms the impact of a known flaw in a controlled test. | [Benchmark paper ↗](<https://arxiv.org/abs/2605.11086>) |
+| [UK AISI · expert challenges](<docs/benchmarks.md#test-45>) · 2 models<br>GPT-5.6 Sol, GPT-5.5 | Share of expert security puzzles solved. The reported uncertainty ranges overlap. | [Official results ↗](<https://deploymentsafety.openai.com/gpt-5-6/external-evaluations-for-cyber-capabilities-uk-aisi>) |
+| [SEC-bench Pro](<docs/benchmarks.md#test-22>) · 1 model<br>Gemini Titanium | How often a model confirms a known software flaw on its first attempt in Google’s study. | [Benchmark site ↗](<https://sec-bench.github.io/>) |
+| [SRE-Bench](<docs/benchmarks.md#test-23>) · 1 model<br>Gemini Titanium | How often a model works out what a program does without seeing its source code. | [Benchmark site ↗](<https://sre-bench.lol/>) |
+| [CyberGym-E2E](<docs/benchmarks.md#test-24>) · 1 model<br>MAI Cyber 2 Flash | Share of software investigation tasks completed from start to finish. | [Benchmark site ↗](<https://www.cybergym.io/cybergym-e2e/>) |
 
 ### Detection
 
 | Benchmark and coverage | What the score measures | Reference |
 | --- | --- | --- |
 | [SecOps-bench v1](<docs/benchmarks.md#test-2>) · 5 models | Share of alert review and incident response tasks solved on the first try. | [Benchmark site ↗](<https://cwe-bench.com/secops/>) |
-| [SOCBench · verdict](<docs/benchmarks.md#test-13>) · 3 models | F1 score for judging network activity across a group of connections. **No ranking.** | [Benchmark site ↗](<https://socbench.org/detection/>) |
-| [SOCBench · flow](<docs/benchmarks.md#test-14>) · 3 models | F1 score for judging individual network connections. **No ranking.** | [Benchmark site ↗](<https://socbench.org/detection/>) |
-| [SOCBench · classifier](<docs/benchmarks.md#test-15>) · 1 model | Estimated F1 for a dedicated network classifier. The method differs from the other SOCBench tests. | [Benchmark site ↗](<https://socbench.org/detection/>) |
-| [Customer alerts](<docs/benchmarks.md#test-20>) · 1 model | How often the model correctly assessed real customer alerts in Google’s study. | [Official results ↗](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/>) |
-| [Root cause analysis](<docs/benchmarks.md#test-21>) · 1 model | How often the model identified what caused a simulated incident. | [Official results ↗](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/>) |
+| [SOCBench · verdict](<docs/benchmarks.md#test-13>) · 3 models<br>GPT-5.4, Foundation-Sec-8B, GLM 5.2 | F1 score for judging network activity across a group of connections. **No ranking.** | [Benchmark site ↗](<https://socbench.org/detection/>) |
+| [SOCBench · flow](<docs/benchmarks.md#test-14>) · 3 models<br>GPT-5.4, Foundation-Sec-8B, GLM 5.2 | F1 score for judging individual network connections. **No ranking.** | [Benchmark site ↗](<https://socbench.org/detection/>) |
+| [SOCBench · classifier](<docs/benchmarks.md#test-15>) · 1 model<br>LogLM | Estimated F1 for a dedicated network classifier. The method differs from the other SOCBench tests. | [Benchmark site ↗](<https://socbench.org/detection/>) |
+| [Customer alerts](<docs/benchmarks.md#test-20>) · 1 model<br>Gemini Titanium | How often the model correctly assessed real customer alerts in Google’s study. | [Official results ↗](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/>) |
+| [Root cause analysis](<docs/benchmarks.md#test-21>) · 1 model<br>Gemini Titanium | How often the model identified what caused a simulated incident. | [Official results ↗](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/>) |
 
 ### Threat intelligence
 
@@ -311,28 +313,28 @@ The Atlas covers **150 results across 45 tests and scoring methods**. Open a tes
 | [CTI-MCQ · 8B study](<docs/benchmarks.md#test-10>) · 5 models | Choosing the correct answer to questions about threats and incidents. | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
 | [CTI-RCM · 8B study](<docs/benchmarks.md#test-11>) · 5 models | Matching a reported software flaw to its underlying cause. | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
 | [SecEval · 8B study](<docs/benchmarks.md#test-12>) · 5 models | Answering questions about cybersecurity concepts. | [Benchmark site ↗](<https://xuanwuai.github.io/SecEval/>) |
-| [CTI-MCQ · BeyondCTI](<docs/benchmarks.md#test-27>) · 3 models | Choosing the correct answer to questions about threats and incidents. **No ranking.** | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
-| [CTI-RCM · BeyondCTI](<docs/benchmarks.md#test-28>) · 3 models | Matching a reported software flaw to its underlying cause. **No ranking.** | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
-| [CTI-ATE · BeyondCTI](<docs/benchmarks.md#test-29>) · 3 models | F1 score for identifying the techniques described in incident reports. **No ranking.** | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
-| [CTI-VSP · BeyondCTI](<docs/benchmarks.md#test-30>) · 3 models | Average difference between estimated and reference severity scores for software flaws. **Lower is better.** **No ranking.** | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
-| [CTI-MCQA · Cisco Reasoning](<docs/benchmarks.md#test-31>) · 1 model | Choosing the correct answer to questions about threats and incidents. | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
-| [CTI-RCM · Cisco Reasoning](<docs/benchmarks.md#test-32>) · 1 model | Matching a reported software flaw to its underlying cause. | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
-| [CTI-VSP · Cisco Reasoning](<docs/benchmarks.md#test-33>) · 1 model | How close the severity estimate is to the published rating. An exact match scores 1. | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
-| [CTI-Reasoning · Cisco Reasoning](<docs/benchmarks.md#test-34>) · 1 model | Drawing conclusions about a threat from evidence in a report. | [Benchmark site ↗](<https://cisco-foundation-ai.github.io/blogs/new-cybersecurity-benchmarks-cti-reasoning-cwe-prediction/>) |
-| [CTI-MCQA · Cisco Instruct](<docs/benchmarks.md#test-35>) · 1 model | Choosing the correct answer to questions about threats and incidents. | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
-| [CTI-RCM · Cisco Instruct](<docs/benchmarks.md#test-36>) · 1 model | Matching a reported software flaw to its underlying cause. | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
-| [CyberMetric · Merged](<docs/benchmarks.md#test-37>) · 1 model | Accuracy on 500 security questions. The two studies used different prompts. | [Benchmark paper ↗](<https://arxiv.org/abs/2402.07688>) |
-| [CyberMetric · 70B](<docs/benchmarks.md#test-38>) · 1 model | Accuracy on 500 security questions. The two studies used different prompts. | [Benchmark paper ↗](<https://arxiv.org/abs/2402.07688>) |
-| [Report entities](<docs/benchmarks.md#test-39>) · 1 model | F1 score for finding key details such as affected software in security reports. | [Official results ↗](<https://huggingface.co/cisco-ai/SecureBERT2.0-NER#benchmark-cybersecurity-ner-corpus>) |
+| [CTI-MCQ · BeyondCTI](<docs/benchmarks.md#test-27>) · 3 models<br>GPT-5.4, Gemini 3.5 Flash, BeyondCTI 27B | Choosing the correct answer to questions about threats and incidents. **No ranking.** | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
+| [CTI-RCM · BeyondCTI](<docs/benchmarks.md#test-28>) · 3 models<br>GPT-5.4, Gemini 3.5 Flash, BeyondCTI 27B | Matching a reported software flaw to its underlying cause. **No ranking.** | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
+| [CTI-ATE · BeyondCTI](<docs/benchmarks.md#test-29>) · 3 models<br>GPT-5.4, Gemini 3.5 Flash, BeyondCTI 27B | F1 score for identifying the techniques described in incident reports. **No ranking.** | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
+| [CTI-VSP · BeyondCTI](<docs/benchmarks.md#test-30>) · 3 models<br>GPT-5.4, Gemini 3.5 Flash, BeyondCTI 27B | Average difference between estimated and reference severity scores for software flaws. **Lower is better.** **No ranking.** | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
+| [CTI-MCQA · Cisco Reasoning](<docs/benchmarks.md#test-31>) · 1 model<br>Foundation-Sec-8B-Reasoning | Choosing the correct answer to questions about threats and incidents. | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
+| [CTI-RCM · Cisco Reasoning](<docs/benchmarks.md#test-32>) · 1 model<br>Foundation-Sec-8B-Reasoning | Matching a reported software flaw to its underlying cause. | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
+| [CTI-VSP · Cisco Reasoning](<docs/benchmarks.md#test-33>) · 1 model<br>Foundation-Sec-8B-Reasoning | How close the severity estimate is to the published rating. An exact match scores 1. | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
+| [CTI-Reasoning · Cisco Reasoning](<docs/benchmarks.md#test-34>) · 1 model<br>Foundation-Sec-8B-Reasoning | Drawing conclusions about a threat from evidence in a report. | [Benchmark site ↗](<https://cisco-foundation-ai.github.io/blogs/new-cybersecurity-benchmarks-cti-reasoning-cwe-prediction/>) |
+| [CTI-MCQA · Cisco Instruct](<docs/benchmarks.md#test-35>) · 1 model<br>Foundation-Sec-8B-Instruct | Choosing the correct answer to questions about threats and incidents. | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
+| [CTI-RCM · Cisco Instruct](<docs/benchmarks.md#test-36>) · 1 model<br>Foundation-Sec-8B-Instruct | Matching a reported software flaw to its underlying cause. | [Dataset ↗](<https://huggingface.co/datasets/AI4Sec/cti-bench>) |
+| [CyberMetric · Merged](<docs/benchmarks.md#test-37>) · 1 model<br>Llama Primus Merged | Accuracy on 500 security questions. The two studies used different prompts. | [Benchmark paper ↗](<https://arxiv.org/abs/2402.07688>) |
+| [CyberMetric · 70B](<docs/benchmarks.md#test-38>) · 1 model<br>Primus Nemotron 70B | Accuracy on 500 security questions. The two studies used different prompts. | [Benchmark paper ↗](<https://arxiv.org/abs/2402.07688>) |
+| [Report entities](<docs/benchmarks.md#test-39>) · 1 model<br>SecureBERT 2.0 NER | F1 score for finding key details such as affected software in security reports. | [Official results ↗](<https://huggingface.co/cisco-ai/SecureBERT2.0-NER#benchmark-cybersecurity-ner-corpus>) |
 
 ### AI safeguards
 
 | Benchmark and coverage | What the score measures | Reference |
 | --- | --- | --- |
-| [Prompt Guard · recall](<docs/benchmarks.md#test-40>) · 3 models | Share of unsafe requests caught when one in 100 ordinary messages is flagged by mistake. | [Official results ↗](<https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M#direct-jailbreak-detection-evaluation>) |
-| [Prompt Guard · multilingual](<docs/benchmarks.md#test-41>) · 3 models | How well a filter distinguishes suspicious messages across languages. A score near 1 means clearer separation. | [Official results ↗](<https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M#direct-jailbreak-detection-evaluation>) |
-| [Cyber safeguard robustness](<docs/benchmarks.md#test-46>) · 2 models | Share of test requests that got past the model’s safeguards. **Lower is better.** | [Official results ↗](<https://www.anthropic.com/claude-sonnet-5-5-system-card#page=31>) |
-| [Injection detection](<docs/benchmarks.md#test-42>) · 1 model | F1 score for spotting hidden instructions that try to override a user’s request. | [Official results ↗](<https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2#evaluation-metrics>) |
+| [Prompt Guard · recall](<docs/benchmarks.md#test-40>) · 3 models<br>Prompt Guard 2 86M, Prompt Guard 2 22M, Prompt Guard 86M | Share of unsafe requests caught when one in 100 ordinary messages is flagged by mistake. | [Official results ↗](<https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M#direct-jailbreak-detection-evaluation>) |
+| [Prompt Guard · multilingual](<docs/benchmarks.md#test-41>) · 3 models<br>Prompt Guard 2 86M, Prompt Guard 2 22M, Prompt Guard 86M | How well a filter distinguishes suspicious messages across languages. A score near 1 means clearer separation. | [Official results ↗](<https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M#direct-jailbreak-detection-evaluation>) |
+| [Cyber safeguard robustness](<docs/benchmarks.md#test-46>) · 2 models<br>Claude Opus 5.5, Claude Sonnet 5.5 | Share of test requests that got past the model’s safeguards. **Lower is better.** | [Official results ↗](<https://www.anthropic.com/claude-sonnet-5-5-system-card#page=31>) |
+| [Injection detection](<docs/benchmarks.md#test-42>) · 1 model<br>DeBERTa Injection v2 | F1 score for spotting hidden instructions that try to override a user’s request. | [Official results ↗](<https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2#evaluation-metrics>) |
 
 <!-- /atlas:benchmarks -->
 

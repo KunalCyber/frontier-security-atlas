@@ -1210,8 +1210,63 @@ select {
   margin-top: 6px;
   width: 100%;
 }
-.benchTools label:has(#benchmark) {
-  width: min(427px, 100%);
+.benchmarkFilters .benchPicker {
+  width: min(265px, 100%);
+}
+.benchmarkFilters label:has(#benchmark) {
+  flex: 1 1 300px;
+  max-width: 470px;
+}
+.benchShortcuts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.benchShortcuts > span {
+  margin-right: 4px;
+}
+.benchShortcuts a,
+.benchShortcuts button {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ink);
+  padding: 7px 10px;
+  font-weight: 500;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  text-decoration: none;
+  text-align: left;
+  max-width: 100%;
+}
+.benchShortcuts .labmark {
+  width: 16px;
+  height: 16px;
+}
+.benchShortcuts a > svg {
+  color: var(--accent);
+}
+.benchShortcuts b {
+  font: 550 13px var(--mono);
+}
+.benchShortcuts a:hover,
+.benchShortcuts button:hover,
+.benchShortcuts button[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: var(--track);
+  background: var(--sel);
+}
+.plotRow.benchFocus,
+.rawScores tr.benchFocus {
+  background: var(--sel);
+}
+.benchFocus .model strong {
+  color: var(--accent);
 }
 .benchTools .tabgroup {
   margin-left: auto;
@@ -1946,8 +2001,17 @@ dialog.wide {
   .boardNote {
     font-size: 12px;
   }
-  .benchTools label:has(#benchmark) {
+  .benchmarkFilters .benchPicker,
+  .benchmarkFilters label:has(#benchmark) {
     width: 100%;
+    flex: 0 0 100%;
+    max-width: none;
+  }
+  .benchShortcuts > span {
+    width: 100%;
+  }
+  .benchShortcuts a, .benchShortcuts button {
+    min-height: 36px;
   }
   .benchTools .tabgroup {
     margin-left: 0;

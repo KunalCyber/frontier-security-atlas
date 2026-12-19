@@ -4,7 +4,7 @@
 module.exports = function readme(source, data) {
   const {
     models, benchmarks, decisionList, blueApplications, projects, testingProjects, aiTestProjects,
-    commercialTests, modifiedProviders, reviewed, featured, link, table, program, modelResult,
+    commercialTests, modifiedProviders, reviewed, featured, link, table, program, modelResult, benchmarkUrl,
   } = data
   const tools = testingProjects.length + projects.length + aiTestProjects.length
   const tested = new Set(benchmarks.flatMap(b => Object.keys(b.values)))
@@ -121,9 +121,14 @@ module.exports = function readme(source, data) {
     const count = Object.keys(b.values).length
     const study = link(b.test, 'docs/benchmarks.md#test-' + b.guideId)
     if (!groups.has(b.area)) groups.set(b.area, [])
-    groups.get(b.area).push({ count, cells: [study + ' · ' + count + (count === 1 ? ' model' : ' models'), meaning + note, link(b.referenceLabel + ' ↗', b.website)] })
+    const names = count <= 3 ? '<br>' + models.filter(m => b.values[m.id] != null).map(m => m.name).join(', ') : ''
+    const title = study + ' · ' + count + (count === 1 ? ' model' : ' models') + names
+    groups.get(b.area).push({ count, cells: [title, meaning + note, link(b.referenceLabel + ' ↗', b.website)] })
   })
+  const otherModels = models.filter(m => tested.has(m.id) && benchmarks[0].values[m.id] == null).slice(0, 3)
   section('benchmarks', [
+    '**[Results by model](docs/benchmarks.md#results-by-model)** · ' +
+      otherModels.map(m => link(m.name, benchmarkUrl + m.id)).join(' · '),
     'The Atlas covers **' + results + ' results across ' + benchmarks.length + ' tests and scoring methods**. ' +
       'Open a test for scores and limitations. The reference links to the benchmark, dataset or original study. Compare scores only within a single ranked test.',
     '**Higher is better unless marked otherwise.** An F1 score balances missed cases against false alarms.',

@@ -129,6 +129,68 @@ const { launch, portable } = require('./session.cjs')
       })
       assert(verify, 'Chart ' + i)
     }
+    await nav('benchmarks')
+    // The default leaderboard is one study. Models evaluated elsewhere must be discoverable.
+    const goMythos = '.benchShortcuts [href="#benchmarks/model/mythos"]'
+    assert(await $(goMythos).isVisible())
+    await click(goMythos)
+    await p.waitForSelector('.benchFocus [data-info="mythos"]')
+    assert.equal(await $('#benchmarkModel').inputValue(), 'mythos')
+    assert.equal(await $('#benchmark option').count(), 2)
+    assert.match(await $('.benchFocus').innerText(), /89\.6%/)
+    await $('.benchShortcuts button').filter({ hasText: 'CyScenarioBench' }).click()
+    assert.match(await $('.benchFocus').innerText(), /76\.3%/)
+    assert.match(await $('.board').innerText(), /unranked/i)
+    assert.equal(await p.evaluate(() => location.hash), '#benchmarks/model/mythos/17')
+    await p.reload()
+    await p.waitForSelector('.benchFocus [data-info="mythos"]')
+    assert.match(await $('.benchFocus').innerText(), /76\.3%/)
+    await click('[data-mode=data]')
+    assert.match(await $('.rawScores tr.benchFocus').innerText(), /76\.3%/)
+    await click('[data-mode=chart]')
+    await select('#benchmarkModel', '')
+    await click('[data-category="AI safeguards"]')
+    await $('#find').fill('Mythos')
+    assert.equal(await $('#benchmark option').count(), 2)
+    assert.equal(await $('.board h2').textContent(), 'CVE Rediscovery')
+    await $('#find').fill('Mythos 5.1')
+    assert.match(await $('.benchFocus').innerText(), /78\.3%/)
+    await $('#find').fill('')
+    const verified = await p.evaluate(() => {
+      const choose = (selector, value) => {
+        const el = document.querySelector(selector)
+        el.value = value
+        el.dispatchEvent(new Event('change', { bubbles: true }))
+      }
+      let results = 0
+      for (const m of catalog) {
+        choose('#benchmarkModel', m.id)
+        const studies = benchmarks.filter(b => b.values[m.id] != null)
+        const picker = document.querySelector('#benchmark')
+        const mismatch = msg => { throw Error(m.name + ' · ' + msg) }
+        if (!studies.length) {
+          if (picker || document.querySelector('[data-act=csv],.board') ||
+              !document.querySelector('.blank').textContent.includes(m.name)) mismatch('no evidence')
+          continue
+        }
+        if (picker.options.length !== studies.length || benchmarks[activeBench] !== featured.get(m.id).test)
+          mismatch('coverage')
+        for (const study of studies) {
+          choose('#benchmark', benchmarks.indexOf(study))
+          const selected = document.querySelector('.plotRow.benchFocus')
+          if (benchmarks[activeBench] !== study || selected?.querySelector('.model')?.dataset.info !== m.id ||
+              selected.querySelector('b').textContent !== score(study, m.id)) mismatch(study.test)
+          results++
+        }
+      }
+      return [catalog.length, results, numberScores]
+    })
+    assert.equal(verified[1], verified[2])
+    console.log('Model lookup verified for', verified[0], 'models and', verified[1], 'results.')
+    await select('#benchmarkModel', 'm5nano')
+    await act('clear')
+    assert.equal(await $('#benchmark option').count(), N)
+    assert.equal(await $('#benchmarkModel').inputValue(), '')
     await click('[data-category="AI safeguards"]')
     await click('[data-category="Threat intelligence"]')
     await click('[data-category=""]')

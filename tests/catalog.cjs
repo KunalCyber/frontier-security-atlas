@@ -127,6 +127,17 @@ const sections = Array.from(readme.matchAll(/^## (.+)$/gm), match => match[1].tr
 assert.deepEqual(sections.slice(0, 4), ['Directory', 'Model Index', 'Access programs', 'Security toolkit'])
 const accessSection = readme.split('## Access programs')[1].split('## Security toolkit')[0]
 assert.match(accessSection, /### Program Finder[\s\S]+### Applications[\s\S]+### Partnerships and cloud access/)
+const benchmarkGuide = read('../docs/benchmarks.md').split('## Results by model')[1].split('<a name=')[0]
+assert(readme.includes('[Results by model](docs/benchmarks.md#results-by-model)'))
+for (const m of catalog) {
+  const href = 'https://frontiersecurityatlas.pages.dev/#benchmarks/model/' + m.id
+  const row = benchmarkGuide.split('\n').find(line => line.includes('](<' + href + '>)'))
+  assert(row && row.includes(m.name), m.name)
+  const studies = benchmarks.filter(b => b.values[m.id] != null)
+  assert.equal(row.split('](#test-').length - 1, studies.length, m.name)
+  for (const b of studies)
+    assert(row.includes('[' + b.test + '](#test-' + b.guideId + ') ' + b.values[m.id] + b.unit), m.name)
+}
 const cisco = benchmarks.find(b => b.test === 'CTI-VSP · Cisco Reasoning')
 assert(!cisco.lower && cisco.max === 1 && cisco.metric.includes('similarity'))
 assert(benchmarks.find(b => b.test === 'CTI-VSP · BeyondCTI').lower)

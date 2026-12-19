@@ -81,8 +81,19 @@ guide('weights', 'Open-weight models',
     [link(m.name, m.modelPage || m.source), m.focus, m.license],
   )),
 )
+const benchmarkUrl = 'https://frontiersecurityatlas.pages.dev/#benchmarks/model/'
+function modelStudies(m) {
+  const primary = featured.get(m.id)?.test
+  const studies = benchmarks.filter(b => b.values[m.id] != null)
+  studies.sort((a, b) => Number(b === primary) - Number(a === primary))
+  if (!studies.length) return 'No verified result for this version'
+  return studies.map(b => '[' + b.test + '](#test-' + b.guideId + ') ' + score(b, m.id)).join('<br>')
+}
 guide('benchmarks', 'Benchmarks',
   'One study may publish several measurements. Check the task, version and scoring method before using a score in a decision.',
+  '## Results by model',
+  'Open a model for its charts or select a test for the full results and original source. Compare scores only within the same ranked test.',
+  table(['Model', 'Verified results'], models.map(m => [link(m.name, benchmarkUrl + m.id), modelStudies(m)])),
   ...benchmarks.map(b => {
     const entries = Object.entries(b.values)
     if (!b.unranked) entries.sort((a, c) => (b.lower ? 1 : -1) * (a[1] - c[1]))
@@ -91,7 +102,7 @@ guide('benchmarks', 'Benchmarks',
     if (b.source !== b.website) refs.push(link(b.publisher + ' report ↗', b.source))
     return ['<a name="test-' + b.guideId + '"></a>', '## ' + b.test, b.metric + ' · ' + order,
       table(['Model', 'Score'], entries.map(([id]) => [names.get(id), score(b, id)])),
-      b.limit, refs.join(' · ')].join('\n\n')
+      b.limit, refs.join(' · ') + ' · [Back to models](#results-by-model)'].join('\n\n')
   }),
 )
 function describe(d) {
@@ -140,6 +151,6 @@ const readme = require('./readme.cjs')
 const source = fs.readFileSync(path.join(root, 'README.md'), 'utf8').replaceAll('\r\n', '\n')
 save('README.md', readme(source, {
   models, benchmarks, decisionList, blueApplications, projects, testingProjects, aiTestProjects,
-  commercialTests, modifiedProviders, reviewed, featured, link, table, program, modelResult,
+  commercialTests, modifiedProviders, reviewed, featured, link, table, program, modelResult, benchmarkUrl,
 }))
 console.log((check ? 'Verified' : 'Generated') + ' the README and seven GitHub guides for ' + reviewed)

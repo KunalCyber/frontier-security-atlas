@@ -94,6 +94,7 @@ let category = '',
   testArea = '',
   pendingSearch = ''
 let activeBench = 0,
+  benchModel = '',
   pinned = null,
   inspected = '',
   collapsed = false
@@ -118,6 +119,10 @@ const ruleTitle = (s, extra = '') => `<div class="ruleTitle"><h2>${s}</h2>${extr
 const noData = () => blank('No matching results')
 function currentRoute() {
   if (activeGuide()) return { page: 'access' }
+  const model = /^#benchmarks\/model\/([a-zA-Z0-9_-]+)(?:\/(\d+))?$/.exec(location.hash)
+  if (model && byId(model[1])) return { page: 'benchmarks', model: model[1], test: model[2] }
+  const test = /^#benchmarks\/test\/(\d+)$/.exec(location.hash)
+  if (test) return { page: 'benchmarks', test: test[1] }
   const filter = /^#platforms\/(open|paid)$/.exec(location.hash)
   if (filter) return { page: 'platforms', filter: filter[1] }
   const page = location.hash.slice(1)
@@ -259,6 +264,7 @@ function reset() {
   collection = ''
   testArea = ''
   category = ''
+  benchModel = ''
 }
 function enter() {
   if (panel.open) panel.close()
@@ -267,8 +273,13 @@ function enter() {
   menu(false)
   const route = currentRoute()
   section = route.page
-  if (section === 'benchmarks') view = 'chart'
   reset()
+  if (section === 'benchmarks') {
+    view = 'chart'
+    benchModel = route.model || ''
+    const study = benchmarks.findIndex(b => b.guideId === Number(route.test))
+    activeBench = study < 0 ? preferredBenchmark(benchModel) : study
+  }
   collection = route.filter || ''
   partnerTab = false
   find.value = pendingSearch
@@ -279,7 +290,7 @@ function enter() {
     risk: 'Find provider',
     repos: 'Find project',
     platforms: 'Find platform',
-    benchmarks: 'Find tests',
+    benchmarks: 'Model or test',
     access: 'Find program',
     weights: 'Find weights',
     saved: 'Find saved',
@@ -287,7 +298,8 @@ function enter() {
   find.placeholder = hint[section] || 'Search'
   find.setAttribute(
     'aria-label',
-    section === 'models' ? 'Search models, providers, platforms and projects' : find.placeholder,
+    section === 'models' ? 'Search models, providers, platforms and projects'
+      : section === 'benchmarks' ? 'Find a model or test' : find.placeholder,
   )
   $('.search').hidden = section === 'methodology'
   document.title = pages[section][2] + ' · Frontier Security Atlas'
@@ -699,12 +711,35 @@ const studyIntro = {
 }
 const explainMetric = (b) =>
   studyIntro[b.test] || studyIntro[b.short] || studyIntro[b.test.split(' · ')[0]] || b.metric
+// A model narrows the available studies. Keep each study's original comparison group.
+function preferredBenchmark(id) {
+  return id ? benchmarks.indexOf(featured.get(id)?.test) : 0
+}
+function modelForQuery() {
+  const query = norm(find.value)
+  if (!query) return ''
+  const exact = catalog.find(m => norm(m.name) === query)
+  if (exact) return exact.id
+  const matches = catalog.filter(m => norm(m.name).includes(query))
+  return matches.length === 1 && query.length >= 4 ? matches[0].id : ''
+}
+function benchPath(id, b) {
+  if (!id) return b ? '#benchmarks/test/' + b.guideId : '#benchmarks'
+  const path = '#benchmarks/model/' + id
+  return b && b !== featured.get(id)?.test ? path + '/' + b.guideId : path
+}
+function updateBenchPath(b) {
+  const hash = benchPath(benchModel, b)
+  if (location.hash !== hash) history.replaceState(null, '', hash)
+}
 function browseBench() {
+  const id = benchModel || modelForQuery()
   return benchmarks
     .map((b, i) => ({ b, i }))
     .filter(
       ({ b }) =>
         (!category || b.area === category) &&
+        (!id || b.values[id] != null) &&
         includes(
           b.test,
           b.area,
@@ -733,23 +768,56 @@ function benchmarkLinks(b) {
   const report = b.website === b.source ? '' : link(b.source, b.publisher + ' report')
   return `<span class="benchmarkLinks">${link(b.website, b.referenceLabel)}${report}</span>`
 }
+const benchmarkOptions = { '': 'All models' }
+for (const m of catalog.slice().sort((a, b) => compareNames(a.name, b.name))) {
+  const n = coverage(m).length
+  benchmarkOptions[m.id] = m.name + (n ? ' (' + n + ')' : ' · No result')
+}
+function benchShortcuts(b, id, eligible) {
+  if (id) {
+    if (eligible.length < 2 || eligible.length > 3) return ''
+    const buttons = eligible.map(({ b: study, i }) =>
+      `<button data-test="${i}" aria-pressed="${b === study}">${testLabel(study)} <b>${score(study, id)}</b></button>`,
+    )
+    return `<div class="benchShortcuts"><span>Results by test</span>${buttons.join('')}</div>`
+  }
+  if (category || find.value.trim()) return ''
+  const other = catalog.filter(m => featured.has(m.id) && b.values[m.id] == null)
+    .sort(featuredOrder).slice(0, 3)
+  if (!other.length) return ''
+  return `<div class="benchShortcuts"><span>On other tests</span>${other.map(m =>
+    `<a href="${benchPath(m.id)}">${logo(m)}${esc(m.name)}${icon('chevron-right', 14)}</a>`,
+  ).join('')}</div>`
+}
 function tests() {
-  const eligible = browseBench().sort((a, c) => resultsCount(c.b) - resultsCount(a.b) || a.i - c.i)
+  const id = benchModel || modelForQuery()
+  const preferred = preferredBenchmark(id)
+  const eligible = browseBench().sort((a, c) =>
+    Number(c.i === preferred) - Number(a.i === preferred) ||
+    Number(!!a.b.unranked) - Number(!!c.b.unranked) || resultsCount(c.b) - resultsCount(a.b) || a.i - c.i,
+  )
   const categoryTabs = `<div class="tabs">${tabs('category', [['', 'All tests'], ...Array.from(new Set(benchmarks.map((b) => b.area)), (x) => [x, x])], category)}</div>`
-  if (!eligible.length) return categoryTabs + noData()
+  const picker = `<div class="benchTools benchmarkFilters"><label class="benchPicker">Model<select id="benchmarkModel">${options(benchmarkOptions, id)}</select></label>`
+  if (!eligible.length) {
+    const message = !id ? 'No matching evaluations' : coverage(byId(id)).length
+      ? 'No matching tests for ' + esc(byId(id).name) + ' with these filters.'
+      : 'No verified benchmark result for ' + esc(byId(id).name) + ' in the Atlas yet.'
+    return categoryTabs + picker + '</div>' + blank(message, 'clear', 'Show all evaluations')
+  }
   if (!eligible.some((x) => x.i === activeBench)) activeBench = eligible[0].i
   const b = benchmarks[activeBench],
     data = boardData(b),
     ranked = !b.unranked && data.length > 1
+  const focusId = id
   const barList = data
     .map(([id, val], i) => {
       const m = byId(id),
         rank = ranked ? String(data.findIndex((row) => row[1] === val) + 1).padStart(2, '0') : '–'
-      return `<div class="plotRow"><span class="position">${rank}</span>${title(m)}<div class="plotScale"><svg aria-hidden="true" width="${(100 * val) / b.max}%" class="bar ${rank === '01' ? 'lead' : ''}"></svg></div><b>${score(b, id)}</b></div>`
+      return `<div class="plotRow${id === focusId ? ' benchFocus' : ''}"><span class="position">${rank}</span>${title(m)}<div class="plotScale"><svg aria-hidden="true" width="${(100 * val) / b.max}%" class="bar ${rank === '01' ? 'lead' : ''}"></svg></div><b>${score(b, id)}</b></div>`
     })
     .join('')
   const axis = [0, 0.25, 0.5, 0.75, 1].map((n) => `<span>${n * b.max}${b.unit}</span>`).join('')
-  return `${categoryTabs}<div class="categoryIntro"><strong>${b.area}</strong><span>${areaIntro[b.area]}</span></div><div class="benchTools"><label>Evaluation<select id="benchmark">${eligible.map(({ b: opt, i }) => `<option value="${i}" ${i === activeBench ? 'selected' : ''}>${testLabel(opt)} · ${opt.publisher} (${resultsCount(opt)})</option>`).join('')}</select></label>
+  return `${categoryTabs}<div class="categoryIntro"><strong>${b.area}</strong><span>${areaIntro[b.area]}</span></div>${picker}<label>Evaluation<select id="benchmark">${eligible.map(({ b: opt, i }) => `<option value="${i}" ${i === activeBench ? 'selected' : ''}>${testLabel(opt)} · ${opt.publisher} (${resultsCount(opt)})</option>`).join('')}</select></label>
  ${tabs(
    'mode',
    [
@@ -758,13 +826,14 @@ function tests() {
    ],
    view,
  )}</div>
+ ${benchShortcuts(b, id, eligible)}
  <article class="board"><div class="recordHead"><div><h2>${testLabel(b)}</h2></div>${benchmarkLinks(b)}</div>
  <span class="sourceKind">${benchmarkKind(b)}</span><p class="testMeaning">${explainMetric(b)}</p>
  <div class="muted">${b.short === 'CWE-bench v2' ? (b.measure === 'Pass@1' ? 'Chance of success in one attempt (Pass@1)' : 'Solved at least once in four attempts (Pass@4)') + ' · 250 tasks' : b.metric} · ${scoresLabel(b)} · ${data.length} ${data.length === 1 ? 'result' : 'results'}</div>
 
- ${view === 'chart' ? `<div class="plot" role="group" aria-label="${b.test} ${b.metric}"><div class="plotRow tickrow" aria-hidden="true"><span>${ranked ? '#' : ''}</span>${stamp('MODEL')}<div class="scaleLabels">${axis}</div>${stamp('SCORE')}</div>${barList}</div>` : `<table class="rawScores"><thead><tr><th>Model</th><th>${b.harnesses ? 'Harness' : 'Delivery'}</th><th>Score</th></tr></thead><tbody>${data.map(([id]) => `<tr><th scope="row">${title(byId(id))}</th><td>${b.harnesses?.[id] || byId(id).delivery}</td><td>${score(b, id)}</td></tr>`).join('')}</tbody></table>`}
+ ${view === 'chart' ? `<div class="plot" role="group" aria-label="${b.test} ${b.metric}"><div class="plotRow tickrow" aria-hidden="true"><span>${ranked ? '#' : ''}</span>${stamp('MODEL')}<div class="scaleLabels">${axis}</div>${stamp('SCORE')}</div>${barList}</div>` : `<table class="rawScores"><thead><tr><th>Model</th><th>${b.harnesses ? 'Harness' : 'Delivery'}</th><th>Score</th></tr></thead><tbody>${data.map(([id]) => `<tr class="${id === focusId ? 'benchFocus' : ''}"><th scope="row">${title(byId(id))}</th><td>${b.harnesses?.[id] || byId(id).delivery}</td><td>${score(b, id)}</td></tr>`).join('')}</tbody></table>`}
  <div class="boardNote">${icon('info', 17)}<p>${b.limit}</p></div></article>
- ${ruleTitle('Explore evaluations', stamp(eligible.length + ' TESTS'))}<div class="explore">${eligible.map(({ b: opt, i }) => `<button class="study" data-test="${i}" aria-pressed="${i === activeBench}"><span><strong>${testLabel(opt)}</strong><small>${opt.publisher} · ${Object.keys(opt.values).length} ${Object.keys(opt.values).length === 1 ? 'result' : 'results'}</small></span>${icon('chevron-right', 16)}</button>`).join('')}</div>`
+ ${ruleTitle(id ? 'Results for ' + esc(byId(id).name) : 'Explore evaluations', stamp(eligible.length + (eligible.length === 1 ? ' TEST' : ' TESTS')))}<div class="explore">${eligible.map(({ b: opt, i }) => `<button class="study" data-test="${i}" aria-pressed="${i === activeBench}"><span><strong>${testLabel(opt)}</strong><small>${opt.publisher} · ${id ? score(opt, id) : resultsCount(opt) <= 3 ? Object.keys(opt.values).map(key => esc(byId(key).name)).join(', ') : resultsCount(opt) + ' results'}</small></span>${icon('chevron-right', 16)}</button>`).join('')}</div>`
 }
 function downloadCSV() {
   const b = benchmarks[activeBench]
@@ -1577,8 +1646,19 @@ document.addEventListener('change', (e) => {
     redrawFocus('#metric')
     return
   }
+  if (el.id === 'benchmarkModel') {
+    benchModel = el.value
+    activeBench = preferredBenchmark(benchModel)
+    category = ''
+    find.value = ''
+    closeDetails(false)
+    updateBenchPath()
+    redrawFocus('#benchmarkModel')
+    return
+  }
   if (el.id === 'benchmark') {
     activeBench = Number(el.value)
+    if (!find.value) updateBenchPath(benchmarks[activeBench])
     redrawFocus('#benchmark')
   }
   if (el.id === 'testArea') {
@@ -1618,13 +1698,19 @@ function handleViews(d) {
   if ('test' in d) {
     const i = Number(d.test)
     panel.close()
-    category = ''
-    find.value = ''
-    activeBench = i
+    const b = benchmarks[i]
+    const modelId = inspected && b.values[inspected] != null ? inspected : ''
     closeDetails(false)
     if (section !== 'benchmarks') {
-      location.hash = 'benchmarks'
+      location.hash = benchPath(modelId, b)
     } else {
+      if (!browseBench().some(entry => entry.i === i)) {
+        category = ''
+        find.value = ''
+        benchModel = modelId
+      }
+      activeBench = i
+      if (!find.value) updateBenchPath(b)
       draw()
       window.scrollTo(0, 0)
       $('#benchmark')?.focus({ preventScroll: true })
@@ -1634,7 +1720,8 @@ function handleViews(d) {
     redrawFocus(`[data-mode="${view}"]`)
   } else if ('category' in d) {
     category = d.category
-    activeBench = 0
+    activeBench = preferredBenchmark(benchModel || modelForQuery())
+    updateBenchPath()
     redrawFocus(`[data-category="${category}"]`)
   } else if ('access' in d) {
     programLab = ''
@@ -1740,6 +1827,10 @@ document.addEventListener('click', (e) => {
         break
       case 'clear':
         reset()
+        if (section === 'benchmarks') {
+          activeBench = 0
+          updateBenchPath()
+        }
         if (section === 'platforms') setCollection('')
         draw()
         main.focus()
@@ -1776,6 +1867,13 @@ document.addEventListener('click', (e) => {
 })
 find.addEventListener('input', () => {
   clearGuideHash()
+  if (section === 'benchmarks') {
+    benchModel = ''
+    const id = modelForQuery()
+    if (category && find.value.trim() && catalog.some(m => includes(m.name))) category = ''
+    activeBench = preferredBenchmark(id)
+    updateBenchPath()
+  }
   sorting = null
   draw({ searchOnly: true })
 })
