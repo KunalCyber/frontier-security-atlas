@@ -27,7 +27,7 @@ const { launch, portable } = require('./session.cjs')
         await p.evaluate(() =>
           [
             ...document.querySelectorAll(
-              '#pageTitle,#pageTitle h1,main,.workspace,.results,.catalog,.board,dialog[open],#inspect:not([hidden]),body',
+              '#top,#pageTitle,#pageTitle h1,main,.workspace,.results,.catalog,.board,dialog[open],#inspect:not([hidden]),body',
             ),
           ]
             .filter((e) => e.scrollWidth > e.clientWidth + 2)
@@ -50,6 +50,10 @@ const { launch, portable } = require('./session.cjs')
     }
     assert.equal(await first(), 'titanium')
     assert.equal(await $('#top .date').textContent(), 'Last updated ' + (await p.evaluate(() => date)))
+    assert.deepEqual(await $('.profiles a').evaluateAll((links) => links.map((a) => a.href)), [
+      'https://github.com/KunalCyber',
+      'https://www.linkedin.com/in/kunal-rk',
+    ])
     let models = await $('tr[data-row]').evaluateAll((es) => es.map((e) => e.dataset.row))
     assert(
       models.indexOf('astra63') > models.indexOf('fable52') &&
@@ -350,6 +354,9 @@ const { launch, portable } = require('./session.cjs')
     await nav('models')
     for (const width of [320, 390, 640, 641, 768, 920, 951, 1024, 1239, 1240, 1366, 1440, 1920]) {
       await p.setViewportSize({ width, height: 860 })
+      const location = width <= 950 ? '#bottom .navUpdated' : '#top .date'
+      await p.waitForSelector(location + ' + .profiles', { state: 'attached' })
+      assert.equal(await $('.profiles').isVisible(), width > 950)
       await ensure()
       await click('[data-info=titanium]')
       await ensure()
@@ -372,7 +379,10 @@ const { launch, portable } = require('./session.cjs')
           'weights',
           'models',
         ]) {
-          if (width <= 950) await click('#menu')
+          if (width <= 950) {
+            await click('#menu')
+            assert(await $('.profiles').isVisible())
+          }
           await nav(section)
           await ensure()
           if (section === 'access') {
@@ -382,6 +392,7 @@ const { launch, portable } = require('./session.cjs')
         }
     }
     await click('#menu')
+    assert(await $('#top .profiles').isVisible())
     await click('#smallSearch')
     await $('#find').fill('Gemini Titanium')
     await count(1)

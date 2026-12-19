@@ -478,7 +478,8 @@ const commercialTests = [
     task: 'Cloud safety scans',
     service:
       'Scores safety risks across models and apps in Foundry. A shared scorecard helps reviewers see which risk categories need work.',
-    url: 'https://learn.microsoft.com/en-us/azure/foundry/concepts/ai-red-teaming-agent',
+    url: 'https://ai.azure.com/',
+    overview: 'https://learn.microsoft.com/en-us/azure/foundry/concepts/ai-red-teaming-agent',
     price: 'Azure service',
     cost: 'Confirm availability and charges for your region and model deployments.',
     kind: 'Hosted or enterprise',
@@ -489,7 +490,8 @@ const commercialTests = [
     task: 'Release governance',
     service:
       'Centralizes test policies and reports for several engineering teams. Compare releases against a common standard, including on a private deployment.',
-    url: 'https://www.promptfoo.dev/pricing/',
+    url: 'https://www.promptfoo.dev/red-teaming/',
+    priceUrl: 'https://www.promptfoo.dev/pricing/',
     price: 'Enterprise quote',
     cost: 'Custom testing limits. On-premises deployment is a separate option.',
     kind: 'Hosted or enterprise',
@@ -623,7 +625,8 @@ const commercialTests = [
     task: 'Independent review',
     service:
       'Combines security testing and expert assessment of a deployed AI application. Useful when a launch decision needs outside review.',
-    url: 'https://docs.lakera.ai/red',
+    url: 'https://www.lakera.ai/ai-red-teaming',
+    overview: 'https://docs.lakera.ai/red',
     price: 'Scoped assessment',
     cost: 'Confirm the scope of the assessment and whether follow-up testing is included.',
     kind: 'Expert assessment',
@@ -634,7 +637,8 @@ const commercialTests = [
     task: 'Multimodal testing',
     service:
       'Assesses text, voice and image interactions across customer channels such as messaging apps. Includes recommendations for fixing failures.',
-    url: 'https://splx.ai/pricing',
+    url: 'https://splx.ai/',
+    priceUrl: 'https://splx.ai/pricing',
     price: 'Professional quote',
     cost: 'The listed plan includes 2,000 credits per month. Extra credits are available.',
     kind: 'Hosted or enterprise',

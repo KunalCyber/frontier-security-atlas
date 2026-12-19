@@ -1,10 +1,10 @@
 {
   "name": "frontier-security-atlas",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Local checks for the static Frontier Security Atlas",
   "scripts": {
-    "test": "node tests/access.cjs && node tests/catalog.cjs",
+    "test": "node tests/access.cjs && node tests/catalog.cjs && node scripts/guides.cjs --check",
     "test:browser": "node tests/browser.cjs && node tests/regression.cjs",
     "test:pdf": "node tests/exports.cjs",
     "test:all": "npm test && npm run test:browser && npm run test:pdf"

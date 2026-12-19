@@ -17,7 +17,7 @@ Review the license, hosting costs and restrictions on commercial use before choo
 | [Primus Nemotron 70B](<https://huggingface.co/trend-cybertron/Llama-Primus-Nemotron-70B-Instruct>) | Threat intelligence | MIT + upstream terms |
 | [Llama Primus Merged](<https://huggingface.co/trend-cybertron/Llama-Primus-Merged>) | Threat intelligence | MIT + upstream terms |
 | [DeepSeek V4.1 Flash · 1017](<https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017>) | General model | MIT |
-| [Mistral Large 4](<https://docs.mistral.ai/inference/pricing>) | General model | Mistral Ecosystem Open Weight License |
+| [Mistral Large 4](<https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B>) | General model | Mistral Ecosystem Open Weight License |
 | [Qwen3 32B](<https://huggingface.co/Qwen/Qwen3-32B>) | General model | Apache 2.0 |
 | [Qwen3 8B](<https://huggingface.co/Qwen/Qwen3-8B>) | General model | Apache 2.0 |
 | [GLM 5.2](<https://huggingface.co/zai-org/GLM-5.2>) | General model | MIT |
@@ -26,9 +26,9 @@ Review the license, hosting costs and restrictions on commercial use before choo
 | [DeBERTa Injection v2](<https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2>) | AI safeguards | Apache 2.0 |
 | [SecureBERT 2.0 NER](<https://huggingface.co/cisco-ai/SecureBERT2.0-NER>) | Text analysis | Apache 2.0 |
 | [Prompt Guard 86M](<https://huggingface.co/meta-llama/Prompt-Guard-86M>) | AI safeguards | Llama 3.1 |
-| [DeepSeek V4.1 Flash · 1214](<https://api-docs.deepseek.com/quick_start/pricing/>) | General model | MIT |
-| [Mistral 5 Flash](<https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview>) | General model | Mistral Ecosystem Open Weight License |
-| [Mistral 5 Nano](<https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview>) | General model | Mistral Ecosystem Open Weight License |
+| [DeepSeek V4.1 Flash · 1214](<https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214>) | General model | MIT |
+| [Mistral 5 Flash](<https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview>) | General model | Mistral Ecosystem Open Weight License |
+| [Mistral 5 Nano](<https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview>) | General model | Mistral Ecosystem Open Weight License |
 | [Lily Cybersecurity 7B v0.2](<https://huggingface.co/segolilylabs/Lily-Cybersecurity-7B-v0.2>) | Security research | Apache 2.0 |
 | [SecureBERT 2.0 Base](<https://huggingface.co/cisco-ai/SecureBERT2.0-base>) | Text analysis | Apache 2.0 |
 

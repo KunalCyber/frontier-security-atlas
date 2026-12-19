@@ -19,7 +19,7 @@ function text(value) {
   return String(value).replaceAll('|', '&#124;').replace(/\s+/g, ' ').trim()
 }
 function link(label, url) {
-  if (!/^(https:\/\/|[a-z]+\.md#)/.test(url) || /[<>\s]/.test(url)) throw Error('Check link ' + url)
+  if (!/^(https:\/\/|(?:docs\/)?[a-z]+\.md#)/.test(url) || /[<>\s]/.test(url)) throw Error('Check link ' + url)
   return '[' + text(label) + '](<' + url + '>)'
 }
 function table(labels, rows) {
@@ -27,38 +27,53 @@ function table(labels, rows) {
     '| ' + row.map(text).join(' | ') + ' |',
   ).join('\n')
 }
+const check = process.argv.includes('--check')
+function save(file, output) {
+  if (/\[object Object\]|\bundefined\b/.test(output)) throw Error('Invalid entry in ' + file)
+  const target = path.join(root, file)
+  if (check) {
+    if (fs.readFileSync(target, 'utf8').replaceAll('\r\n', '\n') !== output)
+      throw Error(file + ' is out of date. Run node scripts/guides.cjs')
+  } else fs.writeFileSync(target, output)
+}
 function guide(file, heading, ...blocks) {
   const sections = [
     '[← Frontier Security Atlas](../README.md) · Last updated ' + reviewed,
     '# ' + heading, ...blocks, '[Back to the Atlas](../README.md)',
   ]
-  const output = sections.join('\n\n') + '\n'
-  if (/\[object Object\]|\bundefined\b/.test(output)) throw Error('Invalid entry in ' + file)
-  fs.writeFileSync(path.join(root, 'docs', file + '.md'), output)
+  save('docs/' + file + '.md', sections.join('\n\n') + '\n')
 }
 const models = catalog.slice().sort(featuredOrder)
 const names = new Map(models.map(m => [m.id, m.name]))
 const rate = n => n == null ? '—' : '$' + n.toLocaleString('en-US', { maximumFractionDigits: 5 })
 const score = (b, id) => String(b.values[id]) + b.unit
 const program = id => decisionList.find(d => d.id === id)
-const guideLink = d => link(d.name, 'access.md#' + d.id.toLowerCase())
+function modelResult(m, prefix = '') {
+  const match = featured.get(m.id)
+  if (!match) return ''
+  return link(match.label, prefix + 'benchmarks.md#test-' + benchmarks.indexOf(match.test)) +
+    ' · ' + score(match.test, m.id)
+}
+function accessLinks(m) {
+  const d = program(m.route)
+  const links = []
+  if (d) links.push(link(d.name, 'access.md#' + d.id.toLowerCase()), link(d.action, d.link))
+  if (m.license) links.push(link(m.gated ? 'Request weights' : 'Open weights', m.modelPage || m.source))
+  return links.join(' · ') || m.delivery
+}
 
 guide('models', 'Model Index',
   'Prices are USD per million uncached text tokens. A dash means the Atlas has no verified figure. Check each model’s source for service tiers and long-context rates.',
   'Order reflects editorial judgment about usefulness for security work. Compare results only within the [same evaluation](benchmarks.md).',
   table(['Model', 'Lab', 'Input', 'Output', 'Selected result', 'Access'], models.map(m => {
-    const match = featured.get(m.id)
-    const route = program(m.route)
-    const result = match ? link(match.label, 'benchmarks.md#test-' + benchmarks.indexOf(match.test)) +
-      ' · ' + score(match.test, m.id) : '—'
-    const access = m.license ? '[Open weights](weights.md)' : route ? guideLink(route) : m.delivery
-    return [link(m.name, m.source), labs[m.lab], rate(m.rates?.[0]), rate(m.rates?.[1]), result, access]
+    return [link(m.name, m.source), labs[m.lab], rate(m.rates?.[0]), rate(m.rates?.[1]),
+      modelResult(m) || '—', accessLinks(m)]
   })),
 )
 guide('weights', 'Open-weight models',
   'Review the license, hosting costs and restrictions on commercial use before choosing a model.',
   table(['Model', 'Purpose', 'Terms'], models.filter(m => m.license).map(m =>
-    [link(m.name, m.source), m.focus, m.license],
+    [link(m.name, m.modelPage || m.source), m.focus, m.license],
   )),
 )
 guide('benchmarks', 'Benchmarks',
@@ -103,11 +118,20 @@ guide('testing', 'AI security testing',
   '## Open source',
   table(['Tool', 'What it evaluates', 'Operating costs'], aiTestProjects.map(p => [link(p.name, p.url), p.service, p.cost])),
   '## Commercial platforms and services',
-  table(['Platform', 'What it evaluates', 'Pricing'], commercialTests.map(p => [link(p.name, p.url), p.service, p.cost])),
+  table(['Platform', 'What it evaluates', 'Pricing'], commercialTests.map(p => [
+    link(p.name, p.url), p.service + (p.overview ? ' ' + link('Guide', p.overview) : ''),
+    p.cost + (p.priceUrl ? ' ' + link('Pricing', p.priceUrl) : ''),
+  ])),
 )
 guide('providers', 'Abliterated models',
   'These providers describe models modified to refuse fewer requests. Changes to safeguards can affect risk, compliance and the controls needed before deployment. Check provider claims and pricing before relying on them.',
   table(['Provider', 'Published offer', 'Price basis', 'Review question'],
-    modifiedProviders.map(p => [p.name, p.service, p.price, p.review])),
+    modifiedProviders.map(p => [link(p.name, p.url), p.service, p.price + ' · ' + p.basis, p.review])),
 )
-console.log('Generated seven GitHub guides for ' + reviewed)
+const readme = require('./readme.cjs')
+const source = fs.readFileSync(path.join(root, 'README.md'), 'utf8').replaceAll('\r\n', '\n')
+save('README.md', readme(source, {
+  models, benchmarks, decisionList, blueApplications, projects, testingProjects, aiTestProjects,
+  commercialTests, modifiedProviders, reviewed, featured, link, table, program, modelResult,
+}))
+console.log((check ? 'Verified' : 'Generated') + ' the README and seven GitHub guides for ' + reviewed)

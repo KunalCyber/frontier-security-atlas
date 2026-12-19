@@ -63,12 +63,36 @@ for (const p of [...aiTestProjects, ...commercialTests]) {
   assert(p.area && p.service && p.task && p.cost)
   if (p.repo) assert(p.license && p.pushed && p.stars && p.url === 'https://github.com/' + p.repo)
   if (p.priceUrl) url(p.priceUrl)
+  if (p.overview) url(p.overview)
 }
 for (const p of modifiedProviders) {
+  url(p.url)
   url(p.priceUrl)
   assert(p.price && p.plans.length && p.service && p.service.length < 148)
 }
 for (const p of [...projects, ...testingProjects]) url(p.url)
+
+// The GitHub front page must carry the destinations itself, even when a guide also links to them.
+const readme = read('../README.md')
+const rowFor = (section, name) => {
+  const rows = readme.split('<!-- atlas:' + section + ' -->')[1]?.split('<!-- /atlas:')[0].split('\n')
+  const row = rows?.find(line => line.startsWith('| [' + name + '](') || line.startsWith('| ' + name + ' |'))
+  assert(row, 'Missing README entry for ' + name)
+  return row
+}
+for (const [section, entries] of Object.entries({
+  autonomous: testingProjects, defense: projects, tools: aiTestProjects,
+  services: commercialTests, providers: modifiedProviders,
+})) {
+  for (const p of entries) assert(rowFor(section, p.name).includes('](<' + p.url + '>)'), p.name)
+}
+for (const m of catalog) {
+  const route = routes[m.route]
+  if (route.link) assert(rowFor('hosted', m.name).includes('](<' + route.link + '>)'), m.name)
+  if (m.license) assert(rowFor('weights', m.name).includes('](<' + (m.modelPage || m.source) + '>)'), m.name)
+  if (m.legacy) assert(rowFor('archive', m.name).includes('](<' + m.source + '>)'), m.name)
+}
+for (const i of benchmarks.keys()) assert(readme.includes('](<docs/benchmarks.md#test-' + i + '>)'))
 console.log(
   catalog.length, 'models,', benchmarks.length, 'evaluations,', repoIds.size, 'projects,',
   aiTestProjects.length + commercialTests.length, 'AI testing entries and',

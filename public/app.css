@@ -304,17 +304,23 @@ kbd {
 }
 #bottom {
   margin-top: auto;
-  padding: 24px 0 9px;
+  padding: 24px 0 max(16px, env(safe-area-inset-bottom));
 }
 .profiles {
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 4px;
-  margin: 0 11px;
-  padding: 9px 0 max(12px, env(safe-area-inset-bottom));
-  border-top: 1px solid var(--line);
+  gap: 2px;
+}
+#top .profiles {
+  margin-right: -8px;
+}
+#top .profiles::before {
+  content: '';
+  width: 1px;
+  height: 18px;
+  margin-right: 6px;
+  background: var(--line);
 }
 .profiles a {
   display: grid;
@@ -350,8 +356,11 @@ kbd {
     height: 44px;
   }
   .profiles {
-    padding-top: 6px;
-    padding-bottom: max(7px, env(safe-area-inset-bottom));
+    padding-left: 1px;
+  }
+  .profiles .socialBrand {
+    width: 18px;
+    height: 18px;
   }
 }
 #bottom:before {
@@ -1578,7 +1587,7 @@ dialog.wide {
     margin-bottom: 2px;
   }
   #bottom {
-    padding-bottom: 5px;
+    padding-bottom: max(9px, env(safe-area-inset-bottom));
   }
 }
 @media (max-height: 842px) {
@@ -1627,7 +1636,7 @@ dialog.wide {
     margin-bottom: 4px;
   }
   #bottom {
-    padding-bottom: 4px;
+    padding-bottom: max(4px, env(safe-area-inset-bottom));
   }
   #bottom .navUpdated {
     padding-top: 0;

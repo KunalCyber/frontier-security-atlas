@@ -196,6 +196,9 @@ function syncShell() {
   $('#cover').hidden = !opened
   $('#rail').inert = modal || (small.matches ? !opened : collapsed)
   $('.workspace').inert = modal || opened
+  const profiles = $('.profiles')
+  const updated = small.matches ? $('#bottom .navUpdated') : $('#top .date')
+  if (updated.nextElementSibling !== profiles) updated.after(profiles)
   const detached = small.matches || collapsed
   const box = $('.search'),
     target = detached ? $('.mobileFind') : $('#rail')
