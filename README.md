@@ -14,33 +14,13 @@ Frontier Security Atlas is a free directory of **61 AI models for cybersecurity*
 
 ## Directory
 
-**Models** &nbsp; [Model index](#model-index) · [Prices](docs/models.md) · [Open weights](#open-weights) · [Benchmarks](#benchmarks) · [Historical models](#historical-models)
+**[Model index](#model-index)** &nbsp; [Prices](docs/models.md) · [Open weights](#open-weights) · [Historical models](#historical-models)
 
-**Access** &nbsp; [Program Finder](#program-finder) · [Applications](#access-programs) · [Partnerships and cloud access](#partnerships-and-cloud-access) · [Abliterated models](#abliterated-models)
+**[Access programs](#access-programs)** &nbsp; [Program Finder](#program-finder) · [Applications](#applications) · [Partnerships and cloud access](#partnerships-and-cloud-access)
 
-**Security toolkit** &nbsp; [Autonomous testing](#autonomous-penetration-testing) · [Defensive tools](#defensive-tools) · [AI testing projects](#ai-security-testing) · [Commercial platforms](#commercial-platforms)
+**[Security toolkit](#security-toolkit)** &nbsp; [Autonomous testing](#autonomous-penetration-testing) · [Defensive tools](#defensive-tools) · [AI security testing](#ai-security-testing) · [Commercial platforms](#commercial-platforms)
 
-<a name="autonomous-penetration-testing"></a>
-<a name="defensive-tools"></a>
-
-## Security toolkit
-
-Browse projects for authorized assessments on the left and defensive tools by task on the right. Each project name opens GitHub.
-
-<!-- atlas:toolkit -->
-
-| Autonomous penetration testing | Defensive tools |
-| --- | --- |
-| **[Strix](<https://github.com/usestrix/strix>)**<br>Reviews a web application for security issues and collects the findings for its owner. | **AI safety**<br>Check AI responses and protect personal data.<br>[PurpleLlama](<https://github.com/meta-llama/PurpleLlama>) · [guardrails](<https://github.com/guardrails-ai/guardrails>) · [presidio](<https://github.com/data-privacy-stack/presidio>) |
-| **[Shannon](<https://github.com/KeygraphHQ/shannon>)**<br>Checks a web application alongside its source code and reports which suspected issues it could confirm. | **Detection**<br>Spot suspicious activity in logs and network traffic.<br>[sigma](<https://github.com/SigmaHQ/sigma>) · [wazuh](<https://github.com/wazuh/wazuh>) · [zeek](<https://github.com/zeek/zeek>) |
-| **[PentAGI](<https://github.com/vxcontrol/pentagi>)**<br>Coordinates several AI agents on a security assessment and keeps the team’s findings in one place. | **Response**<br>Collect evidence from computers and investigate suspicious files.<br>[velociraptor](<https://github.com/Velocidex/velociraptor>) · [flare-floss](<https://github.com/mandiant/flare-floss>) |
-| **[PentestGPT](<https://github.com/GreyDGL/PentestGPT>)**<br>Helps a tester organize an assessment, track completed checks and summarize the evidence. | **Intelligence**<br>Connect threat reports and share warning signs with trusted partners.<br>[opencti](<https://github.com/OpenCTI-Platform/opencti>) · [MISP](<https://github.com/MISP/MISP>) |
-| **[CAI](<https://github.com/aliasrobotics/cai>) · Archived**<br>A research framework for comparing how different AI agents handle security tasks. | **Supply chain**<br>Review software dependencies, inventories and release signatures.<br>[scorecard](<https://github.com/ossf/scorecard>) · [osv-scanner](<https://github.com/google/osv-scanner>) · [cosign](<https://github.com/sigstore/cosign>) · [syft](<https://github.com/anchore/syft>) · [trivy](<https://github.com/aquasecurity/trivy>) · [dependency-track](<https://github.com/DependencyTrack/dependency-track>) |
-| **[Cyber-AutoAgent](<https://github.com/westonbrown/Cyber-AutoAgent>) · Archived**<br>An archived research project that organized security checks and recorded the evidence behind each finding. | **Code review**<br>Flag risky code changes before they ship.<br>[semgrep](<https://github.com/semgrep/semgrep>) · [codeql-action](<https://github.com/github/codeql-action>) |
-
-<!-- /atlas:toolkit -->
-
-[Assessment review questions](docs/toolkit.md#autonomous-assessment) · [What each defensive tool does](docs/toolkit.md#defensive-tools) · [Full security toolkit](https://frontiersecurityatlas.pages.dev/#repos) · [↑ Back to the index](#directory)
+**Reference** &nbsp; [Abliterated models](#abliterated-models) · [Benchmarks](#benchmarks) · [Methodology](#methodology) · [Offline downloads](#use-it-offline) · [Local verification](#local-verification)
 
 ## Model Index
 
@@ -48,7 +28,7 @@ Select a model to see its source or a test to compare results. The eligibility g
 
 [Compare input and output prices](docs/models.md) · [See models you can run yourself](#open-weights) · [View your saved models](https://frontiersecurityatlas.pages.dev/#saved)
 
-**Compare scores only on the same test.** Finding a suspicious alert and fixing code are different skills. A missing result means the Atlas has no score for that version.
+**Compare scores only on the [same test](#benchmarks).** Finding a suspicious alert and fixing code are different skills. A missing result means the Atlas has no score for that version.
 
 <!-- atlas:hosted -->
 
@@ -152,6 +132,152 @@ These versions are included for past comparisons. The Atlas has no current appli
 
 [↑ Back to the index](#directory)
 
+## Access programs
+
+Choose a guide to check eligibility, costs and whether you can use the results for a client. Use the official link to apply, sign in or contact the provider. An interest form starts a review and does not guarantee access.
+
+### Program Finder
+
+**[Find a program for your team ↗](https://frontiersecurityatlas.pages.dev/#finder)**
+
+Answer four questions about who is applying, what you need, how you will use it and who will receive the results. Get a shortlist with eligibility requirements, official links and next steps in a downloadable PDF.
+
+### Applications
+
+<!-- atlas:programs -->
+
+| Eligibility guide | What the program offers | Official link |
+| --- | --- | --- |
+| Google DeepMind · [Fairwind](<docs/access.md#fairwind>) | Google gives approved security teams specialized Gemini models to review code, investigate alerts and fix security issues. | [Fairwind interest form](<https://cloud.google.com/resources/fairwind-program>) |
+| Google DeepMind · [Fairwind Beacon](<docs/access.md#beacon>) | Beacon gives selected teams access to Gemini Titanium, Google’s model for finding and assessing serious software flaws in critical systems. It also includes the standard Fairwind models. | [Fairwind interest form](<https://cloud.google.com/resources/fairwind-program>) |
+| OpenAI · [Daybreak Blue](<docs/access.md#blue>) | Daybreak Blue lets verified people and organizations use supported OpenAI models for defensive security work with fewer interruptions on approved tasks. | [API admin portal](<https://platform.openai.com/settings/organization/status-and-access>) |
+| OpenAI · [Daybreak Red](<docs/access.md#red>) | Daybreak Red extends Blue for organizations that need additional access for specialist security assessments. It is a step beyond ordinary internal defense. | [Contact Cyber Sales](<https://openai.com/daybreak/contact-cyber-sales/>) |
+| Anthropic · [Cyber Verification](<docs/access.md#cvp>) | Anthropic’s Cyber Verification Program lets eligible users request Claude for security work. Its three tiers cover defense, authorized security assessments and specialized work on critical systems. | [Open verification portal](<https://portal.anthropic.com/programs>) |
+| Microsoft AI · [Codename MDASH](<docs/access.md#mdash>) | Microsoft’s Defender service reviews code in connected repositories and reports security findings. The preview uses MAI Cyber models inside the product. | [Register interest](<https://forms.cloud.microsoft/pages/responsepage.aspx?id=v4j5cvGGr0GRqy180BHbR5n91RGSMY5MoMjm9pNflCtUODBFQ0NKTllWTkRWRTY3TU0zQkg5S1JXSiQlQCN0PWcu&route=shorturl>) |
+| DeepTempo · [Detection assessment](<docs/access.md#tempo>) | DeepTempo reviews your network records and returns a findings report you can check against your existing alerts. | [Request assessment](<https://www.deeptempo.ai/assessment-request>) |
+| Google DeepMind · [Gemini API](<docs/access.md#console>) | Google AI Studio lets developers obtain a Gemini API key for applications and everyday coding tasks. It does not grant access to the dedicated cyber editions. | [Open AI Studio](<https://aistudio.google.com/apikey>) |
+| Anthropic · [Claude API](<docs/access.md#fable>) | Use general Claude models through a billed developer account for code review, analysis and routine security tasks. | [Open Console](<https://platform.claude.com/settings/keys>) |
+| Mistral AI · [Mistral API](<docs/access.md#mistral>) | Mistral offers a managed API and selected downloadable models. Teams can evaluate a hosted version before deciding whether to run it themselves. | [Open admin key page](<https://admin.mistral.ai/organization/api-keys>) |
+| DeepSeek · [DeepSeek API](<docs/access.md#deepseek>) | DeepSeek provides a hosted API and downloadable model versions for teams evaluating general-purpose AI. | [Manage API keys](<https://platform.deepseek.com/api_keys>) |
+
+**Other Daybreak Blue applications** &nbsp; [Workspace application](<https://chatgpt.com/admin/status-and-access>) · [Individual application](<https://chatgpt.com/cyber>) · [Government form](<https://openai.com/form/enterprise-trusted-access-for-cyber/>)
+
+<!-- /atlas:programs -->
+
+### Partnerships and cloud access
+
+<!-- atlas:partners -->
+
+| Eligibility guide | What the program offers | Official link |
+| --- | --- | --- |
+| OpenAI · [Daybreak partners](<docs/access.md#daypartners>) | Ask OpenAI to review a product integration or managed security service for customers. | [Partner interest form](<https://openai.com/daybreak/partners/#register-interest>) |
+| Anthropic · [Cyber Defender partners](<docs/access.md#claudepartners>) | Request approval to use verified Claude capabilities in a specific service or product for customers. | [Open partner portal](<https://portal.anthropic.com/programs>) |
+| Anthropic · [Project Glasswing](<docs/access.md#glasswing>) | Existing Project Glasswing members transition to the Specialized tier of Cyber Verification. | [Open CVP portal](<https://portal.anthropic.com/programs>) |
+| Google DeepMind · [Fairwind partners](<docs/access.md#googlepartners>) | Ask Google whether the intended work and customer arrangement are permitted under Fairwind. | [Fairwind interest form](<https://cloud.google.com/resources/fairwind-program>) |
+| Amazon Web Services · [Amazon Bedrock](<docs/access.md#bedrock>) | Manage requests for supported restricted models through an AWS account or organization. | [Open AWS portal](<https://us-east-1.console.aws.amazon.com/bedrock-runtime/trusted-access-programs>) |
+| DeepTempo · [DeepTempo partners](<docs/access.md#tempopartners>) | Explore integration or managed detection services with DeepTempo. | [Partner form](<https://www.deeptempo.ai/become-partner>) |
+
+<!-- /atlas:partners -->
+
+[Read all program guides](docs/access.md) · [↑ Back to the index](#directory)
+
+<a name="autonomous-penetration-testing"></a>
+<a name="defensive-tools"></a>
+
+## Security toolkit
+
+Browse projects for authorized assessments on the left and defensive tools by task on the right. Each project name opens GitHub.
+
+<!-- atlas:toolkit -->
+
+| Autonomous penetration testing | Defensive tools |
+| --- | --- |
+| **[Strix](<https://github.com/usestrix/strix>)**<br>Reviews a web application for security issues and collects the findings for its owner. | **AI safety**<br>Check AI responses and protect personal data.<br>[PurpleLlama](<https://github.com/meta-llama/PurpleLlama>) · [guardrails](<https://github.com/guardrails-ai/guardrails>) · [presidio](<https://github.com/data-privacy-stack/presidio>) |
+| **[Shannon](<https://github.com/KeygraphHQ/shannon>)**<br>Checks a web application alongside its source code and reports which suspected issues it could confirm. | **Detection**<br>Spot suspicious activity in logs and network traffic.<br>[sigma](<https://github.com/SigmaHQ/sigma>) · [wazuh](<https://github.com/wazuh/wazuh>) · [zeek](<https://github.com/zeek/zeek>) |
+| **[PentAGI](<https://github.com/vxcontrol/pentagi>)**<br>Coordinates several AI agents on a security assessment and keeps the team’s findings in one place. | **Response**<br>Collect evidence from computers and investigate suspicious files.<br>[velociraptor](<https://github.com/Velocidex/velociraptor>) · [flare-floss](<https://github.com/mandiant/flare-floss>) |
+| **[PentestGPT](<https://github.com/GreyDGL/PentestGPT>)**<br>Helps a tester organize an assessment, track completed checks and summarize the evidence. | **Intelligence**<br>Connect threat reports and share warning signs with trusted partners.<br>[opencti](<https://github.com/OpenCTI-Platform/opencti>) · [MISP](<https://github.com/MISP/MISP>) |
+| **[CAI](<https://github.com/aliasrobotics/cai>) · Archived**<br>A research framework for comparing how different AI agents handle security tasks. | **Supply chain**<br>Review software dependencies, inventories and release signatures.<br>[scorecard](<https://github.com/ossf/scorecard>) · [osv-scanner](<https://github.com/google/osv-scanner>) · [cosign](<https://github.com/sigstore/cosign>) · [syft](<https://github.com/anchore/syft>) · [trivy](<https://github.com/aquasecurity/trivy>) · [dependency-track](<https://github.com/DependencyTrack/dependency-track>) |
+| **[Cyber-AutoAgent](<https://github.com/westonbrown/Cyber-AutoAgent>) · Archived**<br>An archived research project that organized security checks and recorded the evidence behind each finding. | **Code review**<br>Flag risky code changes before they ship.<br>[semgrep](<https://github.com/semgrep/semgrep>) · [codeql-action](<https://github.com/github/codeql-action>) |
+
+<!-- /atlas:toolkit -->
+
+[Assessment review questions](docs/toolkit.md#autonomous-assessment) · [What each defensive tool does](docs/toolkit.md#defensive-tools) · [Full security toolkit](https://frontiersecurityatlas.pages.dev/#repos) · [↑ Back to the index](#directory)
+
+## AI security testing
+
+These projects test the AI itself. They help teams check whether a model or an application exposes private data, follows unsafe instructions or behaves differently after an update.
+
+### Open-source projects
+
+<!-- atlas:tools -->
+
+| Project on GitHub | What it checks |
+| --- | --- |
+| [Promptfoo](<https://github.com/promptfoo/promptfoo>) | Runs the same safety tests on two versions of an app. Developers can see whether a change brought back an old problem before they release it. |
+| [NVIDIA garak](<https://github.com/NVIDIA/garak>) | Checks a language model for unsafe responses and information leaks. Its report groups failures by the type of risk. |
+| [Microsoft PyRIT](<https://github.com/microsoft/PyRIT>) | Tests how an AI system behaves across a conversation. Reviewers can score responses and inspect the record behind a failed test. |
+| [Giskard OSS](<https://github.com/Giskard-AI/giskard-oss>) | Runs safety and quality checks against an agent so developers can examine the cases it mishandled before release. |
+| [DeepTeam](<https://github.com/confident-ai/deepteam>) | Checks an AI application against defined risks, including privacy failures and biased answers. Teams can retest the same policies after a change. |
+| [LangWatch Scenario](<https://github.com/langwatch/scenario>) | Plays the part of a user across several turns and checks whether the agent followed your rules and completed its task. |
+| [AgentDojo](<https://github.com/ethz-spylab/agentdojo>) | Tests agents in simulated workplaces. Scores whether they finish the requested task and whether outside content causes unauthorized actions. |
+| [Inspect AI](<https://github.com/UKGovernmentBEIS/inspect_ai>) | Lets reviewers define tasks, score the results and replay agent decisions. Useful for comparing versions under the same conditions. |
+| [IBM ARES](<https://github.com/IBM/ares>) | Measures how reliably a model follows its intended behavior when the wording or context of a task changes. |
+| [Adversarial Robustness Toolbox](<https://github.com/Trusted-AI/adversarial-robustness-toolbox>) | Measures how changes to input data affect predictions and evaluates privacy risks in machine learning models beyond chatbots. |
+| [MLCommons ModelBench](<https://github.com/mlcommons/modelbench>) | Runs the AILuminate safety evaluation and grades responses across harm categories. Useful for a consistent baseline across models. |
+| [HarmBench](<https://github.com/centerforaisafety/HarmBench>) | Compares model safety on a published set of cases. Reviewing the full application requires separate testing. |
+| [Inspect Evals](<https://github.com/UKGovernmentBEIS/inspect_evals>) | A library of published evaluations for Inspect AI. Choose relevant safety or agent tasks to compare systems without writing every test from scratch. |
+| [AI Verify Moonshot](<https://github.com/aiverify-foundation/moonshot>) | Combines standard benchmarks and targeted safety checks in one project. Compare a language model with the application built around it. |
+
+<!-- /atlas:tools -->
+
+### Commercial platforms
+
+<!-- atlas:services -->
+
+| Platform or service | What it checks |
+| --- | --- |
+| [Microsoft Foundry AI Red Teaming Agent](<https://ai.azure.com/>) | Scores safety risks across models and apps in Foundry. A shared scorecard helps reviewers see which risk categories need work. |
+| [Promptfoo Enterprise](<https://www.promptfoo.dev/red-teaming/>) · [Pricing](<https://www.promptfoo.dev/pricing/>) | Centralizes test policies and reports for several engineering teams. Compare releases against a common standard, including on a private deployment. |
+| [Giskard Hub](<https://www.giskard.ai/products/continuous-red-teaming>) · [Pricing](<https://www.giskard.ai/pricing>) | Turns agent-specific tests into a shared review process. Teams get reports on failures and can track whether a fix holds over time. |
+| [Confident AI](<https://www.confident-ai.com/products/ai-red-teaming>) · [Pricing](<https://www.confident-ai.com/pricing>) | Brings safety results, application traces and quality scores into the same review so owners can decide whether to ship a change. |
+| [Cisco AI Defense](<https://www.cisco.com/site/us/en/products/security/ai-defense/ai-model-application-validation/index.html>) | Validates models and applications for safety and security risks. Compare a candidate against company requirements before approving it. |
+| [Palo Alto Networks Prisma AIRS](<https://www.paloaltonetworks.com/ai-security/ai-red-teaming>) | Evaluates an agent in the context of its role and connected systems. Helps teams check whether the agent respects the limits of its job. |
+| [F5 AI Red Team](<https://www.f5.com/products/ai-red-team>) | Rechecks applications as models and risks change. Security teams can track findings and decide which protections need attention. |
+| [Mindgard](<https://mindgard.ai/automated-ai-red-teaming>) | Maps test findings to security and governance frameworks so risk owners can connect technical failures to specific controls. |
+| [HiddenLayer AI Attack Simulation](<https://www.hiddenlayer.com/platform/ai-attack-simulation>) | Assesses whether a model exposes confidential information. Reports help privacy and security teams prioritize the failures that matter most. |
+| [Gray Swan Shade](<https://www.grayswan.ai/solutions/platform/shade>) | Uses patterns observed by outside AI safety researchers to find gaps that a team’s fixed internal checklist can miss. |
+| [Gray Swan Arena](<https://www.grayswan.ai/solutions/for-model-builders/arena>) | Organizes challenges with external researchers to uncover unexpected model behavior. Useful when an internal team wants independent coverage. |
+| [Straiker Ascend AI](<https://www.straiker.ai/products/ascend-ai>) | Tests whether an agent’s decisions and actions stay within its allowed workflow. Helps owners identify which controls to strengthen. |
+| [Adversa AI](<https://adversa.ai/ai-red-teaming-agentic-ai/>) | Evaluates models, tools and agents against risks specific to a business process. Buyers can review scenarios in plain language. |
+| [Lakera Red](<https://www.lakera.ai/ai-red-teaming>) | Combines security testing and expert assessment of a deployed AI application. Useful when a launch decision needs outside review. |
+| [SPLX by Zscaler](<https://splx.ai/>) · [Pricing](<https://splx.ai/pricing>) | Assesses text, voice and image interactions across customer channels such as messaging apps. Includes recommendations for fixing failures. |
+| [HackerOne H1 AI Red Teaming](<https://www.hackerone.com/product/ai-red-teaming>) | Security researchers review an agent and its connections to other systems. They document which failures could affect users or company data. |
+| [Bugcrowd AI Pen Test](<https://www.bugcrowd.com/products/ai-pen-test/>) | Brings in outside specialists to check a product’s AI features. The team gets a scoped assessment of risks that matter to the business. |
+| [Cobalt AI & LLM Pentest](<https://www.cobalt.io/services/application-security/llm-pentest>) | Specialists review the AI features and the surrounding application together. Owners can track the findings and follow-up work on Cobalt’s platform. |
+
+<!-- /atlas:services -->
+
+[Compare costs](docs/testing.md) · [Browse open-source projects](https://frontiersecurityatlas.pages.dev/#platforms/open) · [Browse commercial platforms](https://frontiersecurityatlas.pages.dev/#platforms/paid) · [↑ Back to the index](#directory)
+
+## Abliterated models
+
+Some providers modify models to refuse fewer requests. Others let a customer set the rules for what the model can answer. Check who sets those rules, where your data goes and which safeguards you will need to provide yourself.
+
+<!-- atlas:providers -->
+
+| Provider | What it offers | Published pricing |
+| --- | --- | --- |
+| [abliteration.ai](<https://abliteration.ai/>) | Lets organizations set their own rules for what an AI model can answer and what it must refuse. | $20–$500 / month · Or pay for usage |
+| [Boundless Networks](<https://boundless.network/>) | Gives approved security teams access to modified AI models for testing their own defenses. | $19–$499 / member / month · Approval required for Defensive Access |
+| [Helmcode](<https://helmcode.com/>) | Runs modified AI models for businesses on its own servers in Europe. | €497 for 10 billion tokens · Prepaid packs last six months |
+| [AbliteratedLLM](<https://abliteratedllm.dev/>) | Lets developers connect their apps to several modified AI models through one pay-as-you-go service. | $5 minimum top-up · Pay in advance, no monthly fee |
+| [Ablatehub](<https://www.ablatehub.com/>) | Provides AI chat, image generation and video creation through one account. | $0.10 input / $0.32 output · Qwen4 35B · per million tokens |
+| [abliterate](<https://abliterate.app/>) | Plans to offer modified AI models to developers. The service has not launched. | No live offer · Preview prices only |
+
+<!-- /atlas:providers -->
+
+[Review provider claims and pricing](docs/providers.md) · [See the full plans in the Atlas](https://frontiersecurityatlas.pages.dev/#risk) · [↑ Back to the index](#directory)
+
 ## Benchmarks
 
 <!-- atlas:benchmarks -->
@@ -231,134 +357,6 @@ The Atlas covers **156 results across 47 tests and scoring methods**. Open a tes
 
 [Compare results, methods and sources](docs/benchmarks.md) · [Explore the charts](https://frontiersecurityatlas.pages.dev/#benchmarks) · [↑ Back to the index](#directory)
 
-## Program Finder
-
-**[Find a program for your team ↗](https://frontiersecurityatlas.pages.dev/#finder)**
-
-Answer four questions about who is applying, what you need, how you will use it and who will receive the results. Get a shortlist with eligibility requirements, official links and next steps in a downloadable PDF.
-
-## Access programs
-
-Choose a guide to check eligibility, costs and whether you can use the results for a client. Use the official link to apply, sign in or contact the provider. An interest form starts a review and does not guarantee access.
-
-<!-- atlas:programs -->
-
-| Eligibility guide | What the program offers | Official link |
-| --- | --- | --- |
-| Google DeepMind · [Fairwind](<docs/access.md#fairwind>) | Google gives approved security teams specialized Gemini models to review code, investigate alerts and fix security issues. | [Fairwind interest form](<https://cloud.google.com/resources/fairwind-program>) |
-| Google DeepMind · [Fairwind Beacon](<docs/access.md#beacon>) | Beacon gives selected teams access to Gemini Titanium, Google’s model for finding and assessing serious software flaws in critical systems. It also includes the standard Fairwind models. | [Fairwind interest form](<https://cloud.google.com/resources/fairwind-program>) |
-| OpenAI · [Daybreak Blue](<docs/access.md#blue>) | Daybreak Blue lets verified people and organizations use supported OpenAI models for defensive security work with fewer interruptions on approved tasks. | [API admin portal](<https://platform.openai.com/settings/organization/status-and-access>) |
-| OpenAI · [Daybreak Red](<docs/access.md#red>) | Daybreak Red extends Blue for organizations that need additional access for specialist security assessments. It is a step beyond ordinary internal defense. | [Contact Cyber Sales](<https://openai.com/daybreak/contact-cyber-sales/>) |
-| Anthropic · [Cyber Verification](<docs/access.md#cvp>) | Anthropic’s Cyber Verification Program lets eligible users request Claude for security work. Its three tiers cover defense, authorized security assessments and specialized work on critical systems. | [Open verification portal](<https://portal.anthropic.com/programs>) |
-| Microsoft AI · [Codename MDASH](<docs/access.md#mdash>) | Microsoft’s Defender service reviews code in connected repositories and reports security findings. The preview uses MAI Cyber models inside the product. | [Register interest](<https://forms.cloud.microsoft/pages/responsepage.aspx?id=v4j5cvGGr0GRqy180BHbR5n91RGSMY5MoMjm9pNflCtUODBFQ0NKTllWTkRWRTY3TU0zQkg5S1JXSiQlQCN0PWcu&route=shorturl>) |
-| DeepTempo · [Detection assessment](<docs/access.md#tempo>) | DeepTempo reviews your network records and returns a findings report you can check against your existing alerts. | [Request assessment](<https://www.deeptempo.ai/assessment-request>) |
-| Google DeepMind · [Gemini API](<docs/access.md#console>) | Google AI Studio lets developers obtain a Gemini API key for applications and everyday coding tasks. It does not grant access to the dedicated cyber editions. | [Open AI Studio](<https://aistudio.google.com/apikey>) |
-| Anthropic · [Claude API](<docs/access.md#fable>) | Use general Claude models through a billed developer account for code review, analysis and routine security tasks. | [Open Console](<https://platform.claude.com/settings/keys>) |
-| Mistral AI · [Mistral API](<docs/access.md#mistral>) | Mistral offers a managed API and selected downloadable models. Teams can evaluate a hosted version before deciding whether to run it themselves. | [Open admin key page](<https://admin.mistral.ai/organization/api-keys>) |
-| DeepSeek · [DeepSeek API](<docs/access.md#deepseek>) | DeepSeek provides a hosted API and downloadable model versions for teams evaluating general-purpose AI. | [Manage API keys](<https://platform.deepseek.com/api_keys>) |
-
-**Other Daybreak Blue applications** &nbsp; [Workspace application](<https://chatgpt.com/admin/status-and-access>) · [Individual application](<https://chatgpt.com/cyber>) · [Government form](<https://openai.com/form/enterprise-trusted-access-for-cyber/>)
-
-<!-- /atlas:programs -->
-
-### Partnerships and cloud access
-
-<!-- atlas:partners -->
-
-| Eligibility guide | What the program offers | Official link |
-| --- | --- | --- |
-| OpenAI · [Daybreak partners](<docs/access.md#daypartners>) | Ask OpenAI to review a product integration or managed security service for customers. | [Partner interest form](<https://openai.com/daybreak/partners/#register-interest>) |
-| Anthropic · [Cyber Defender partners](<docs/access.md#claudepartners>) | Request approval to use verified Claude capabilities in a specific service or product for customers. | [Open partner portal](<https://portal.anthropic.com/programs>) |
-| Anthropic · [Project Glasswing](<docs/access.md#glasswing>) | Existing Project Glasswing members transition to the Specialized tier of Cyber Verification. | [Open CVP portal](<https://portal.anthropic.com/programs>) |
-| Google DeepMind · [Fairwind partners](<docs/access.md#googlepartners>) | Ask Google whether the intended work and customer arrangement are permitted under Fairwind. | [Fairwind interest form](<https://cloud.google.com/resources/fairwind-program>) |
-| Amazon Web Services · [Amazon Bedrock](<docs/access.md#bedrock>) | Manage requests for supported restricted models through an AWS account or organization. | [Open AWS portal](<https://us-east-1.console.aws.amazon.com/bedrock-runtime/trusted-access-programs>) |
-| DeepTempo · [DeepTempo partners](<docs/access.md#tempopartners>) | Explore integration or managed detection services with DeepTempo. | [Partner form](<https://www.deeptempo.ai/become-partner>) |
-
-<!-- /atlas:partners -->
-
-[Read all program guides](docs/access.md) · [↑ Back to the index](#directory)
-
-## AI security testing
-
-These projects test the AI itself. They help teams check whether a model or an application exposes private data, follows unsafe instructions or behaves differently after an update.
-
-### Open-source projects
-
-<!-- atlas:tools -->
-
-| Project on GitHub | What it checks |
-| --- | --- |
-| [Promptfoo](<https://github.com/promptfoo/promptfoo>) | Runs the same safety tests on two versions of an app. Developers can see whether a change brought back an old problem before they release it. |
-| [NVIDIA garak](<https://github.com/NVIDIA/garak>) | Checks a language model for unsafe responses and information leaks. Its report groups failures by the type of risk. |
-| [Microsoft PyRIT](<https://github.com/microsoft/PyRIT>) | Tests how an AI system behaves across a conversation. Reviewers can score responses and inspect the record behind a failed test. |
-| [Giskard OSS](<https://github.com/Giskard-AI/giskard-oss>) | Runs safety and quality checks against an agent so developers can examine the cases it mishandled before release. |
-| [DeepTeam](<https://github.com/confident-ai/deepteam>) | Checks an AI application against defined risks, including privacy failures and biased answers. Teams can retest the same policies after a change. |
-| [LangWatch Scenario](<https://github.com/langwatch/scenario>) | Plays the part of a user across several turns and checks whether the agent followed your rules and completed its task. |
-| [AgentDojo](<https://github.com/ethz-spylab/agentdojo>) | Tests agents in simulated workplaces. Scores whether they finish the requested task and whether outside content causes unauthorized actions. |
-| [Inspect AI](<https://github.com/UKGovernmentBEIS/inspect_ai>) | Lets reviewers define tasks, score the results and replay agent decisions. Useful for comparing versions under the same conditions. |
-| [IBM ARES](<https://github.com/IBM/ares>) | Measures how reliably a model follows its intended behavior when the wording or context of a task changes. |
-| [Adversarial Robustness Toolbox](<https://github.com/Trusted-AI/adversarial-robustness-toolbox>) | Measures how changes to input data affect predictions and evaluates privacy risks in machine learning models beyond chatbots. |
-| [MLCommons ModelBench](<https://github.com/mlcommons/modelbench>) | Runs the AILuminate safety evaluation and grades responses across harm categories. Useful for a consistent baseline across models. |
-| [HarmBench](<https://github.com/centerforaisafety/HarmBench>) | Compares model safety on a published set of cases. Reviewing the full application requires separate testing. |
-| [Inspect Evals](<https://github.com/UKGovernmentBEIS/inspect_evals>) | A library of published evaluations for Inspect AI. Choose relevant safety or agent tasks to compare systems without writing every test from scratch. |
-| [AI Verify Moonshot](<https://github.com/aiverify-foundation/moonshot>) | Combines standard benchmarks and targeted safety checks in one project. Compare a language model with the application built around it. |
-
-<!-- /atlas:tools -->
-
-### Commercial platforms
-
-<!-- atlas:services -->
-
-| Platform or service | What it checks |
-| --- | --- |
-| [Microsoft Foundry AI Red Teaming Agent](<https://ai.azure.com/>) | Scores safety risks across models and apps in Foundry. A shared scorecard helps reviewers see which risk categories need work. |
-| [Promptfoo Enterprise](<https://www.promptfoo.dev/red-teaming/>) · [Pricing](<https://www.promptfoo.dev/pricing/>) | Centralizes test policies and reports for several engineering teams. Compare releases against a common standard, including on a private deployment. |
-| [Giskard Hub](<https://www.giskard.ai/products/continuous-red-teaming>) · [Pricing](<https://www.giskard.ai/pricing>) | Turns agent-specific tests into a shared review process. Teams get reports on failures and can track whether a fix holds over time. |
-| [Confident AI](<https://www.confident-ai.com/products/ai-red-teaming>) · [Pricing](<https://www.confident-ai.com/pricing>) | Brings safety results, application traces and quality scores into the same review so owners can decide whether to ship a change. |
-| [Cisco AI Defense](<https://www.cisco.com/site/us/en/products/security/ai-defense/ai-model-application-validation/index.html>) | Validates models and applications for safety and security risks. Compare a candidate against company requirements before approving it. |
-| [Palo Alto Networks Prisma AIRS](<https://www.paloaltonetworks.com/ai-security/ai-red-teaming>) | Evaluates an agent in the context of its role and connected systems. Helps teams check whether the agent respects the limits of its job. |
-| [F5 AI Red Team](<https://www.f5.com/products/ai-red-team>) | Rechecks applications as models and risks change. Security teams can track findings and decide which protections need attention. |
-| [Mindgard](<https://mindgard.ai/automated-ai-red-teaming>) | Maps test findings to security and governance frameworks so risk owners can connect technical failures to specific controls. |
-| [HiddenLayer AI Attack Simulation](<https://www.hiddenlayer.com/platform/ai-attack-simulation>) | Assesses whether a model exposes confidential information. Reports help privacy and security teams prioritize the failures that matter most. |
-| [Gray Swan Shade](<https://www.grayswan.ai/solutions/platform/shade>) | Uses patterns observed by outside AI safety researchers to find gaps that a team’s fixed internal checklist can miss. |
-| [Gray Swan Arena](<https://www.grayswan.ai/solutions/for-model-builders/arena>) | Organizes challenges with external researchers to uncover unexpected model behavior. Useful when an internal team wants independent coverage. |
-| [Straiker Ascend AI](<https://www.straiker.ai/products/ascend-ai>) | Tests whether an agent’s decisions and actions stay within its allowed workflow. Helps owners identify which controls to strengthen. |
-| [Adversa AI](<https://adversa.ai/ai-red-teaming-agentic-ai/>) | Evaluates models, tools and agents against risks specific to a business process. Buyers can review scenarios in plain language. |
-| [Lakera Red](<https://www.lakera.ai/ai-red-teaming>) | Combines security testing and expert assessment of a deployed AI application. Useful when a launch decision needs outside review. |
-| [SPLX by Zscaler](<https://splx.ai/>) · [Pricing](<https://splx.ai/pricing>) | Assesses text, voice and image interactions across customer channels such as messaging apps. Includes recommendations for fixing failures. |
-| [HackerOne H1 AI Red Teaming](<https://www.hackerone.com/product/ai-red-teaming>) | Security researchers review an agent and its connections to other systems. They document which failures could affect users or company data. |
-| [Bugcrowd AI Pen Test](<https://www.bugcrowd.com/products/ai-pen-test/>) | Brings in outside specialists to check a product’s AI features. The team gets a scoped assessment of risks that matter to the business. |
-| [Cobalt AI & LLM Pentest](<https://www.cobalt.io/services/application-security/llm-pentest>) | Specialists review the AI features and the surrounding application together. Owners can track the findings and follow-up work on Cobalt’s platform. |
-
-<!-- /atlas:services -->
-
-[Compare costs](docs/testing.md) · [Browse open-source projects](https://frontiersecurityatlas.pages.dev/#platforms/open) · [Browse commercial platforms](https://frontiersecurityatlas.pages.dev/#platforms/paid) · [↑ Back to the index](#directory)
-
-## Abliterated models
-
-Some providers modify models to refuse fewer requests. Others let a customer set the rules for what the model can answer. Check who sets those rules, where your data goes and which safeguards you will need to provide yourself.
-
-<!-- atlas:providers -->
-
-| Provider | What it offers | Published pricing |
-| --- | --- | --- |
-| [abliteration.ai](<https://abliteration.ai/>) | Lets organizations set their own rules for what an AI model can answer and what it must refuse. | $20–$500 / month · Or pay for usage |
-| [Boundless Networks](<https://boundless.network/>) | Gives approved security teams access to modified AI models for testing their own defenses. | $19–$499 / member / month · Approval required for Defensive Access |
-| [Helmcode](<https://helmcode.com/>) | Runs modified AI models for businesses on its own servers in Europe. | €497 for 10 billion tokens · Prepaid packs last six months |
-| [AbliteratedLLM](<https://abliteratedllm.dev/>) | Lets developers connect their apps to several modified AI models through one pay-as-you-go service. | $5 minimum top-up · Pay in advance, no monthly fee |
-| [Ablatehub](<https://www.ablatehub.com/>) | Provides AI chat, image generation and video creation through one account. | $0.10 input / $0.32 output · Qwen4 35B · per million tokens |
-| [abliterate](<https://abliterate.app/>) | Plans to offer modified AI models to developers. The service has not launched. | No live offer · Preview prices only |
-
-<!-- /atlas:providers -->
-
-[Review provider claims and pricing](docs/providers.md) · [See the full plans in the Atlas](https://frontiersecurityatlas.pages.dev/#risk) · [↑ Back to the index](#directory)
-
-## Use it offline
-
-[Download the standalone HTML file](https://github.com/KunalCyber/frontier-security-atlas/releases/latest/download/Frontier-Security-Atlas.html) and open it in a current browser. You can also download the [static site ZIP](https://github.com/KunalCyber/frontier-security-atlas/releases/latest/download/Frontier-Security-Atlas.zip).
-
-No account or API key is required to browse the Atlas. External links require an internet connection. The browser creates PDF briefs and CSV exports locally. Bookmarks and theme preferences stay in browser storage. Review your answers before sharing a PDF.
-
 ## Methodology
 
 <!-- atlas:review -->
@@ -370,6 +368,12 @@ No account or API key is required to browse the Atlas. External links require an
 Providers decide eligibility and pricing. Confirm current terms before applying. Program access alone never grants permission to test a system.
 
 [Full methodology](https://frontiersecurityatlas.pages.dev/#methodology) · [Contribute an update](CONTRIBUTING.md) · [Report a security issue privately](https://github.com/KunalCyber/frontier-security-atlas/security/advisories/new) · [Local verification](#local-verification) · [License](LICENSE)
+
+## Use it offline
+
+[Download the standalone HTML file](https://github.com/KunalCyber/frontier-security-atlas/releases/latest/download/Frontier-Security-Atlas.html) and open it in a current browser. You can also download the [static site ZIP](https://github.com/KunalCyber/frontier-security-atlas/releases/latest/download/Frontier-Security-Atlas.zip).
+
+No account or API key is required to browse the Atlas. External links require an internet connection. The browser creates PDF briefs and CSV exports locally. Bookmarks and theme preferences stay in browser storage. Review your answers before sharing a PDF.
 
 ## Local verification
 

@@ -116,7 +116,10 @@ for (const [column, entries] of [[1, testingProjects], [2, projects]]) {
     assert.equal(projectsByColumn.filter(row => row[column].includes(match)).length, 1, p.name)
   }
 }
-assert(readme.indexOf('## Security toolkit') < readme.indexOf('## Model Index'))
+const sections = Array.from(readme.matchAll(/^## (.+)$/gm), match => match[1].trim())
+assert.deepEqual(sections.slice(0, 4), ['Directory', 'Model Index', 'Access programs', 'Security toolkit'])
+const accessSection = readme.split('## Access programs')[1].split('## Security toolkit')[0]
+assert.match(accessSection, /### Program Finder[\s\S]+### Applications[\s\S]+### Partnerships and cloud access/)
 for (const [i, b] of benchmarks.entries()) {
   const row = rowFor('benchmarks', b.test)
   const count = Object.keys(b.values).length
