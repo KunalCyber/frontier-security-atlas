@@ -1,4 +1,4 @@
-![Frontier Security Atlas. Sunrise over the Indian Ocean from the International Space Station.](docs/assets/horizon.png)
+[![Frontier Security Atlas](docs/assets/meridian.png)](https://frontiersecurityatlas.pages.dev/)
 
 # Find the Right Cyber Model
 
@@ -98,8 +98,6 @@ The browser tests read the current static files and the generated portable HTML.
 </details>
 
 The [MIT License](LICENSE) covers the original software. The Atlas identity, Mantle artwork and editorial content are reserved. [Third-party notices](public/licenses/) cover fonts, icons and other marks.
-
-<p align="center"><sub>Banner photograph by <a href="https://www.nasa.gov/image-article/suns-first-rays-burst-over-earths-horizon/">NASA · ISS063-E-058598</a></sub></p>
 
 <p align="center">
   <a href="https://github.com/KunalCyber"><img src="docs/assets/github.png" alt="GitHub" width="24" height="24"></a>

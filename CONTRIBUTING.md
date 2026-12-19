@@ -33,7 +33,7 @@ Keep identifiers stable. Bookmarks, shared links and benchmark records rely on t
 
 ## Before a release
 
-Run `node scripts/guides.cjs` to refresh the seven GitHub guides from the catalog. Check the README date, counts and summary artwork when coverage changes. The banner uses NASA photograph ISS063-E-058598 with the title set in Geist. Cloudflare Pages serves only `public/` from `main` with no build step.
+Run `node scripts/guides.cjs` to refresh the seven GitHub guides from the catalog. Check the README date, counts and summary artwork when coverage changes. The GitHub banner is a 1920 × 640 Figma export with a generated globe illustration and an editable Geist title. Save the export as `docs/assets/meridian.png`. Cloudflare Pages serves only `public/` from `main` with no build step.
 
 - Run the commands in the [README](README.md#local-verification). Review expected snapshot changes against the source before updating assertions. Check text, application links and page breaks on representative PDFs.
 - Review keyboard navigation, empty search results, direct links, both themes and phone layouts. The exhaustive tests check generated PDF text and links. A visual inspection is still needed for layout changes.
