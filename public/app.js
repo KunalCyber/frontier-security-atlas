@@ -428,9 +428,9 @@ const studyNote = (b) =>
   })[b.test] || ''
 const extraMarks = {
   deepseek:
-    '<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>DeepSeek</title><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z" fill="#4D6BFE"></path></svg>',
+    '<svg height="1em" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>DeepSeek</title><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z" fill="#4D6BFE"></path></svg>',
   mistral:
-    '<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Mistral</title><path d="M3.428 3.4h3.429v3.428H3.428V3.4zm13.714 0h3.43v3.428h-3.43V3.4z" fill="gold"></path><path d="M3.428 6.828h6.857v3.429H3.429V6.828zm10.286 0h6.857v3.429h-6.857V6.828z" fill="#FFAF00"></path><path d="M3.428 10.258h17.144v3.428H3.428v-3.428z" fill="#FF8205"></path><path d="M3.428 13.686h3.429v3.428H3.428v-3.428zm6.858 0h3.429v3.428h-3.429v-3.428zm6.856 0h3.43v3.428h-3.43v-3.428z" fill="#FA500F"></path><path d="M0 17.114h10.286v3.429H0v-3.429zm13.714 0H24v3.429H13.714v-3.429z" fill="#E10500"></path></svg>',
+    '<svg height="1em" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Mistral</title><path d="M3.428 3.4h3.429v3.428H3.428V3.4zm13.714 0h3.43v3.428h-3.43V3.4z" fill="gold"></path><path d="M3.428 6.828h6.857v3.429H3.429V6.828zm10.286 0h6.857v3.429h-6.857V6.828z" fill="#FFAF00"></path><path d="M3.428 10.258h17.144v3.428H3.428v-3.428z" fill="#FF8205"></path><path d="M3.428 13.686h3.429v3.428H3.428v-3.428zm6.858 0h3.429v3.428h-3.429v-3.428zm6.856 0h3.43v3.428h-3.43v-3.428z" fill="#FA500F"></path><path d="M0 17.114h10.286v3.429H0v-3.429zm13.714 0H24v3.429H13.714v-3.429z" fill="#E10500"></path></svg>',
   cisco:
     '<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Cisco</title><path fill="#0999D5" d="M16.331 18.171V17.06l-.022.01c-.25.121-.522.19-.801.203a1.186 1.186 0 01-.806-.237 1.038 1.038 0 01-.352-.498 1.21 1.21 0 01-.023-.667c.052-.225.178-.426.357-.569.16-.134.355-.218.562-.242a1.85 1.85 0 011.061.198l.024.013v-1.117l-.051-.014a2.862 2.862 0 00-1.011-.132 2.34 2.34 0 00-.903.206c-.287.132-.54.327-.739.571a2.221 2.221 0 00-.04 2.705c.295.378.709.645 1.175.756.491.12 1.006.102 1.487-.052l.082-.023M5.336 18.171V17.06l-.022.01c-.25.121-.522.19-.801.203a1.183 1.183 0 01-.806-.237 1.03 1.03 0 01-.351-.498 1.202 1.202 0 01-.024-.667c.052-.225.177-.426.357-.569.16-.134.355-.218.562-.242a1.85 1.85 0 011.061.198l.024.013v-1.117l-.051-.014a2.862 2.862 0 00-1.011-.132 2.344 2.344 0 00-.903.206 2.08 2.08 0 00-.74.571 2.224 2.224 0 00-.041 2.705 2.11 2.11 0 001.176.756c.491.12 1.005.102 1.487-.052l.083-.023M9.26 17.249l-.004.957.07.012c.22.041.441.069.664.085.195.019.391.022.587.012.187-.014.372-.049.551-.104.21-.06.405-.163.571-.305a1.16 1.16 0 00.333-.478 1.31 1.31 0 00-.007-.96 1.068 1.068 0 00-.298-.414 1.261 1.261 0 00-.438-.255l-.722-.268a.388.388 0 01-.197-.188.245.245 0 01.008-.219.382.382 0 01.154-.142.798.798 0 01.257-.074c.153-.022.308-.021.46.005.18.02.358.051.533.096l.038.008v-.883l-.069-.015a4.749 4.749 0 00-.543-.097 2.844 2.844 0 00-.714-.003c-.3.027-.585.143-.821.33-.16.126-.281.293-.351.484-.104.29-.105.608 0 .899.054.145.14.274.252.381.097.093.207.173.327.236.157.084.324.149.497.195.057.017.114.035.17.054l.085.031.024.01c.084.03.162.078.226.14.045.042.08.094.101.151a.325.325 0 01.001.161.339.339 0 01-.166.198.856.856 0 01-.275.086 2.032 2.032 0 01-.427.021 5.208 5.208 0 01-.557-.074 9.195 9.195 0 01-.287-.067l-.033-.006zm-2.475.995h1.05v-4.167h-1.05v4.167zm12.162-2.936a1.095 1.095 0 011.541.158 1.094 1.094 0 01-.157 1.541l-.017.014a1.096 1.096 0 01-1.367-1.713m-1.525.854a2.193 2.193 0 002.666 2.107 2.139 2.139 0 00.701-3.937 2.207 2.207 0 00-3.367 1.83M22.961 10.728a.52.52 0 001.039 0V9.573a.52.52 0 00-1.039 0v1.155M20.117 10.728a.522.522 0 001.041 0V8.139a.521.521 0 00-1.04 0v2.589M17.231 11.771a.521.521 0 001.039 0V6.17a.52.52 0 00-1.039 0v5.601M14.393 10.728a.521.521 0 001.04 0V8.139a.52.52 0 00-1.039 0v2.589M11.494 10.728a.522.522 0 001.039 0V9.573a.52.52 0 00-1.039 0v1.155M8.624 10.728a.52.52 0 001.039 0V8.139a.52.52 0 00-1.039 0v2.589M5.737 11.771a.52.52 0 001.039 0V6.17a.52.52 0 00-1.039 0v5.601M2.876 10.728a.522.522 0 001.04 0V8.139a.52.52 0 00-1.039 0v2.589M0 10.728a.521.521 0 001.039 0V9.573a.52.52 0 00-1.039 0v1.155"/></svg>',
 }
@@ -478,8 +478,21 @@ const routeLink = (m, detail = false) => {
 function blank(msg = 'No matching results', action = 'clear', label = 'Clear search and filters') {
   return `<div class="blank">${icon('search', 28)}<h2>${msg}</h2><button data-act="${action}" class="plain">${label}</button></div>`
 }
-const tabs = (group, entries, current) =>
-  `<div class="tabgroup" data-tabs="${group}">${entries.map(([id, name]) => `<button data-${group}="${id}" aria-pressed="${id === current}">${name}</button>`).join('')}</div>${['lab', 'category', 'collection'].includes(group) ? `<select class="compactSelect" data-switch="${group}" aria-label="${{ lab: 'Select model group', category: 'Select benchmark category', collection: section === 'platforms' ? 'Select platform group' : 'Select repository group' }[group]}">${entries.map(([id, name]) => `<option value="${id}" ${current === id ? 'selected' : ''}>${name.replace(/<[^>]*>/g, '')}</option>`).join('')}</select>` : ''}`
+function tabs(group, entries, current) {
+  const buttons = entries.map(([id, name, count]) => {
+    const total = count == null ? '' : ' <span>' + esc(count) + '</span>'
+    return `<button data-${group}="${esc(id)}" aria-pressed="${id === current}">${esc(name)}${total}</button>`
+  })
+  const bar = `<div class="tabgroup" data-tabs="${group}">${buttons.join('')}</div>`
+  const label = {
+    lab: 'Select model group',
+    category: 'Select benchmark category',
+    collection: section === 'platforms' ? 'Select platform group' : 'Select repository group',
+  }[group]
+  if (!label) return bar
+  const choices = entries.map(([id, name, count]) => [id, count == null ? name : name + ' ' + count])
+  return bar + `<select class="compactSelect" data-switch="${group}" aria-label="${label}">${options(Object.fromEntries(choices), current)}</select>`
+}
 
 function sortHead(id, label, cl = '') {
   const on = sorting?.field === id
@@ -577,7 +590,7 @@ function indexTable(list) {
        ? featuredRating(m)
        : missing
          ? `<button class="missing" data-info="${m.id}" title="Inspect available evidence">${coverage(m).length ? 'Other tests' : 'No result'}</button>`
-         : `<button class="rating" data-info="${m.id}" aria-label="Inspect ${m.name}, ${b.test}, ${score(b, m.id)}"><span class="scale"><i style="width:${Math.min(100, (100 * v) / b.max)}%"></i></span><b>${score(b, m.id)}</b></button>`
+         : `<button class="rating" data-info="${m.id}" aria-label="Inspect ${m.name}, ${b.test}, ${score(b, m.id)}"><span class="scale"><svg aria-hidden="true" width="${Math.min(100, (100 * v) / b.max)}%"></svg></span><b>${score(b, m.id)}</b></button>`
      return `${divider}<tr data-row="${m.id}" class="${m.id === inspected ? 'selected' : ''}">
   <td class="tick"><input type="checkbox" data-pick="${m.id}" aria-label="Compare ${m.name}" ${chosen.includes(m.id) ? 'checked' : ''}></td>
   <th scope="row">${title(m)}</th><td class="program">${routeLink(m)}${m.priceNote ? `<small>${m.priceNote}</small>` : ''}</td>
@@ -743,7 +756,7 @@ function tests() {
     .map(([id, val], i) => {
       const m = byId(id),
         rank = ranked ? String(data.findIndex((row) => row[1] === val) + 1).padStart(2, '0') : '–'
-      return `<div class="plotRow"><span class="position">${rank}</span>${title(m)}<div class="plotScale"><div style="width:${(100 * val) / b.max}%" class="bar ${rank === '01' ? 'lead' : ''}"></div></div><b>${score(b, id)}</b></div>`
+      return `<div class="plotRow"><span class="position">${rank}</span>${title(m)}<div class="plotScale"><svg aria-hidden="true" width="${(100 * val) / b.max}%" class="bar ${rank === '01' ? 'lead' : ''}"></svg></div><b>${score(b, id)}</b></div>`
     })
     .join('')
   const axis = [0, 0.25, 0.5, 0.75, 1].map((n) => `<span>${n * b.max}${b.unit}</span>`).join('')
@@ -1092,9 +1105,9 @@ function repos() {
     'collection',
     [
       ['', 'All projects'],
-      ['testing', `Autonomous pentesting <span>${testingProjects.length}</span>`],
-      ['ai', `AI testing <span>${aiTestProjects.length}</span>`],
-      ['defense', `Defensive tools <span>${projects.length}</span>`],
+      ['testing', 'Autonomous pentesting', testingProjects.length],
+      ['ai', 'AI testing', aiTestProjects.length],
+      ['defense', 'Defensive tools', projects.length],
     ],
     collection,
   )}</div>`
@@ -1151,8 +1164,8 @@ function platformPage() {
     'collection',
     [
       ['', 'All platforms'],
-      ['open', `Open source <span>${aiTestProjects.length}</span>`],
-      ['paid', `Commercial <span>${commercialTests.length}</span>`],
+      ['open', 'Open source', aiTestProjects.length],
+      ['paid', 'Commercial', commercialTests.length],
     ],
     collection,
   )
@@ -1300,7 +1313,7 @@ panel.addEventListener('click', (e) => {
 })
 function options(obj, selected = '') {
   return Object.entries(obj)
-    .map(([id, label]) => `<option value="${id}"${selected === id ? ' selected' : ''}>${label}</option>`)
+    .map(([id, label]) => `<option value="${esc(id)}"${selected === id ? ' selected' : ''}>${esc(label)}</option>`)
     .join('')
 }
 function filterDialog() {
@@ -1412,7 +1425,7 @@ function renderInspect() {
   const ranked = present && !b.unranked && resultsCount(b) > 1
   const rank = ranked ? boardData(b).findIndex(([, n]) => n === b.values[id]) + 1 : null
   const bars = present
-    ? `<div class="amount">${score(b, id)}${ranked ? `<span>Test rank ${rank} of ${resultsCount(b)}</span>` : ''}</div><span class="scale"><i style="width:${(100 * b.values[id]) / b.max}%"></i></span>`
+    ? `<div class="amount">${score(b, id)}${ranked ? `<span>Test rank ${rank} of ${resultsCount(b)}</span>` : ''}</div><span class="scale"><svg aria-hidden="true" width="${(100 * b.values[id]) / b.max}%"></svg></span>`
     : '<p>No result for this version on the selected test.</p>'
   inspector.innerHTML = `<div class="inspectHead">${stamp('Model details')}<div>
   <button class="iconBtn" data-step="-1" aria-label="Previous model" ${pos <= 0 ? 'disabled' : ''}>${icon('arrow-left', 17)}</button>

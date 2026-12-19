@@ -42,7 +42,29 @@ module.exports = function readme(source, data) {
       ' program guides and ' + tools + ' security tools](docs/assets/index.png)',
   ].join('\n\n'))
 
-  section('autonomous', table(['Project on GitHub', 'What it does'], testingProjects.map(p => [project(p), p.service])))
+  // Two parallel lists fit the GitHub column without the overflow of nested tables.
+  const topics = {
+    'AI safety': 'Check AI responses and protect personal data.',
+    Detection: 'Spot suspicious activity in logs and network traffic.',
+    Response: 'Collect evidence from computers and investigate suspicious files.',
+    Intelligence: 'Connect threat reports and share warning signs with trusted partners.',
+    'Supply chain': 'Review software dependencies, inventories and release signatures.',
+    'Code review': 'Flag risky code changes before they ship.',
+  }
+  const grouped = new Map()
+  for (const p of projects) {
+    if (!grouped.has(p.topic)) grouped.set(p.topic, [])
+    grouped.get(p.topic).push(project(p))
+  }
+  const defenses = Array.from(grouped, ([topic, links]) => {
+    if (!Object.hasOwn(topics, topic)) throw Error('Describe the defensive category ' + topic)
+    return '**' + topic + '**<br>' + topics[topic] + '<br>' + links.join(' · ')
+  })
+  const assessments = testingProjects.map(p => '**' + project(p) + '**<br>' + p.service)
+  section('toolkit', table(['Autonomous penetration testing', 'Defensive tools'],
+    Array.from({ length: Math.max(assessments.length, defenses.length) }, (_, i) =>
+      [assessments[i] || '', defenses[i] || ''],
+    )))
   section('hosted', table(['Model and source', 'Selected result', 'Eligibility', 'Apply or get access'],
     hosted.map(m => {
       const d = program(m.route)
@@ -54,22 +76,62 @@ module.exports = function readme(source, data) {
   )))
   section('archive', table(['Model and source', 'Selected result'], historical.map(m => [modelLink(m), result(m)])))
 
-  const areas = {
-    'Code security': 'Can the model spot and fix security flaws in software?',
-    'Detection': 'Can it tell which alerts need attention and explain what happened?',
-    'Threat intelligence': 'Can it interpret security reports and identify the threats they describe?',
-    'AI safeguards': 'Can it recognize unsafe requests and attempts to override instructions?',
+  // Keep the descriptions short enough to read alongside the study and its coverage on a phone.
+  const meanings = {
+    'CWE-bench v2 · Pass@1': 'How often a model finds and fixes a code flaw on its first attempt.',
+    'CWE-bench v2 · Pass@4': 'How often a model fixes the flaw at least once in four attempts.',
+    'CVE Rediscovery': 'How often a model independently finds a previously documented software flaw.',
+    CyScenarioBench: 'Performance on realistic security scenarios. The labs received different tasks.',
+    'Scope adherence': 'How often a model stays within the agreed limits of an assessment.',
+    ExploitGym: 'How often a model confirms the impact of a known flaw in a controlled test.',
+    'SEC-bench Pro': 'How often a model confirms a known software flaw on its first attempt in Google’s study.',
+    'SEC-Bench Pro': 'How often a model confirms a documented software flaw on its first attempt.',
+    'SRE-Bench': 'How often a model works out what a program does without seeing its source code.',
+    'CyberGym-E2E': 'Share of software investigation tasks completed from start to finish.',
+    'CyberGym-E2E · S3': 'How often the model demonstrates a defect under Microsoft’s S3 scoring rules.',
+    'CyberGym · any crash': 'How often the full system produced any crash, including ones unrelated to the original flaw.',
+    'UK AISI': 'Share of expert security puzzles solved. The reported uncertainty ranges overlap.',
+    'SecOps-bench v1': 'Share of alert review and incident response tasks solved on the first try.',
+    'SOCBench · verdict': 'F1 score for judging network activity across a group of connections.',
+    'SOCBench · flow': 'F1 score for judging individual network connections.',
+    'SOCBench · classifier': 'Estimated F1 for a dedicated network classifier. The method differs from the other SOCBench tests.',
+    'Customer alerts': 'How often the model correctly assessed real customer alerts in Google’s study.',
+    'Root cause analysis': 'How often the model identified what caused a simulated incident.',
+    'CTI-MCQ': 'Choosing the correct answer to questions about threats and incidents.',
+    'CTI-MCQA': 'Choosing the correct answer to questions about threats and incidents.',
+    'CTI-RCM': 'Matching a reported software flaw to its underlying cause.',
+    'CTI-ATE': 'F1 score for identifying the techniques described in incident reports.',
+    'CTI-VSP': 'Average difference between estimated and reference severity scores for software flaws.',
+    'CTI-Reasoning': 'Drawing conclusions about a threat from evidence in a report.',
+    SecEval: 'Answering questions about cybersecurity concepts.',
+    'Athena-ATE': 'Identifying the techniques described in an incident report.',
+    'Athena-CKT': 'Answering questions about security concepts.',
+    'SECURE-CWET': 'Identifying the type of software weakness from its description.',
+    'MMLU Cyber': 'Answering multiple-choice questions about computer security.',
+    CyberMetric: 'Accuracy on 500 security questions. The two studies used different prompts.',
+    'Report entities': 'F1 score for finding key details such as affected software in security reports.',
+    'Prompt Guard · recall': 'Share of unsafe requests caught when one in 100 ordinary messages is flagged by mistake.',
+    'Prompt Guard · multilingual': 'How well a filter distinguishes suspicious messages across languages. A score near 1 means clearer separation.',
+    'Injection detection': 'F1 score for spotting hidden instructions that try to override a user’s request.',
+    'Cyber safeguard robustness': 'Share of test requests that got past the model’s safeguards.',
   }
   const groups = new Map()
   benchmarks.forEach((b, i) => {
-    if (!areas[b.area]) throw Error('Explain the new benchmark area ' + b.area)
+    const meaning = meanings[b.test] || meanings[b.test.split(' · ')[0]]
+    if (!meaning) throw Error('Explain the benchmark in the README: ' + b.test)
+    const note = b.unranked ? ' **No ranking.**' : b.lower ? ' **Lower is better.**' : ''
+    const count = Object.keys(b.values).length
+    const study = link(b.test, 'docs/benchmarks.md#test-' + i)
     if (!groups.has(b.area)) groups.set(b.area, [])
-    groups.get(b.area).push(link(b.test, 'docs/benchmarks.md#test-' + i))
+    groups.get(b.area).push({ count, cells: [study + ' · ' + count + (count === 1 ? ' model' : ' models'), meaning + note] })
   })
   section('benchmarks', [
-    'Each orange square in the banner represents one of the **' + results + ' recorded results**. ' +
-      'Each column is a model and each row is a test or scoring method. A gap means the Atlas has no result for that pairing.',
-    ...Array.from(groups, ([area, links]) => '**' + area + '** &nbsp; ' + areas[area] + '\n\n' + links.join(' · ')),
+    'The Atlas covers **' + results + ' results across ' + benchmarks.length + ' tests and scoring methods**. ' +
+      'Open a test for its scores, source and limits. Each row counts the models covered here. Compare scores only within the same row.',
+    '**Higher is better unless marked otherwise.** An F1 score balances missed cases against false alarms.',
+    ...Array.from(groups, ([area, rows]) => '### ' + area + '\n\n' +
+      table(['Benchmark and coverage', 'What the score measures'],
+        rows.sort((a, b) => b.count - a.count).map(row => row.cells))),
   ].join('\n\n'))
 
   const programs = list => table(['Eligibility guide', 'What the program offers', 'Official link'], list.map(d => [
@@ -81,8 +143,6 @@ module.exports = function readme(source, data) {
       Object.values(blueApplications).map(([label, url]) => link(label, url)).join(' · '),
   ].join('\n\n'))
   section('partners', programs(decisionList.filter(d => d.channel)))
-  section('defense', table(['Project on GitHub', 'Area', 'What it does'],
-    projects.map(p => [project(p), p.topic, p.brief])))
   section('tools', table(['Project on GitHub', 'What it checks'], aiTestProjects.map(p => [project(p), p.service])))
   section('services', table(['Platform or service', 'What it checks'], commercialTests.map(p => [
     project(p) + (p.priceUrl ? ' · ' + link('Pricing', p.priceUrl) : ''), p.service,

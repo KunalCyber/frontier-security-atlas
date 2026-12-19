@@ -134,9 +134,40 @@ async function checkFinder(p) {
   assert(bytes.startsWith('%PDF-1.5') && !bytes.includes('PRIVATE_TEST_MARKER'))
   await p.keyboard.press('Escape')
 }
+async function checkPrivacy(browser, offline) {
+  const { p, verify } = await loadSite(browser, offline)
+  if (offline) {
+    const policy = await p.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content')
+    assert(policy.includes("default-src 'none'") && policy.includes("script-src 'sha256-"))
+    assert(!policy.includes('unsafe-'))
+  }
+  for (const key of ['models', 'benchmarks', 'weights', 'access', 'repos', 'platforms', 'risk', 'methodology']) {
+    await p.click('[data-view="' + key + '"]')
+    await p.waitForFunction((key) => section === key, key)
+    const external = await p.locator('a[href^="https:"]').evaluateAll(links => links.every(a =>
+      a.target === '_blank' && a.relList.contains('noopener') && a.relList.contains('noreferrer'),
+    ))
+    assert(external, key)
+    assert.equal(await p.locator('[style]').count(), 0, key)
+    if (key === 'models' || key === 'benchmarks') {
+      if (key === 'models') await p.locator('[data-info=titanium]').first().click()
+      const bar = p.locator(key === 'models' ? '#inspect .scale svg' : '.plotScale .bar').first()
+      const [width, track, percent] = await bar.evaluate(el => [
+        el.getBoundingClientRect().width, el.parentElement.clientWidth, parseFloat(el.getAttribute('width')),
+      ])
+      assert(width > 0 && Math.abs(width - track * percent / 100) < 1, key)
+      if (key === 'models') await p.keyboard.press('Escape')
+    }
+  }
+  assert.equal((await p.context().cookies()).length, 0)
+  verify()
+  await p.close()
+}
 ;(async () => {
   const browser = await launch()
   try {
+    await checkPrivacy(browser, false)
+    await checkPrivacy(browser, true)
     const { p, verify } = await loadSite(browser)
     await p.goto(base + 'index.html#finder')
     await p.waitForSelector('dialog[open] #programQuestions')

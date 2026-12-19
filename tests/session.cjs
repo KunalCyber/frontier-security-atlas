@@ -35,6 +35,7 @@ async function loadSite(browser, offline = false) {
       .trim()
       .split(/\r?\n/)
       .slice(1)
+      .filter((line) => !line.trimStart().startsWith('! '))
       .map((line) => {
         const i = line.indexOf(':')
         return [line.slice(0, i).trim(), line.slice(i + 1).trim()]

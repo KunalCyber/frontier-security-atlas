@@ -926,7 +926,7 @@ tr.selected .tick {
   border-radius: 3px;
   overflow: hidden;
 }
-.scale i {
+.scale svg {
   display: block;
   background: var(--bar);
   border-radius: 3px;
@@ -2227,7 +2227,7 @@ dialog.wide {
     background-color: transparent;
     background-image: repeating-linear-gradient(90deg, var(--track) 0 3px, transparent 3px 5px);
   }
-  .inspecting .catalog .scale i {
+  .inspecting .catalog .scale svg {
     border-radius: 0;
     mask-image: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 5px);
   }

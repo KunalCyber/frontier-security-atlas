@@ -18,7 +18,7 @@ Include the exact model version or program name, the date you checked it and a p
 | app.css and programs.css | Shared layout, themes, responsive rules and program views |
 | _headers | Response policy for the static site |
 
-The short theme script in index.html runs before the first paint. Its exact SHA-256 hash is authorized in _headers. After reviewing a change to that script, update the hash shown by the catalog test. Keep other JavaScript in local files.
+The short theme script in index.html runs before the first paint. Its exact SHA-256 hash is authorized in _headers. After reviewing a change to that script, update the hash shown by the catalog test. Keep other JavaScript in local files. The favicon’s embedded stylesheet has its own hash in _headers. The portable edition authorizes its embedded scripts and styles by hash at build time.
 
 Keep identifiers stable. Bookmarks, shared links and benchmark records rely on them. Match partners and application variants by ID. A renamed display label must leave the destination unchanged. Treat all new content as reviewed, local data. Keep source URLs on HTTPS. Escape text where it enters HTML and check every export for unexpected active content.
 
@@ -41,4 +41,5 @@ When coverage changes, update the summary artwork and the 1920 × 640 Evidence M
 - Review keyboard navigation, empty search results, direct links, both themes and phone layouts. The exhaustive tests check generated PDF text and links. A visual inspection is still needed for layout changes.
 - Keep runtime files inside the explicit list in [scripts/package.py](scripts/package.py). Retain font and icon notices. Keep internal research, identity studies, local dependencies and generated downloads outside source control.
 - Verify real provider destinations without submitting an application. A sign-in page only confirms the route to authentication. Confirm the final destination separately when authenticated access is available.
-- Verify the hosted preview's headers, load time, direct links and downloads. Record any unresolved provider checks. Obtain maintainer approval before publishing.
+- Check the GitHub security alerts and confirm CodeQL finishes for both JavaScript and Python. Report sensitive issues through [private security reporting](https://github.com/KunalCyber/frontier-security-atlas/security/advisories/new).
+- Verify the hosted release's headers, load time, direct links and downloads. Record any unresolved provider checks. Obtain maintainer approval before publishing.

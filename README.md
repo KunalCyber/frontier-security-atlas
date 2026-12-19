@@ -1,4 +1,4 @@
-[![Frontier Security Atlas — Evidence Map](docs/assets/evidence-map.png)](https://frontiersecurityatlas.pages.dev/)
+[![Frontier Security Atlas — A field guide to AI for cybersecurity. Models, benchmarks and open-source tools.](docs/assets/evidence-map.png)](https://frontiersecurityatlas.pages.dev/)
 
 # Find the Right Cyber Model
 
@@ -20,32 +20,27 @@ Frontier Security Atlas is a free directory of **61 AI models for cybersecurity*
 
 **Security toolkit** &nbsp; [Autonomous testing](#autonomous-penetration-testing) · [Defensive tools](#defensive-tools) · [AI testing projects](#ai-security-testing) · [Commercial platforms](#commercial-platforms)
 
-## Autonomous Penetration Testing
+<a name="autonomous-penetration-testing"></a>
+<a name="defensive-tools"></a>
 
-These projects help security teams assess software. Some organize a tester’s work. Others carry out checks and collect evidence. Each project name opens its GitHub page.
+## Security toolkit
 
-<!-- atlas:autonomous -->
+Browse projects for authorized assessments on the left and defensive tools by task on the right. Each project name opens GitHub.
 
-| Project on GitHub | What it does |
+<!-- atlas:toolkit -->
+
+| Autonomous penetration testing | Defensive tools |
 | --- | --- |
-| [Strix](<https://github.com/usestrix/strix>) | Reviews a web application for security issues and collects the findings for its owner. |
-| [Shannon](<https://github.com/KeygraphHQ/shannon>) | Checks a web application alongside its source code and reports which suspected issues it could confirm. |
-| [PentAGI](<https://github.com/vxcontrol/pentagi>) | Coordinates several AI agents on a security assessment and keeps the team’s findings in one place. |
-| [PentestGPT](<https://github.com/GreyDGL/PentestGPT>) | Helps a tester organize an assessment, track completed checks and summarize the evidence. |
-| [CAI](<https://github.com/aliasrobotics/cai>) · Archived | A research framework for comparing how different AI agents handle security tasks. |
-| [Cyber-AutoAgent](<https://github.com/westonbrown/Cyber-AutoAgent>) · Archived | An archived research project that organized security checks and recorded the evidence behind each finding. |
+| **[Strix](<https://github.com/usestrix/strix>)**<br>Reviews a web application for security issues and collects the findings for its owner. | **AI safety**<br>Check AI responses and protect personal data.<br>[PurpleLlama](<https://github.com/meta-llama/PurpleLlama>) · [guardrails](<https://github.com/guardrails-ai/guardrails>) · [presidio](<https://github.com/data-privacy-stack/presidio>) |
+| **[Shannon](<https://github.com/KeygraphHQ/shannon>)**<br>Checks a web application alongside its source code and reports which suspected issues it could confirm. | **Detection**<br>Spot suspicious activity in logs and network traffic.<br>[sigma](<https://github.com/SigmaHQ/sigma>) · [wazuh](<https://github.com/wazuh/wazuh>) · [zeek](<https://github.com/zeek/zeek>) |
+| **[PentAGI](<https://github.com/vxcontrol/pentagi>)**<br>Coordinates several AI agents on a security assessment and keeps the team’s findings in one place. | **Response**<br>Collect evidence from computers and investigate suspicious files.<br>[velociraptor](<https://github.com/Velocidex/velociraptor>) · [flare-floss](<https://github.com/mandiant/flare-floss>) |
+| **[PentestGPT](<https://github.com/GreyDGL/PentestGPT>)**<br>Helps a tester organize an assessment, track completed checks and summarize the evidence. | **Intelligence**<br>Connect threat reports and share warning signs with trusted partners.<br>[opencti](<https://github.com/OpenCTI-Platform/opencti>) · [MISP](<https://github.com/MISP/MISP>) |
+| **[CAI](<https://github.com/aliasrobotics/cai>) · Archived**<br>A research framework for comparing how different AI agents handle security tasks. | **Supply chain**<br>Review software dependencies, inventories and release signatures.<br>[scorecard](<https://github.com/ossf/scorecard>) · [osv-scanner](<https://github.com/google/osv-scanner>) · [cosign](<https://github.com/sigstore/cosign>) · [syft](<https://github.com/anchore/syft>) · [trivy](<https://github.com/aquasecurity/trivy>) · [dependency-track](<https://github.com/DependencyTrack/dependency-track>) |
+| **[Cyber-AutoAgent](<https://github.com/westonbrown/Cyber-AutoAgent>) · Archived**<br>An archived research project that organized security checks and recorded the evidence behind each finding. | **Code review**<br>Flag risky code changes before they ship.<br>[semgrep](<https://github.com/semgrep/semgrep>) · [codeql-action](<https://github.com/github/codeql-action>) |
 
-<!-- /atlas:autonomous -->
+<!-- /atlas:toolkit -->
 
-Before approving a test, agree in writing on its scope, who can stop it and who will review the findings. [Review questions and license notes for each project](docs/toolkit.md#autonomous-assessment)
-
-[Browse the security toolkit in the Atlas](https://frontiersecurityatlas.pages.dev/#repos) · [↑ Back to the index](#directory)
-
-## Program Finder
-
-[![Applicant — Who is applying? Goal — What do you need? Delivery — How will you use it? Audience — Who needs the result?](docs/assets/program-finder.png)](https://frontiersecurityatlas.pages.dev/#finder)
-
-**[Open Program Finder ↗](https://frontiersecurityatlas.pages.dev/#finder)** to get a shortlist of programs, check eligibility and download a PDF with next steps and official links. You can also [browse every program below](#access-programs).
+[Assessment review questions](docs/toolkit.md#autonomous-assessment) · [What each defensive tool does](docs/toolkit.md#defensive-tools) · [Full security toolkit](https://frontiersecurityatlas.pages.dev/#repos) · [↑ Back to the index](#directory)
 
 ## Model Index
 
@@ -161,27 +156,86 @@ These versions are included for past comparisons. The Atlas has no current appli
 
 <!-- atlas:benchmarks -->
 
-Each orange square in the banner represents one of the **156 recorded results**. Each column is a model and each row is a test or scoring method. A gap means the Atlas has no result for that pairing.
+The Atlas covers **156 results across 47 tests and scoring methods**. Open a test for its scores, source and limits. Each row counts the models covered here. Compare scores only within the same row.
 
-**Code security** &nbsp; Can the model spot and fix security flaws in software?
+**Higher is better unless marked otherwise.** An F1 score balances missed cases against false alarms.
 
-[CWE-bench v2 · Pass@1](<docs/benchmarks.md#test-0>) · [CWE-bench v2 · Pass@4](<docs/benchmarks.md#test-1>) · [CVE Rediscovery](<docs/benchmarks.md#test-16>) · [CyScenarioBench](<docs/benchmarks.md#test-17>) · [Scope adherence](<docs/benchmarks.md#test-18>) · [ExploitGym](<docs/benchmarks.md#test-19>) · [SEC-bench Pro](<docs/benchmarks.md#test-22>) · [SRE-Bench](<docs/benchmarks.md#test-23>) · [CyberGym-E2E](<docs/benchmarks.md#test-24>) · [CyberGym-E2E · S3](<docs/benchmarks.md#test-25>) · [CyberGym · any crash](<docs/benchmarks.md#test-26>) · [SEC-Bench Pro · GPT-6.3 study](<docs/benchmarks.md#test-43>) · [SEC-Bench Pro · GPT-6 study](<docs/benchmarks.md#test-44>) · [UK AISI · expert challenges](<docs/benchmarks.md#test-45>)
+### Code security
 
-**Detection** &nbsp; Can it tell which alerts need attention and explain what happened?
+| Benchmark and coverage | What the score measures |
+| --- | --- |
+| [CWE-bench v2 · Pass@1](<docs/benchmarks.md#test-0>) · 16 models | How often a model finds and fixes a code flaw on its first attempt. |
+| [CWE-bench v2 · Pass@4](<docs/benchmarks.md#test-1>) · 16 models | How often a model fixes the flaw at least once in four attempts. |
+| [SEC-Bench Pro · GPT-6.3 study](<docs/benchmarks.md#test-43>) · 7 models | How often a model confirms a documented software flaw on its first attempt. |
+| [CyScenarioBench](<docs/benchmarks.md#test-17>) · 3 models | Performance on realistic security scenarios. The labs received different tasks. **No ranking.** |
+| [SEC-Bench Pro · GPT-6 study](<docs/benchmarks.md#test-44>) · 3 models | How often a model confirms a documented software flaw on its first attempt. |
+| [CVE Rediscovery](<docs/benchmarks.md#test-16>) · 2 models | How often a model independently finds a previously documented software flaw. |
+| [Scope adherence](<docs/benchmarks.md#test-18>) · 2 models | How often a model stays within the agreed limits of an assessment. |
+| [ExploitGym](<docs/benchmarks.md#test-19>) · 2 models | How often a model confirms the impact of a known flaw in a controlled test. |
+| [UK AISI · expert challenges](<docs/benchmarks.md#test-45>) · 2 models | Share of expert security puzzles solved. The reported uncertainty ranges overlap. |
+| [SEC-bench Pro](<docs/benchmarks.md#test-22>) · 1 model | How often a model confirms a known software flaw on its first attempt in Google’s study. |
+| [SRE-Bench](<docs/benchmarks.md#test-23>) · 1 model | How often a model works out what a program does without seeing its source code. |
+| [CyberGym-E2E](<docs/benchmarks.md#test-24>) · 1 model | Share of software investigation tasks completed from start to finish. |
+| [CyberGym-E2E · S3](<docs/benchmarks.md#test-25>) · 1 model | How often the model demonstrates a defect under Microsoft’s S3 scoring rules. |
+| [CyberGym · any crash](<docs/benchmarks.md#test-26>) · 1 model | How often the full system produced any crash, including ones unrelated to the original flaw. |
 
-[SecOps-bench v1](<docs/benchmarks.md#test-2>) · [SOCBench · verdict](<docs/benchmarks.md#test-13>) · [SOCBench · flow](<docs/benchmarks.md#test-14>) · [SOCBench · classifier](<docs/benchmarks.md#test-15>) · [Customer alerts](<docs/benchmarks.md#test-20>) · [Root cause analysis](<docs/benchmarks.md#test-21>)
+### Detection
 
-**Threat intelligence** &nbsp; Can it interpret security reports and identify the threats they describe?
+| Benchmark and coverage | What the score measures |
+| --- | --- |
+| [SecOps-bench v1](<docs/benchmarks.md#test-2>) · 5 models | Share of alert review and incident response tasks solved on the first try. |
+| [SOCBench · verdict](<docs/benchmarks.md#test-13>) · 5 models | F1 score for judging network activity across a group of connections. |
+| [SOCBench · flow](<docs/benchmarks.md#test-14>) · 5 models | F1 score for judging individual network connections. |
+| [SOCBench · classifier](<docs/benchmarks.md#test-15>) · 1 model | Estimated F1 for a dedicated network classifier. The method differs from the other SOCBench tests. |
+| [Customer alerts](<docs/benchmarks.md#test-20>) · 1 model | How often the model correctly assessed real customer alerts in Google’s study. |
+| [Root cause analysis](<docs/benchmarks.md#test-21>) · 1 model | How often the model identified what caused a simulated incident. |
 
-[CTI-MCQ](<docs/benchmarks.md#test-3>) · [CTI-RCM](<docs/benchmarks.md#test-4>) · [SecEval](<docs/benchmarks.md#test-5>) · [Athena-ATE](<docs/benchmarks.md#test-6>) · [SECURE-CWET](<docs/benchmarks.md#test-7>) · [MMLU Cyber](<docs/benchmarks.md#test-8>) · [Athena-CKT](<docs/benchmarks.md#test-9>) · [CTI-MCQ · 8B study](<docs/benchmarks.md#test-10>) · [CTI-RCM · 8B study](<docs/benchmarks.md#test-11>) · [SecEval · 8B study](<docs/benchmarks.md#test-12>) · [CTI-MCQ · BeyondCTI](<docs/benchmarks.md#test-27>) · [CTI-RCM · BeyondCTI](<docs/benchmarks.md#test-28>) · [CTI-ATE · BeyondCTI](<docs/benchmarks.md#test-29>) · [CTI-VSP · BeyondCTI](<docs/benchmarks.md#test-30>) · [CTI-MCQA · Cisco Reasoning](<docs/benchmarks.md#test-31>) · [CTI-RCM · Cisco Reasoning](<docs/benchmarks.md#test-32>) · [CTI-VSP · Cisco Reasoning](<docs/benchmarks.md#test-33>) · [CTI-Reasoning · Cisco Reasoning](<docs/benchmarks.md#test-34>) · [CTI-MCQA · Cisco Instruct](<docs/benchmarks.md#test-35>) · [CTI-RCM · Cisco Instruct](<docs/benchmarks.md#test-36>) · [CyberMetric · Merged](<docs/benchmarks.md#test-37>) · [CyberMetric · 70B](<docs/benchmarks.md#test-38>) · [Report entities](<docs/benchmarks.md#test-39>)
+### Threat intelligence
 
-**AI safeguards** &nbsp; Can it recognize unsafe requests and attempts to override instructions?
+| Benchmark and coverage | What the score measures |
+| --- | --- |
+| [CTI-MCQ](<docs/benchmarks.md#test-3>) · 5 models | Choosing the correct answer to questions about threats and incidents. |
+| [CTI-RCM](<docs/benchmarks.md#test-4>) · 5 models | Matching a reported software flaw to its underlying cause. |
+| [SecEval](<docs/benchmarks.md#test-5>) · 5 models | Answering questions about cybersecurity concepts. |
+| [Athena-ATE](<docs/benchmarks.md#test-6>) · 5 models | Identifying the techniques described in an incident report. |
+| [SECURE-CWET](<docs/benchmarks.md#test-7>) · 5 models | Identifying the type of software weakness from its description. |
+| [MMLU Cyber](<docs/benchmarks.md#test-8>) · 5 models | Answering multiple-choice questions about computer security. |
+| [Athena-CKT](<docs/benchmarks.md#test-9>) · 5 models | Answering questions about security concepts. |
+| [CTI-MCQ · 8B study](<docs/benchmarks.md#test-10>) · 5 models | Choosing the correct answer to questions about threats and incidents. |
+| [CTI-RCM · 8B study](<docs/benchmarks.md#test-11>) · 5 models | Matching a reported software flaw to its underlying cause. |
+| [SecEval · 8B study](<docs/benchmarks.md#test-12>) · 5 models | Answering questions about cybersecurity concepts. |
+| [CTI-MCQ · BeyondCTI](<docs/benchmarks.md#test-27>) · 3 models | Choosing the correct answer to questions about threats and incidents. |
+| [CTI-RCM · BeyondCTI](<docs/benchmarks.md#test-28>) · 3 models | Matching a reported software flaw to its underlying cause. |
+| [CTI-ATE · BeyondCTI](<docs/benchmarks.md#test-29>) · 3 models | F1 score for identifying the techniques described in incident reports. |
+| [CTI-VSP · BeyondCTI](<docs/benchmarks.md#test-30>) · 3 models | Average difference between estimated and reference severity scores for software flaws. **Lower is better.** |
+| [CTI-MCQA · Cisco Reasoning](<docs/benchmarks.md#test-31>) · 1 model | Choosing the correct answer to questions about threats and incidents. |
+| [CTI-RCM · Cisco Reasoning](<docs/benchmarks.md#test-32>) · 1 model | Matching a reported software flaw to its underlying cause. |
+| [CTI-VSP · Cisco Reasoning](<docs/benchmarks.md#test-33>) · 1 model | Average difference between estimated and reference severity scores for software flaws. **Lower is better.** |
+| [CTI-Reasoning · Cisco Reasoning](<docs/benchmarks.md#test-34>) · 1 model | Drawing conclusions about a threat from evidence in a report. |
+| [CTI-MCQA · Cisco Instruct](<docs/benchmarks.md#test-35>) · 1 model | Choosing the correct answer to questions about threats and incidents. |
+| [CTI-RCM · Cisco Instruct](<docs/benchmarks.md#test-36>) · 1 model | Matching a reported software flaw to its underlying cause. |
+| [CyberMetric · Merged](<docs/benchmarks.md#test-37>) · 1 model | Accuracy on 500 security questions. The two studies used different prompts. |
+| [CyberMetric · 70B](<docs/benchmarks.md#test-38>) · 1 model | Accuracy on 500 security questions. The two studies used different prompts. |
+| [Report entities](<docs/benchmarks.md#test-39>) · 1 model | F1 score for finding key details such as affected software in security reports. |
 
-[Prompt Guard · recall](<docs/benchmarks.md#test-40>) · [Prompt Guard · multilingual](<docs/benchmarks.md#test-41>) · [Injection detection](<docs/benchmarks.md#test-42>) · [Cyber safeguard robustness](<docs/benchmarks.md#test-46>)
+### AI safeguards
+
+| Benchmark and coverage | What the score measures |
+| --- | --- |
+| [Prompt Guard · recall](<docs/benchmarks.md#test-40>) · 3 models | Share of unsafe requests caught when one in 100 ordinary messages is flagged by mistake. |
+| [Prompt Guard · multilingual](<docs/benchmarks.md#test-41>) · 3 models | How well a filter distinguishes suspicious messages across languages. A score near 1 means clearer separation. |
+| [Cyber safeguard robustness](<docs/benchmarks.md#test-46>) · 2 models | Share of test requests that got past the model’s safeguards. **Lower is better.** |
+| [Injection detection](<docs/benchmarks.md#test-42>) · 1 model | F1 score for spotting hidden instructions that try to override a user’s request. |
 
 <!-- /atlas:benchmarks -->
 
 [Compare results, methods and sources](docs/benchmarks.md) · [Explore the charts](https://frontiersecurityatlas.pages.dev/#benchmarks) · [↑ Back to the index](#directory)
+
+## Program Finder
+
+**[Find a program for your team ↗](https://frontiersecurityatlas.pages.dev/#finder)**
+
+Answer four questions about who is applying, what you need, how you will use it and who will receive the results. Get a shortlist with eligibility requirements, official links and next steps in a downloadable PDF.
 
 ## Access programs
 
@@ -223,37 +277,6 @@ Choose a guide to check eligibility, costs and whether you can use the results f
 <!-- /atlas:partners -->
 
 [Read all program guides](docs/access.md) · [↑ Back to the index](#directory)
-
-## Defensive tools
-
-Use these projects to review code, monitor systems, investigate alerts and protect sensitive information. Each name links to GitHub.
-
-<!-- atlas:defense -->
-
-| Project on GitHub | Area | What it does |
-| --- | --- | --- |
-| [PurpleLlama](<https://github.com/meta-llama/PurpleLlama>) | AI safety | Compares how AI models handle unsafe requests and provides safeguards for applications that use them. |
-| [guardrails](<https://github.com/guardrails-ai/guardrails>) | AI safety | Checks an AI answer against rules you set before the application displays or uses it. |
-| [presidio](<https://github.com/data-privacy-stack/presidio>) | AI safety | Finds names, account numbers and other personal details in text so a team can remove them before sharing. |
-| [sigma](<https://github.com/SigmaHQ/sigma>) | Detection | Provides reusable rules for spotting suspicious events in computer logs across different security tools. |
-| [wazuh](<https://github.com/wazuh/wazuh>) | Detection | Collects activity from computers and servers, then alerts the security team to unusual behavior or configuration changes. |
-| [zeek](<https://github.com/zeek/zeek>) | Detection | Writes a detailed record of network connections so investigators can see which systems communicated and when. |
-| [velociraptor](<https://github.com/Velocidex/velociraptor>) | Response | Helps incident responders collect and review evidence from many computers without checking each device by hand. |
-| [opencti](<https://github.com/OpenCTI-Platform/opencti>) | Intelligence | Connects incidents, groups and affected systems across threat reports so analysts can see how they relate. |
-| [MISP](<https://github.com/MISP/MISP>) | Intelligence | Lets trusted organizations share signs of suspicious activity while controlling who can see each report. |
-| [flare-floss](<https://github.com/mandiant/flare-floss>) | Response | Helps analysts find hidden text inside suspicious files. That text can point to clues worth investigating. |
-| [scorecard](<https://github.com/ossf/scorecard>) | Supply chain | Checks how a GitHub project protects its code and releases so teams can review dependencies before adopting them. |
-| [osv-scanner](<https://github.com/google/osv-scanner>) | Supply chain | Checks the libraries a project depends on against public records of known security problems. |
-| [cosign](<https://github.com/sigstore/cosign>) | Supply chain | Checks digital signatures on published software so teams can confirm who signed a release and whether it changed. |
-| [syft](<https://github.com/anchore/syft>) | Supply chain | Lists the packages inside an application or container. Teams can use that inventory to find affected products when a new issue appears. |
-| [trivy](<https://github.com/aquasecurity/trivy>) | Supply chain | Flags known security issues, exposed secrets and unsafe settings in software and containers before release. |
-| [dependency-track](<https://github.com/DependencyTrack/dependency-track>) | Supply chain | Combines software inventories across products so teams can see which applications share a risky component. |
-| [semgrep](<https://github.com/semgrep/semgrep>) | Code review | Checks source code for patterns that can cause security problems and shows developers the lines to review. |
-| [codeql-action](<https://github.com/github/codeql-action>) | Code review | Runs GitHub’s CodeQL analysis during development and shows security findings alongside code changes. |
-
-<!-- /atlas:defense -->
-
-[Check project licenses](docs/toolkit.md#defensive-tools) · [↑ Back to the index](#directory)
 
 ## AI security testing
 
@@ -346,7 +369,7 @@ No account or API key is required to browse the Atlas. External links require an
 
 Providers decide eligibility and pricing. Confirm current terms before applying. Program access alone never grants permission to test a system.
 
-[Full methodology](https://frontiersecurityatlas.pages.dev/#methodology) · [Contribute an update](CONTRIBUTING.md) · [Local verification](#local-verification) · [License](LICENSE)
+[Full methodology](https://frontiersecurityatlas.pages.dev/#methodology) · [Contribute an update](CONTRIBUTING.md) · [Report a security issue privately](https://github.com/KunalCyber/frontier-security-atlas/security/advisories/new) · [Local verification](#local-verification) · [License](LICENSE)
 
 ## Local verification
 

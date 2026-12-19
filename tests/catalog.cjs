@@ -7,10 +7,24 @@ const root = path.join(__dirname, '../public')
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8')
 // Allow just the small pre-paint theme script, with no blanket inline permission.
 const { createHash } = require('node:crypto')
-const bootstrap = [...read('index.html').replaceAll('\r\n', '\n').matchAll(/<script>([\s\S]*?)<\/script>/g)]
-assert.equal(bootstrap.length, 1)
-const hash = createHash('sha256').update(bootstrap[0][1]).digest('base64')
-assert(read('_headers').includes(`script-src 'self' 'sha256-${hash}';`), 'Check theme script hash ' + hash)
+function inlineHash(file, tag) {
+  const parts = read(file).replaceAll('\r\n', '\n').split('<' + tag + '>')
+  assert.equal(parts.length, 2)
+  const [source, rest] = parts[1].split('</' + tag + '>')
+  assert(rest && source)
+  return createHash('sha256').update(source).digest('base64')
+}
+const headers = read('_headers')
+assert(headers.includes(`script-src 'self' 'sha256-${inlineHash('index.html', 'script')}';`))
+assert(headers.includes(`style-src 'self' 'sha256-${inlineHash('favicon.svg', 'style')}';`))
+assert(!headers.includes('unsafe-'))
+for (const rule of [
+  "default-src 'none'", "connect-src 'none'", "base-uri 'none'", "frame-ancestors 'none'",
+  "form-action 'none'", "style-src-attr 'none'", "script-src-attr 'none'",
+  'Strict-Transport-Security: max-age=31536000', 'Referrer-Policy: no-referrer',
+  'Cross-Origin-Opener-Policy: same-origin', 'Cross-Origin-Resource-Policy: same-origin',
+  'X-Content-Type-Options: nosniff', '! Access-Control-Allow-Origin',
+]) assert(headers.includes(rule), rule)
 
 const { catalog, labs, routes, benchmarks, projects, priorities, recommendation, featured } =
   vm.runInNewContext(
@@ -81,7 +95,7 @@ const rowFor = (section, name) => {
   return row
 }
 for (const [section, entries] of Object.entries({
-  autonomous: testingProjects, defense: projects, tools: aiTestProjects,
+  tools: aiTestProjects,
   services: commercialTests, providers: modifiedProviders,
 })) {
   for (const p of entries) assert(rowFor(section, p.name).includes('](<' + p.url + '>)'), p.name)
@@ -92,7 +106,24 @@ for (const m of catalog) {
   if (m.license) assert(rowFor('weights', m.name).includes('](<' + (m.modelPage || m.source) + '>)'), m.name)
   if (m.legacy) assert(rowFor('archive', m.name).includes('](<' + m.source + '>)'), m.name)
 }
-for (const i of benchmarks.keys()) assert(readme.includes('](<docs/benchmarks.md#test-' + i + '>)'))
+assert(!readme.includes('docs/assets/program-finder.png'))
+assert(readme.includes('https://frontiersecurityatlas.pages.dev/#finder'))
+const toolkit = readme.split('<!-- atlas:toolkit -->')[1].split('<!-- /atlas:toolkit -->')[0]
+const projectsByColumn = toolkit.trim().split('\n').slice(2).map(row => row.split('|'))
+for (const [column, entries] of [[1, testingProjects], [2, projects]]) {
+  for (const p of entries) {
+    const match = '[' + p.name + '](<' + p.url + '>)'
+    assert.equal(projectsByColumn.filter(row => row[column].includes(match)).length, 1, p.name)
+  }
+}
+assert(readme.indexOf('## Security toolkit') < readme.indexOf('## Model Index'))
+for (const [i, b] of benchmarks.entries()) {
+  const row = rowFor('benchmarks', b.test)
+  const count = Object.keys(b.values).length
+  assert(row.includes('](<docs/benchmarks.md#test-' + i + '>) · ' + count + ' model'), b.test)
+  assert.equal(row.includes('Lower is better'), !!b.lower, b.test)
+  assert.equal(row.includes('No ranking'), !!b.unranked, b.test)
+}
 console.log(
   catalog.length, 'models,', benchmarks.length, 'evaluations,', repoIds.size, 'projects,',
   aiTestProjects.length + commercialTests.length, 'AI testing entries and',
